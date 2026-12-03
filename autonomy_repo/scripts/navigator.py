@@ -223,7 +223,51 @@ class Navigator(BaseNavigator):
             self.pause_callback,
             10,
         )
-        
+
+        # Rudolph found (published by mission_manager.py): celebrate, then stay put.
+        self.declare_parameter("celebrate_time", 6.0)
+        self.declare_parameter("celebrate_omega", 0.4)
+        self.mission_complete = False
+        self.celebrate_start = None
+        self.create_subscription(
+            Bool,
+            "/mission_complete",
+            self.mission_complete_callback,
+            10,
+        )
+
+    def mission_complete_callback(self, msg):
+        if msg.data and not self.mission_complete:
+            self.mission_complete = True
+            self.celebrate_start = self.get_clock().now()
+            self.get_logger().info("Rudolph found. Celebrating!")
+
+    def replan(self, goal):
+        # After the mission ends, ignore new goals and map-triggered replans.
+        if self.mission_complete:
+            return
+        super().replan(goal)
+
+    def map_callback(self, msg):
+        # A goal at the robot's own position (turn in place) makes BaseNavigator
+        # park without ever creating a plan; its map_callback would then crash
+        # reading self.plan.path. Skip the path check in that case.
+        if self.is_planned and getattr(self, "plan", None) is None:
+            self.is_planned = False
+            super().map_callback(msg)
+            self.is_planned = True
+        else:
+            super().map_callback(msg)
+
+    def celebrate(self):
+        """Wiggle left and right, switching every second, then stop."""
+        elapsed = (self.get_clock().now() - self.celebrate_start).nanoseconds * 1e-9
+        control = TurtleBotControl()
+        if elapsed < self.get_parameter("celebrate_time").value:
+            omega = self.get_parameter("celebrate_omega").value
+            control.omega = omega if int(elapsed) % 2 == 0 else -omega
+        return control
+
     def pause_callback(self, msg):
         if msg.data:
             if not self.paused:
@@ -241,12 +285,15 @@ class Navigator(BaseNavigator):
                 self.replan(goal)
 
     def can_compute_control(self):
-        if self.paused:
+        if self.paused or self.mission_complete:
             return True
 
         return super().can_compute_control()
 
     def compute_control(self):
+        if self.mission_complete:
+            return self.celebrate()
+
         if self.paused:
             return TurtleBotControl()
 

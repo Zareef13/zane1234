@@ -15,6 +15,8 @@ install(PROGRAMS
     scripts/navigator.py
     scripts/perception_controller.py
     scripts/frontier_exploration.py
+    scripts/mission_manager.py
+    scripts/mission_rules.py
     DESTINATION lib/${PROJECT_NAME}
 )
 
