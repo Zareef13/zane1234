@@ -9,7 +9,7 @@ Install ROS 2 Humble for Ubuntu 22.04. The ROS desktop install includes RViz. Th
 ```bash
 sudo apt update
 sudo apt install git ros-dev-tools ros-humble-desktop ros-humble-ros-gz \
-  python3-numpy python3-scipy python3-pytest
+  python3-numpy python3-scipy python3-pytest python3-opencv ros-humble-cv-bridge
 ```
 
 Put a checkout of this repository on `zareef-final-demo` at `~/autonomy_ws/src/zane1234`. Clone the two course repositories beside it and use the revisions below. The simulator patch fixes the original stop sign in place and keeps the decorative signposts out of the lidar map. The driver patch adds class reporting and aligns the motor and camera launch with the demo.
@@ -91,11 +91,65 @@ The [handout photo](final%20project%20137A.pdf) and JPEGs show the oval marking 
 
 Compare the recreated lane outlines in the [overhead Gazebo preview](docs/demo_arena_overview.jpg) and the [oblique Gazebo preview](docs/demo_arena_oblique.jpg). RViz shows the occupancy grid built live from lidar and SLAM.
 
-[The arena world](autonomy_repo/worlds/demo_arena.sdf) holds the physical barriers and paint. [The traffic layout](autonomy_repo/worlds/demo_arena.traffic.json) holds the west-crosswalk spawn, the photographed stop sign on the east crossing, and the timed pedestrians. Rudolph sits in the open right-central bend between the northeast planting bed and the long curved island. The facing fences and plants have been pulled back to match the open bend visible in `IMG_2637`–`IMG_2639`; its narrowest fence-to-fence gap is approximately 0.73 m in this model. This is a photo-based estimate, not a measured arena width.
+[The arena world](autonomy_repo/worlds/demo_arena.sdf) holds the physical barriers and paint. [The traffic layout](autonomy_repo/worlds/demo_arena.traffic.json) holds the west-crosswalk spawn, the photographed stop sign on the east crossing, and the timed pedestrians. Rudolph sits in the open right-central bend between the northeast planting bed and the long curved island. The planting beds have been reshaped to leave two robot-sized lanes through the road network, including the central throat between the middle bed and the curved island. That throat is approximately 0.63 m wide; the other checked bottlenecks are approximately 0.55 m or wider. These are photo-based model estimates, not surveyed arena widths. The [lane layout](autonomy_repo/worlds/demo_arena.lanes.json) defines the painted centerlines and a nominal 0.27 m lane on each side for the 0.178 m-wide Burger. Geometry tests sweep a conservative robot envelope along both sides, including the bends. The current navigator still follows exploration goals; the paint and lane layout do not yet enforce keep-right driving.
 
 From the repository root, run `python3 autonomy_repo/tools/generate_demo_arena_world.py` and then `python3 autonomy_repo/tools/generate_demo_arena_details.py` to regenerate the collision world and decorative mesh. Rebuild `autonomy_repo` to install those assets after editing them.
 
 With the live lidar guard enabled, this course uses a tighter grid buffer through its narrow bends. The navigator still favors extra space from walls and checks its stopping arc against each scan.
+
+## Rehearse USB-camera road perception in Gazebo
+
+The camera mode adds an RGB sensor to the simulated robot and publishes `/image` and `/camera_info`. The same road detector can subscribe to the physical USB camera's `/image`. Its inputs are image pixels, not the known lane coordinates. It estimates connected dark asphalt, filters color patches by their shape and road support, and confirms them across frames with image-motion compensation. It highlights the accepted paint pixels. Hough segments remain in the JSON for compatibility but are no longer drawn as the overlay.
+
+Build the current `asl_tb3_sim` and `autonomy_repo` first. The bundled simulator patch now also allows a custom robot SDF. New workspaces should apply that patch using the setup above; do not apply the whole patch twice to an already patched checkout. In this workspace the simulator launch is already updated.
+
+**Terminal 1 — camera, arena, exploration and visualizers:**
+
+```bash
+cd ~/autonomy_ws
+source /opt/ros/humble/setup.bash
+colcon build --packages-up-to autonomy_repo asl_tb3_sim --symlink-install
+source install/local_setup.bash
+export ROS_DOMAIN_ID=93 ROS_LOCALHOST_ONLY=1
+export IGN_PARTITION=saving_christmas_sim GZ_PARTITION=saving_christmas_sim
+unset DISABLE_GUI
+INSIDE_VM=1 ros2 launch autonomy_repo demo_sim.launch.py \
+  course:=demo_arena road_vision:=true traffic_course:=true \
+  rviz:=true explore_after_rudolph:=false
+```
+
+**Terminal 2 — annotated camera view:**
+
+```bash
+cd ~/autonomy_ws
+source /opt/ros/humble/setup.bash
+source install/local_setup.bash
+export ROS_DOMAIN_ID=93 ROS_LOCALHOST_ONLY=1
+export IGN_PARTITION=saving_christmas_sim GZ_PARTITION=saving_christmas_sim
+ros2 run image_tools showimage --ros-args -r image:=/road_markings/image
+```
+
+Yellow-filled patches show supported yellow paint; cyan-filled patches show supported white paint. Green traces stay within individual yellow patches, and magenta boxes mark possible crossing bars. The gray line marks the top of the processed lower 70% of the image. A patch needs evidence in the current frame and at least one of the previous two frames, so a new marking has a short confirmation delay. Feature tracking compensates for image motion where enough consistent tracks exist; lost paint is removed immediately. No line is drawn across an unpainted gap between dashes. [Example raw camera view](docs/road_camera.jpg) · [Example detector overlay](docs/road_markings.jpg) · [Before/after comparison](docs/road_markings_comparison.jpg).
+
+Close the preview with `Ctrl+C`, then run this read-only check in Terminal 2 while Terminal 1 stays running:
+
+```bash
+python3 src/zane1234/autonomy_repo/test/check_road_vision.py --timeout 100
+```
+
+It checks image delivery, annotated output, camera intrinsics, source timestamps and nonempty paint observations, then saves images and JSON to `/tmp/road-vision-check`. It does not certify correct classification of every marking. If the camera is currently facing an unmarked surface, restart the arena for this startup check. For textual output use `ros2 topic echo /road_markings/status`; full pixel coordinates are on `/road_markings/observations`. For the raw image or color mask, replace the viewer topic with `/image` or `/road_markings/mask`.
+
+The modeled camera uses 640 × 480 at 8 Hz, a 1.22 rad horizontal field of view, and a mount 0.08 m forward and 0.16 m above `base_link`, pitched down 0.35 rad. These are initial simulation assumptions, not measured USB camera calibration. Override `camera_height:=... camera_pitch:=...` at launch to check mount sensitivity. The optical transform and CameraInfo describe this simulated camera; the detector currently reports pixels and does not project them onto the map.
+
+This mode observes while the existing frontier navigator drives. It does **not** enforce lane keeping or use road paint to command stops. Stop signs, pedestrians and Rudolph still use the existing simulated detector; the physical object detector is not being validated by these camera tests. Road support is an appearance estimate for this dark-asphalt arena, not a depth or semantic model. The relative white-brightness threshold helps with shadows. Fences and plants are rejected when they lack road support, but ambiguous ground-level objects can still pass. Paint directly against a fence, very small distant markings, broad markings and fast turns can still be missed; uncertain regions are left unhighlighted. No road support means no paint highlight. Crosswalk output is a candidate heuristic, not a confirmed semantic label. Checks cover shadowed paint, fence/background rejection, dashed-line gaps, transient detections, camera motion, and a captured Gazebo image. A moving-camera run was also inspected and the final live image/calibration/overlay check passed. These checks do not establish accuracy across the whole arena or validate the real USB camera.
+
+On hardware, with the existing camera bringup already publishing `/image`, run the same detector in the robot's ROS domain:
+
+```bash
+ros2 run autonomy_repo road_marking_detector.py --ros-args -p use_sim_time:=false
+```
+
+Use `ROS_LOCALHOST_ONLY=0` when viewing from another machine and the assigned robot domain, rather than simulation domain 93. Do not start Gazebo's camera bridge alongside the real camera. Images use reliable delivery with a depth of one to recover dropped large messages observed in this VM. If the hardware camera publisher is configured best-effort, set `-p best_effort_camera:=true`. This node publishes observations only and never publishes `/cmd_vel`. Match the physical camera mounting/intrinsics and validate detections on real road images before adding lane steering.
 
 ## Run the scripted rehearsal
 

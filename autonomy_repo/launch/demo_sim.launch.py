@@ -1,12 +1,19 @@
 """Launch Gazebo, frontier exploration and a simulated MobileNet detector."""
 
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
+from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, OpaqueFunction
 from launch.conditions import IfCondition, UnlessCondition
 from launch.substitutions import LaunchConfiguration, PathJoinSubstitution, PythonExpression
 from launch_ros.actions import Node
 from launch_ros.parameter_descriptions import ParameterValue
 from launch_ros.substitutions import FindPackageShare
+
+
+def check_vision_course(context):
+    if (LaunchConfiguration("road_vision").perform(context) == "true"
+            and LaunchConfiguration("course").perform(context) != "demo_arena"):
+        raise ValueError("road_vision:=true currently requires course:=demo_arena")
+    return []
 
 
 def generate_launch_description():
@@ -19,6 +26,10 @@ def generate_launch_description():
     return LaunchDescription([
         DeclareLaunchArgument("course", default_value="project_city", choices=["project_city", "maze", "demo_arena"]),
         DeclareLaunchArgument("rviz", default_value="false"),
+        DeclareLaunchArgument("road_vision", default_value="false", choices=["true", "false"]),
+        DeclareLaunchArgument("camera_height", default_value="0.16"),
+        DeclareLaunchArgument("camera_pitch", default_value="0.35"),
+        OpaqueFunction(function=check_vision_course),
         DeclareLaunchArgument("gazebo_props", default_value="true"),
         DeclareLaunchArgument("auto_stop_sign", default_value="false"),
         DeclareLaunchArgument("traffic_course", default_value="false", choices=["true", "false"]),
@@ -33,7 +44,15 @@ def generate_launch_description():
         IncludeLaunchDescription(
             PathJoinSubstitution([FindPackageShare("autonomy_repo"), "launch", "demo_arena.launch.py"]),
             condition=IfCondition(demo_arena),
+            launch_arguments={
+                "road_vision": LaunchConfiguration("road_vision"),
+                "camera_height": LaunchConfiguration("camera_height"),
+                "camera_pitch": LaunchConfiguration("camera_pitch"),
+            }.items(),
         ),
+        Node(package="autonomy_repo", executable="road_marking_detector.py",
+             parameters=[{"use_sim_time": True}],
+             condition=IfCondition(LaunchConfiguration("road_vision")), output="screen"),
         IncludeLaunchDescription(
             PathJoinSubstitution([
                 FindPackageShare("autonomy_repo"), "launch", "frontier_exploration.launch.py"

@@ -18,10 +18,12 @@ install(PROGRAMS
     scripts/mission_manager.py
     scripts/mission_rules.py
     scripts/sim_detector.py
+    scripts/road_marking_detector.py
     DESTINATION lib/${PROJECT_NAME}
 )
 
 install(FILES scripts/navigation_grid.py scripts/scan_guard.py scripts/exploration_planning.py
+              scripts/road_markings.py
         DESTINATION lib/${PROJECT_NAME})
 
 install(DIRECTORY launch rviz worlds

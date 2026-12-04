@@ -20,95 +20,172 @@
         <visual name='asphalt'><pose>2.20 1.71 0.001 0 0 0</pose>
           <geometry><box><size>4.400000 3.900000 0.002000</size></box></geometry><material><ambient>0.12 0.12 0.13 1</ambient><diffuse>0.12 0.12 0.13 1</diffuse></material>
         </visual>
-        <visual name='marking_0'><pose>1.408000 2.910920 0.003000 0 0 -1.570796</pose><geometry><box><size>0.102480 0.026000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
-        <visual name='marking_1'><pose>1.481333 2.910920 0.003000 0 0 -1.570796</pose><geometry><box><size>0.102480 0.026000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
-        <visual name='marking_2'><pose>1.554667 2.910920 0.003000 0 0 -1.570796</pose><geometry><box><size>0.102480 0.026000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
-        <visual name='marking_3'><pose>1.628000 2.910920 0.003000 0 0 -1.570796</pose><geometry><box><size>0.102480 0.026000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
-        <visual name='marking_4'><pose>1.701333 2.910920 0.003000 0 0 -1.570796</pose><geometry><box><size>0.102480 0.026000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
-        <visual name='marking_5'><pose>3.221778 2.898720 0.003000 0 0 -1.570796</pose><geometry><box><size>0.097600 0.026000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
-        <visual name='marking_6'><pose>3.295111 2.898720 0.003000 0 0 -1.570796</pose><geometry><box><size>0.097600 0.026000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
-        <visual name='marking_7'><pose>3.368444 2.898720 0.003000 0 0 -1.570796</pose><geometry><box><size>0.097600 0.026000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
-        <visual name='marking_8'><pose>3.441778 2.898720 0.003000 0 0 -1.570796</pose><geometry><box><size>0.097600 0.026000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
-        <visual name='marking_9'><pose>3.515111 2.898720 0.003000 0 0 -1.570796</pose><geometry><box><size>0.097600 0.026000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
-        <visual name='marking_10'><pose>3.588444 2.898720 0.003000 0 0 -1.570796</pose><geometry><box><size>0.097600 0.026000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
-        <visual name='marking_11'><pose>3.845111 0.658800 0.003000 0 0 0.000000</pose><geometry><box><size>0.102667 0.026000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
-        <visual name='marking_12'><pose>3.845111 0.580720 0.003000 0 0 0.000000</pose><geometry><box><size>0.102667 0.026000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
-        <visual name='marking_13'><pose>3.845111 0.502640 0.003000 0 0 0.000000</pose><geometry><box><size>0.102667 0.026000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
-        <visual name='marking_14'><pose>3.845111 0.424560 0.003000 0 0 0.000000</pose><geometry><box><size>0.102667 0.026000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
-        <visual name='marking_15'><pose>3.845111 0.346480 0.003000 0 0 0.000000</pose><geometry><box><size>0.102667 0.026000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
-        <visual name='marking_16'><pose>3.845111 0.268400 0.003000 0 0 0.000000</pose><geometry><box><size>0.102667 0.026000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
-        <visual name='marking_17'><pose>3.845111 0.190320 0.003000 0 0 0.000000</pose><geometry><box><size>0.102667 0.026000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
-        <visual name='marking_18'><pose>3.845111 0.112240 0.003000 0 0 0.000000</pose><geometry><box><size>0.102667 0.026000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
-        <visual name='marking_19'><pose>0.425333 0.531920 0.003000 0 0 0.000000</pose><geometry><box><size>0.107556 0.026000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
-        <visual name='marking_20'><pose>0.425333 0.468480 0.003000 0 0 0.000000</pose><geometry><box><size>0.107556 0.026000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
-        <visual name='marking_21'><pose>0.425333 0.405040 0.003000 0 0 0.000000</pose><geometry><box><size>0.107556 0.026000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
-        <visual name='marking_22'><pose>0.425333 0.341600 0.003000 0 0 0.000000</pose><geometry><box><size>0.107556 0.026000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
-        <visual name='marking_23'><pose>1.778405 1.580678 0.003000 0 0 -1.617064</pose><geometry><box><size>0.049737 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
-        <visual name='marking_24'><pose>1.773824 1.531420 0.003000 0 0 -1.710397</pose><geometry><box><size>0.049313 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
-        <visual name='marking_25'><pose>1.764740 1.483429 0.003000 0 0 -1.806147</pose><geometry><box><size>0.048484 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
-        <visual name='marking_26'><pose>1.751309 1.437528 0.003000 0 0 -1.906013</pose><geometry><box><size>0.047287 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
-        <visual name='marking_27'><pose>1.733761 1.394501 0.003000 0 0 -2.011802</pose><geometry><box><size>0.045779 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
-        <visual name='marking_28'><pose>1.712395 1.355084 0.003000 0 0 -2.125436</pose><geometry><box><size>0.044036 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
-        <visual name='marking_29'><pose>1.687578 1.319952 0.003000 0 0 -2.248888</pose><geometry><box><size>0.042155 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
-        <visual name='marking_30'><pose>1.659733 1.289707 0.003000 0 0 -2.384002</pose><geometry><box><size>0.040255 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
-        <visual name='marking_31'><pose>1.629339 1.264865 0.003000 0 0 -2.532144</pose><geometry><box><size>0.038471 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
-        <visual name='marking_32'><pose>1.596913 1.245852 0.003000 0 0 -2.693640</pose><geometry><box><size>0.036952 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
-        <visual name='marking_33'><pose>1.563012 1.232993 0.003000 0 0 -2.867118</pose><geometry><box><size>0.035838 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
-        <visual name='marking_34'><pose>1.528215 1.226508 0.003000 0 0 -3.049074</pose><geometry><box><size>0.035248 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
-        <visual name='marking_35'><pose>1.493118 1.226508 0.003000 0 0 3.049074</pose><geometry><box><size>0.035248 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
-        <visual name='marking_36'><pose>1.458321 1.232993 0.003000 0 0 2.867118</pose><geometry><box><size>0.035838 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
-        <visual name='marking_37'><pose>1.424420 1.245852 0.003000 0 0 2.693640</pose><geometry><box><size>0.036952 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
-        <visual name='marking_38'><pose>1.391995 1.264865 0.003000 0 0 2.532144</pose><geometry><box><size>0.038471 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
-        <visual name='marking_39'><pose>1.361600 1.289707 0.003000 0 0 2.384002</pose><geometry><box><size>0.040255 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
-        <visual name='marking_40'><pose>1.333755 1.319952 0.003000 0 0 2.248888</pose><geometry><box><size>0.042155 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
-        <visual name='marking_41'><pose>1.308938 1.355084 0.003000 0 0 2.125436</pose><geometry><box><size>0.044036 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
-        <visual name='marking_42'><pose>1.287572 1.394501 0.003000 0 0 2.011802</pose><geometry><box><size>0.045779 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
-        <visual name='marking_43'><pose>1.270024 1.437528 0.003000 0 0 1.906013</pose><geometry><box><size>0.047287 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
-        <visual name='marking_44'><pose>1.256593 1.483429 0.003000 0 0 1.806147</pose><geometry><box><size>0.048484 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
-        <visual name='marking_45'><pose>1.247509 1.531420 0.003000 0 0 1.710397</pose><geometry><box><size>0.049313 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
-        <visual name='marking_46'><pose>1.242928 1.580678 0.003000 0 0 1.617064</pose><geometry><box><size>0.049737 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
-        <visual name='marking_47'><pose>1.242928 1.630362 0.003000 0 0 1.524529</pose><geometry><box><size>0.049737 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
-        <visual name='marking_48'><pose>1.247509 1.679620 0.003000 0 0 1.431196</pose><geometry><box><size>0.049313 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
-        <visual name='marking_49'><pose>1.256593 1.727611 0.003000 0 0 1.335445</pose><geometry><box><size>0.048484 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
-        <visual name='marking_50'><pose>1.270024 1.773512 0.003000 0 0 1.235580</pose><geometry><box><size>0.047287 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
-        <visual name='marking_51'><pose>1.287572 1.816539 0.003000 0 0 1.129791</pose><geometry><box><size>0.045779 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
-        <visual name='marking_52'><pose>1.308938 1.855956 0.003000 0 0 1.016157</pose><geometry><box><size>0.044036 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
-        <visual name='marking_53'><pose>1.333755 1.891088 0.003000 0 0 0.892705</pose><geometry><box><size>0.042155 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
-        <visual name='marking_54'><pose>1.361600 1.921333 0.003000 0 0 0.757591</pose><geometry><box><size>0.040255 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
-        <visual name='marking_55'><pose>1.391995 1.946175 0.003000 0 0 0.609449</pose><geometry><box><size>0.038471 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
-        <visual name='marking_56'><pose>1.424420 1.965188 0.003000 0 0 0.447953</pose><geometry><box><size>0.036952 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
-        <visual name='marking_57'><pose>1.458321 1.978047 0.003000 0 0 0.274474</pose><geometry><box><size>0.035838 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
-        <visual name='marking_58'><pose>1.493118 1.984532 0.003000 0 0 0.092519</pose><geometry><box><size>0.035248 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
-        <visual name='marking_59'><pose>1.528215 1.984532 0.003000 0 0 -0.092519</pose><geometry><box><size>0.035248 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
-        <visual name='marking_60'><pose>1.563012 1.978047 0.003000 0 0 -0.274474</pose><geometry><box><size>0.035838 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
-        <visual name='marking_61'><pose>1.596913 1.965188 0.003000 0 0 -0.447953</pose><geometry><box><size>0.036952 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
-        <visual name='marking_62'><pose>1.629339 1.946175 0.003000 0 0 -0.609449</pose><geometry><box><size>0.038471 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
-        <visual name='marking_63'><pose>1.659733 1.921333 0.003000 0 0 -0.757591</pose><geometry><box><size>0.040255 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
-        <visual name='marking_64'><pose>1.687578 1.891088 0.003000 0 0 -0.892705</pose><geometry><box><size>0.042155 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
-        <visual name='marking_65'><pose>1.712395 1.855956 0.003000 0 0 -1.016157</pose><geometry><box><size>0.044036 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
-        <visual name='marking_66'><pose>1.733761 1.816539 0.003000 0 0 -1.129791</pose><geometry><box><size>0.045779 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
-        <visual name='marking_67'><pose>1.751309 1.773512 0.003000 0 0 -1.235580</pose><geometry><box><size>0.047287 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
-        <visual name='marking_68'><pose>1.764740 1.727611 0.003000 0 0 -1.335445</pose><geometry><box><size>0.048484 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
-        <visual name='marking_69'><pose>1.773824 1.679620 0.003000 0 0 -1.431196</pose><geometry><box><size>0.049313 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
-        <visual name='marking_70'><pose>1.778405 1.630362 0.003000 0 0 -1.524529</pose><geometry><box><size>0.049737 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
-        <visual name='marking_71'><pose>1.390889 3.191520 0.003000 0 0 0.000000</pose><geometry><box><size>0.092889 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
-        <visual name='marking_72'><pose>1.576667 3.191520 0.003000 0 0 0.000000</pose><geometry><box><size>0.092889 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
-        <visual name='marking_73'><pose>3.302444 3.211040 0.003000 0 0 0.000000</pose><geometry><box><size>0.092889 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
-        <visual name='marking_74'><pose>3.546889 3.254960 0.003000 0 0 0.000000</pose><geometry><box><size>0.092889 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
-        <visual name='marking_75'><pose>3.803556 3.328160 0.003000 0 0 0.000000</pose><geometry><box><size>0.097778 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
-        <visual name='marking_76'><pose>4.043111 3.328160 0.003000 0 0 0.000000</pose><geometry><box><size>0.097778 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
-        <visual name='marking_77'><pose>1.557111 2.679120 0.003000 0 0 -1.593561</pose><geometry><box><size>0.214776 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
-        <visual name='marking_78'><pose>1.547333 2.381440 0.003000 0 0 -1.598618</pose><geometry><box><size>0.175748 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
-        <visual name='marking_79'><pose>2.838000 2.093520 0.003000 0 0 0.530929</pose><geometry><box><size>0.096379 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
-        <visual name='marking_80'><pose>2.989556 2.130120 0.003000 0 0 0.043372</pose><geometry><box><size>0.112550 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
-        <visual name='marking_81'><pose>2.776889 1.861720 0.003000 0 0 -1.665920</pose><geometry><box><size>0.102945 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
-        <visual name='marking_82'><pose>2.769556 1.566480 0.003000 0 0 -1.529078</pose><geometry><box><size>0.117222 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
-        <visual name='marking_83'><pose>2.818444 1.207800 0.003000 0 0 -1.224660</pose><geometry><box><size>0.129692 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
-        <visual name='marking_84'><pose>2.916222 0.990640 0.003000 0 0 -1.067184</pose><geometry><box><size>0.111435 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
-        <visual name='marking_85'><pose>3.053111 0.775920 0.003000 0 0 -0.971530</pose><geometry><box><size>0.130015 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
-        <visual name='marking_86'><pose>3.194889 0.573400 0.003000 0 0 -0.784488</pose><geometry><box><size>0.117430 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
-        <visual name='marking_87'><pose>3.986889 0.400160 0.003000 0 0 0.000000</pose><geometry><box><size>0.151556 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
-        <visual name='marking_88'><pose>4.214222 0.400160 0.003000 0 0 0.000000</pose><geometry><box><size>0.117333 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_0'><pose>1.349333 2.910920 0.003000 0 0 -1.570796</pose><geometry><box><size>0.102480 0.026000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_1'><pose>1.422667 2.910920 0.003000 0 0 -1.570796</pose><geometry><box><size>0.102480 0.026000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_2'><pose>1.496000 2.910920 0.003000 0 0 -1.570796</pose><geometry><box><size>0.102480 0.026000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_3'><pose>1.569333 2.910920 0.003000 0 0 -1.570796</pose><geometry><box><size>0.102480 0.026000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_4'><pose>1.642667 2.910920 0.003000 0 0 -1.570796</pose><geometry><box><size>0.102480 0.026000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_5'><pose>1.716000 2.910920 0.003000 0 0 -1.570796</pose><geometry><box><size>0.102480 0.026000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_6'><pose>1.789333 2.910920 0.003000 0 0 -1.570796</pose><geometry><box><size>0.102480 0.026000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_7'><pose>3.089778 2.898720 0.003000 0 0 -1.570796</pose><geometry><box><size>0.097600 0.026000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_8'><pose>3.163111 2.898720 0.003000 0 0 -1.570796</pose><geometry><box><size>0.097600 0.026000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_9'><pose>3.236444 2.898720 0.003000 0 0 -1.570796</pose><geometry><box><size>0.097600 0.026000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_10'><pose>3.309778 2.898720 0.003000 0 0 -1.570796</pose><geometry><box><size>0.097600 0.026000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_11'><pose>3.383111 2.898720 0.003000 0 0 -1.570796</pose><geometry><box><size>0.097600 0.026000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_12'><pose>3.456444 2.898720 0.003000 0 0 -1.570796</pose><geometry><box><size>0.097600 0.026000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_13'><pose>3.529778 2.898720 0.003000 0 0 -1.570796</pose><geometry><box><size>0.097600 0.026000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_14'><pose>3.845111 0.658800 0.003000 0 0 0.000000</pose><geometry><box><size>0.102667 0.026000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_15'><pose>3.845111 0.580720 0.003000 0 0 0.000000</pose><geometry><box><size>0.102667 0.026000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_16'><pose>3.845111 0.502640 0.003000 0 0 0.000000</pose><geometry><box><size>0.102667 0.026000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_17'><pose>3.845111 0.424560 0.003000 0 0 0.000000</pose><geometry><box><size>0.102667 0.026000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_18'><pose>3.845111 0.346480 0.003000 0 0 0.000000</pose><geometry><box><size>0.102667 0.026000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_19'><pose>3.845111 0.268400 0.003000 0 0 0.000000</pose><geometry><box><size>0.102667 0.026000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_20'><pose>3.845111 0.190320 0.003000 0 0 0.000000</pose><geometry><box><size>0.102667 0.026000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_21'><pose>3.845111 0.112240 0.003000 0 0 0.000000</pose><geometry><box><size>0.102667 0.026000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_22'><pose>0.425333 0.702720 0.003000 0 0 0.000000</pose><geometry><box><size>0.107556 0.026000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_23'><pose>0.425333 0.639280 0.003000 0 0 0.000000</pose><geometry><box><size>0.107556 0.026000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_24'><pose>0.425333 0.575840 0.003000 0 0 0.000000</pose><geometry><box><size>0.107556 0.026000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_25'><pose>0.425333 0.512400 0.003000 0 0 0.000000</pose><geometry><box><size>0.107556 0.026000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_26'><pose>0.425333 0.448960 0.003000 0 0 0.000000</pose><geometry><box><size>0.107556 0.026000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_27'><pose>1.734970 1.614212 0.003000 0 0 -1.624819</pose><geometry><box><size>0.021689 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_28'><pose>1.732638 1.592740 0.003000 0 0 -1.733455</pose><geometry><box><size>0.021571 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_29'><pose>1.728013 1.571821 0.003000 0 0 -1.843860</pose><geometry><box><size>0.021342 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_30'><pose>1.721176 1.551813 0.003000 0 0 -1.957202</pose><geometry><box><size>0.021015 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_31'><pose>1.712242 1.533057 0.003000 0 0 -2.074612</pose><geometry><box><size>0.020606 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_32'><pose>1.701365 1.515876 0.003000 0 0 -2.197141</pose><geometry><box><size>0.020141 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_33'><pose>1.688731 1.500562 0.003000 0 0 -2.325683</pose><geometry><box><size>0.019647 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_34'><pose>1.674555 1.487378 0.003000 0 0 -2.460854</pose><geometry><box><size>0.019159 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_35'><pose>1.659081 1.476549 0.003000 0 0 -2.602843</pose><geometry><box><size>0.018710 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_36'><pose>1.642574 1.468262 0.003000 0 0 -2.751259</pose><geometry><box><size>0.018335 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_37'><pose>1.625315 1.462657 0.003000 0 0 -2.905010</pose><geometry><box><size>0.018065 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_38'><pose>1.607600 1.459830 0.003000 0 0 -3.062315</pose><geometry><box><size>0.017924 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_39'><pose>1.589733 1.459830 0.003000 0 0 3.062315</pose><geometry><box><size>0.017924 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_40'><pose>1.572018 1.462657 0.003000 0 0 2.905010</pose><geometry><box><size>0.018065 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_41'><pose>1.554759 1.468262 0.003000 0 0 2.751259</pose><geometry><box><size>0.018335 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_42'><pose>1.538252 1.476549 0.003000 0 0 2.602843</pose><geometry><box><size>0.018710 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_43'><pose>1.522778 1.487378 0.003000 0 0 2.460854</pose><geometry><box><size>0.019159 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_44'><pose>1.508603 1.500562 0.003000 0 0 2.325683</pose><geometry><box><size>0.019647 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_45'><pose>1.495969 1.515876 0.003000 0 0 2.197141</pose><geometry><box><size>0.020141 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_46'><pose>1.485091 1.533057 0.003000 0 0 2.074612</pose><geometry><box><size>0.020606 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_47'><pose>1.476158 1.551813 0.003000 0 0 1.957202</pose><geometry><box><size>0.021015 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_48'><pose>1.469320 1.571821 0.003000 0 0 1.843860</pose><geometry><box><size>0.021342 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_49'><pose>1.464696 1.592740 0.003000 0 0 1.733455</pose><geometry><box><size>0.021571 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_50'><pose>1.462363 1.614212 0.003000 0 0 1.624819</pose><geometry><box><size>0.021689 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_51'><pose>1.462363 1.635868 0.003000 0 0 1.516774</pose><geometry><box><size>0.021689 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_52'><pose>1.464696 1.657340 0.003000 0 0 1.408138</pose><geometry><box><size>0.021571 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_53'><pose>1.469320 1.678259 0.003000 0 0 1.297732</pose><geometry><box><size>0.021342 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_54'><pose>1.476158 1.698267 0.003000 0 0 1.184391</pose><geometry><box><size>0.021015 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_55'><pose>1.485091 1.717023 0.003000 0 0 1.066981</pose><geometry><box><size>0.020606 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_56'><pose>1.495969 1.734204 0.003000 0 0 0.944451</pose><geometry><box><size>0.020141 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_57'><pose>1.508603 1.749518 0.003000 0 0 0.815910</pose><geometry><box><size>0.019647 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_58'><pose>1.522778 1.762702 0.003000 0 0 0.680739</pose><geometry><box><size>0.019159 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_59'><pose>1.538252 1.773531 0.003000 0 0 0.538749</pose><geometry><box><size>0.018710 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_60'><pose>1.554759 1.781818 0.003000 0 0 0.390334</pose><geometry><box><size>0.018335 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_61'><pose>1.572018 1.787423 0.003000 0 0 0.236582</pose><geometry><box><size>0.018065 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_62'><pose>1.589733 1.790250 0.003000 0 0 0.079277</pose><geometry><box><size>0.017924 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_63'><pose>1.607600 1.790250 0.003000 0 0 -0.079277</pose><geometry><box><size>0.017924 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_64'><pose>1.625315 1.787423 0.003000 0 0 -0.236582</pose><geometry><box><size>0.018065 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_65'><pose>1.642574 1.781818 0.003000 0 0 -0.390334</pose><geometry><box><size>0.018335 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_66'><pose>1.659081 1.773531 0.003000 0 0 -0.538749</pose><geometry><box><size>0.018710 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_67'><pose>1.674555 1.762702 0.003000 0 0 -0.680739</pose><geometry><box><size>0.019159 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_68'><pose>1.688731 1.749518 0.003000 0 0 -0.815910</pose><geometry><box><size>0.019647 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_69'><pose>1.701365 1.734204 0.003000 0 0 -0.944451</pose><geometry><box><size>0.020141 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_70'><pose>1.712242 1.717023 0.003000 0 0 -1.066981</pose><geometry><box><size>0.020606 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_71'><pose>1.721176 1.698267 0.003000 0 0 -1.184391</pose><geometry><box><size>0.021015 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_72'><pose>1.728013 1.678259 0.003000 0 0 -1.297732</pose><geometry><box><size>0.021342 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_73'><pose>1.732638 1.657340 0.003000 0 0 -1.408138</pose><geometry><box><size>0.021571 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_74'><pose>1.734970 1.635868 0.003000 0 0 -1.516774</pose><geometry><box><size>0.021689 0.012000 0.002000</size></box></geometry><material><ambient>0.93 0.91 0.82 1</ambient><diffuse>0.93 0.91 0.82 1</diffuse></material></visual>
+        <visual name='marking_75'><pose>0.380000 0.950000 0.003000 0 0 1.570796</pose><geometry><box><size>0.100000 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_76'><pose>0.380000 1.180000 0.003000 0 0 1.570796</pose><geometry><box><size>0.100000 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_77'><pose>0.380000 1.410000 0.003000 0 0 1.570796</pose><geometry><box><size>0.100000 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_78'><pose>0.380000 1.640000 0.003000 0 0 1.570796</pose><geometry><box><size>0.100000 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_79'><pose>0.380000 1.870000 0.003000 0 0 1.570796</pose><geometry><box><size>0.100000 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_80'><pose>0.380000 2.100000 0.003000 0 0 1.570796</pose><geometry><box><size>0.100000 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_81'><pose>0.380000 2.330000 0.003000 0 0 1.570796</pose><geometry><box><size>0.100000 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_82'><pose>0.380000 2.560000 0.003000 0 0 1.570796</pose><geometry><box><size>0.100000 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_83'><pose>0.380000 2.790000 0.003000 0 0 1.570796</pose><geometry><box><size>0.100000 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_84'><pose>0.426703 3.013459 0.003000 0 0 1.292497</pose><geometry><box><size>0.100000 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_85'><pose>0.478076 3.193267 0.003000 0 0 1.292497</pose><geometry><box><size>0.014005 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_86'><pose>0.521713 3.210428 0.003000 0 0 0.244979</pose><geometry><box><size>0.085995 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_87'><pose>0.738053 3.264513 0.003000 0 0 0.244979</pose><geometry><box><size>0.100000 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_88'><pose>0.966146 3.280000 0.003000 0 0 0.000000</pose><geometry><box><size>0.100000 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_89'><pose>1.196146 3.280000 0.003000 0 0 0.000000</pose><geometry><box><size>0.100000 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_90'><pose>1.426146 3.280000 0.003000 0 0 0.000000</pose><geometry><box><size>0.100000 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_91'><pose>1.656146 3.280000 0.003000 0 0 0.000000</pose><geometry><box><size>0.100000 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_92'><pose>1.886146 3.280000 0.003000 0 0 0.000000</pose><geometry><box><size>0.100000 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_93'><pose>2.116146 3.280000 0.003000 0 0 0.000000</pose><geometry><box><size>0.100000 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_94'><pose>2.346146 3.280000 0.003000 0 0 0.000000</pose><geometry><box><size>0.100000 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_95'><pose>2.576146 3.280000 0.003000 0 0 0.000000</pose><geometry><box><size>0.100000 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_96'><pose>2.806146 3.280000 0.003000 0 0 0.000000</pose><geometry><box><size>0.100000 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_97'><pose>3.036146 3.280000 0.003000 0 0 0.000000</pose><geometry><box><size>0.100000 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_98'><pose>3.266146 3.280000 0.003000 0 0 0.000000</pose><geometry><box><size>0.100000 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_99'><pose>3.496146 3.280000 0.003000 0 0 0.000000</pose><geometry><box><size>0.100000 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_100'><pose>3.726146 3.280000 0.003000 0 0 0.000000</pose><geometry><box><size>0.100000 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_101'><pose>3.955803 3.286200 0.003000 0 0 0.110657</pose><geometry><box><size>0.100000 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_102'><pose>1.550000 3.230000 0.003000 0 0 -1.570796</pose><geometry><box><size>0.100000 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_103'><pose>1.550000 3.000000 0.003000 0 0 -1.570796</pose><geometry><box><size>0.100000 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_104'><pose>1.550000 2.770000 0.003000 0 0 -1.570796</pose><geometry><box><size>0.100000 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_105'><pose>1.544366 2.540144 0.003000 0 0 -1.622033</pose><geometry><box><size>0.100000 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_106'><pose>1.532587 2.310446 0.003000 0 0 -1.622033</pose><geometry><box><size>0.100000 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_107'><pose>1.436850 2.106576 0.003000 0 0 -2.116451</pose><geometry><box><size>0.100000 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_108'><pose>1.319356 1.908873 0.003000 0 0 -2.089942</pose><geometry><box><size>0.100000 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_109'><pose>1.215025 1.726295 0.003000 0 0 -2.089942</pose><geometry><box><size>0.060570 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_110'><pose>1.201269 1.680326 0.003000 0 0 -1.506369</pose><geometry><box><size>0.039430 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_111'><pose>1.214127 1.481025 0.003000 0 0 -1.506369</pose><geometry><box><size>0.100000 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_112'><pose>1.337088 1.315489 0.003000 0 0 -0.566729</pose><geometry><box><size>0.100000 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_113'><pose>1.519474 1.199426 0.003000 0 0 -0.566729</pose><geometry><box><size>0.072366 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_114'><pose>1.562952 1.184811 0.003000 0 0 0.355636</pose><geometry><box><size>0.027634 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_115'><pose>1.744641 1.252295 0.003000 0 0 0.355636</pose><geometry><box><size>0.100000 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_116'><pose>1.957135 1.339433 0.003000 0 0 0.475695</pose><geometry><box><size>0.100000 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_117'><pose>2.161599 1.444763 0.003000 0 0 0.475695</pose><geometry><box><size>0.100000 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_118'><pose>1.565355 2.224645 0.003000 0 0 -0.785398</pose><geometry><box><size>0.100000 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_119'><pose>1.727990 2.062010 0.003000 0 0 -0.785398</pose><geometry><box><size>0.100000 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_120'><pose>1.888143 1.896960 0.003000 0 0 -0.812419</pose><geometry><box><size>0.100000 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_121'><pose>2.039371 1.724005 0.003000 0 0 -0.907593</pose><geometry><box><size>0.100000 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_122'><pose>2.180969 1.542759 0.003000 0 0 -0.907593</pose><geometry><box><size>0.100000 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_123'><pose>0.300000 0.570000 0.003000 0 0 0.000000</pose><geometry><box><size>0.100000 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_124'><pose>0.530000 0.570000 0.003000 0 0 0.000000</pose><geometry><box><size>0.100000 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_125'><pose>0.726977 0.667349 0.003000 0 0 0.654083</pose><geometry><box><size>0.100000 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_126'><pose>0.884913 0.788433 0.003000 0 0 0.654083</pose><geometry><box><size>0.038021 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_127'><pose>0.921195 0.822608 0.003000 0 0 0.817645</pose><geometry><box><size>0.061979 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_128'><pose>1.065499 0.976533 0.003000 0 0 0.817645</pose><geometry><box><size>0.100000 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_129'><pose>1.194304 1.113925 0.003000 0 0 0.817645</pose><geometry><box><size>0.016655 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_130'><pose>1.241073 1.127041 0.003000 0 0 0.169778</pose><geometry><box><size>0.083345 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_131'><pose>1.459558 1.164496 0.003000 0 0 0.169778</pose><geometry><box><size>0.100000 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_132'><pose>0.397087 0.853010 0.003000 0 0 -1.222025</pose><geometry><box><size>0.100000 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_133'><pose>0.459300 0.681924 0.003000 0 0 -1.222025</pose><geometry><box><size>0.004094 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_134'><pose>0.497706 0.650374 0.003000 0 0 -0.665969</pose><geometry><box><size>0.095906 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_135'><pose>2.273811 1.504096 0.003000 0 0 0.502843</pose><geometry><box><size>0.100000 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_136'><pose>2.475340 1.614937 0.003000 0 0 0.502843</pose><geometry><box><size>0.100000 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_137'><pose>2.654575 1.747512 0.003000 0 0 1.093451</pose><geometry><box><size>0.100000 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_138'><pose>2.758636 1.948696 0.003000 0 0 1.093451</pose><geometry><box><size>0.093005 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_139'><pose>2.782600 1.992340 0.003000 0 0 0.732815</pose><geometry><box><size>0.006995 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_140'><pose>2.918992 2.115093 0.003000 0 0 0.732815</pose><geometry><box><size>0.100000 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_141'><pose>3.089950 2.268955 0.003000 0 0 0.732815</pose><geometry><box><size>0.100000 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_142'><pose>3.207317 2.455366 0.003000 0 0 1.317122</pose><geometry><box><size>0.100000 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_143'><pose>3.250000 2.679923 0.003000 0 0 1.570796</pose><geometry><box><size>0.100000 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_144'><pose>3.250000 2.909923 0.003000 0 0 1.570796</pose><geometry><box><size>0.100000 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_145'><pose>3.250000 3.139923 0.003000 0 0 1.570796</pose><geometry><box><size>0.100000 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_146'><pose>3.226337 2.331215 0.003000 0 0 -0.385158</pose><geometry><box><size>0.100000 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_147'><pose>3.439487 2.244803 0.003000 0 0 -0.385158</pose><geometry><box><size>0.100000 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_148'><pose>3.633693 2.127466 0.003000 0 0 -0.714091</pose><geometry><box><size>0.100000 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_149'><pose>3.807502 1.976832 0.003000 0 0 -0.714091</pose><geometry><box><size>0.100000 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_150'><pose>3.938101 1.790229 0.003000 0 0 -1.039072</pose><geometry><box><size>0.100000 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_151'><pose>4.039682 1.617540 0.003000 0 0 -1.039072</pose><geometry><box><size>0.040700 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_152'><pose>4.050000 1.570350 0.003000 0 0 -1.570796</pose><geometry><box><size>0.059300 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_153'><pose>4.050000 1.360700 0.003000 0 0 -1.570796</pose><geometry><box><size>0.100000 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_154'><pose>2.276008 1.460422 0.003000 0 0 -0.402321</pose><geometry><box><size>0.100000 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_155'><pose>2.487643 1.370365 0.003000 0 0 -0.402321</pose><geometry><box><size>0.100000 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_156'><pose>2.676636 1.289942 0.003000 0 0 -0.402321</pose><geometry><box><size>0.050784 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_157'><pose>2.715895 1.261214 0.003000 0 0 -0.868539</pose><geometry><box><size>0.049216 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_158'><pose>2.848060 1.105019 0.003000 0 0 -0.868539</pose><geometry><box><size>0.100000 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_159'><pose>2.986469 0.921742 0.003000 0 0 -0.976037</pose><geometry><box><size>0.100000 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_160'><pose>3.115340 0.731237 0.003000 0 0 -0.976037</pose><geometry><box><size>0.100000 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_161'><pose>3.274093 0.566544 0.003000 0 0 -0.740652</pose><geometry><box><size>0.100000 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_162'><pose>3.443840 0.411347 0.003000 0 0 -0.740652</pose><geometry><box><size>0.100000 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_163'><pose>3.653713 0.367686 0.003000 0 0 0.049958</pose><geometry><box><size>0.100000 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_164'><pose>3.883426 0.379171 0.003000 0 0 0.049958</pose><geometry><box><size>0.100000 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
+        <visual name='marking_165'><pose>4.081601 0.389080 0.003000 0 0 0.049958</pose><geometry><box><size>0.036845 0.013000 0.002000</size></box></geometry><material><ambient>0.95 0.76 0.19 1</ambient><diffuse>0.95 0.76 0.19 1</diffuse></material></visual>
       </link>
     </model>
     <model name='arena_details'>
@@ -154,367 +231,351 @@
     </model>
     <model name='wall_west_planting_00'>
       <static>true</static>
-      <pose>0.821333 3.157360 0.175000 0 0 0.116898</pose>
+      <pose>0.880000 2.991440 0.175000 0 0 0.152376</pose>
       <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.173364 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.173364 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+        <collision name='barrier'><geometry><box><size>0.134601 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.134601 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
       </link>
     </model>
     <model name='wall_west_planting_01'>
       <static>true</static>
-      <pose>0.990000 3.162240 0.175000 0 0 -0.056977</pose>
+      <pose>1.009556 2.989000 0.175000 0 0 -0.182785</pose>
       <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.177389 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.177389 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+        <collision name='barrier'><geometry><box><size>0.140236 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.140236 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
       </link>
     </model>
     <model name='wall_west_planting_02'>
       <static>true</static>
-      <pose>1.146444 3.125640 0.175000 0 0 -0.420740</pose>
+      <pose>1.126889 2.945080 0.175000 0 0 -0.553493</pose>
       <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.161324 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.161324 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+        <collision name='barrier'><geometry><box><size>0.126686 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.126686 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
       </link>
     </model>
     <model name='wall_west_planting_03'>
       <static>true</static>
-      <pose>1.256444 3.040240 0.175000 0 0 -0.941134</pose>
+      <pose>1.207556 2.857240 0.175000 0 0 -1.089162</pose>
       <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.138834 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.138834 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+        <collision name='barrier'><geometry><box><size>0.132648 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.132648 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
       </link>
     </model>
     <model name='wall_west_planting_04'>
       <static>true</static>
-      <pose>1.317556 2.913360 0.175000 0 0 -1.278838</pose>
+      <pose>1.249111 2.732800 0.175000 0 0 -1.393772</pose>
       <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.158869 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.158869 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+        <collision name='barrier'><geometry><box><size>0.144809 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.144809 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
       </link>
     </model>
     <model name='wall_west_planting_05'>
       <static>true</static>
-      <pose>1.332222 2.725480 0.175000 0 0 -1.634655</pose>
+      <pose>1.251556 2.566880 0.175000 0 0 -1.670645</pose>
       <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.235828 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.235828 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+        <collision name='barrier'><geometry><box><size>0.202177 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.202177 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
       </link>
     </model>
     <model name='wall_west_planting_06'>
       <static>true</static>
-      <pose>1.293111 2.459520 0.175000 0 0 -1.777845</pose>
+      <pose>1.205111 2.347280 0.175000 0 0 -1.862754</pose>
       <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.315163 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.315163 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+        <collision name='barrier'><geometry><box><size>0.260782 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.260782 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
       </link>
     </model>
     <model name='wall_west_planting_07'>
       <static>true</static>
-      <pose>1.190444 2.127680 0.175000 0 0 -1.944912</pose>
+      <pose>1.073111 2.088640 0.175000 0 0 -2.179975</pose>
       <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.393954 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.393954 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+        <collision name='barrier'><geometry><box><size>0.339220 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.339220 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
       </link>
     </model>
     <model name='wall_west_planting_08'>
       <static>true</static>
-      <pose>1.073111 1.769000 0.175000 0 0 -1.825865</pose>
+      <pose>0.938667 1.815360 0.175000 0 0 -1.849577</pose>
       <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.374151 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.374151 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+        <collision name='barrier'><geometry><box><size>0.290255 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.290255 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
       </link>
     </model>
     <model name='wall_west_planting_09'>
       <static>true</static>
-      <pose>0.985111 1.420080 0.175000 0 0 -1.809459</pose>
-      <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.357565 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.357565 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
-      </link>
-    </model>
-    <model name='wall_west_planting_10'>
-      <static>true</static>
-      <pose>0.872667 1.112640 0.175000 0 0 -2.049371</pose>
-      <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.313868 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.313868 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
-      </link>
-    </model>
-    <model name='wall_west_planting_11'>
-      <static>true</static>
-      <pose>0.711333 0.851560 0.175000 0 0 -2.199291</pose>
-      <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.313672 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.313672 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
-      </link>
-    </model>
-    <model name='wall_west_planting_12'>
-      <static>true</static>
-      <pose>0.584222 0.690520 0.175000 0 0 -2.357104</pose>
-      <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.109615 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.109615 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
-      </link>
-    </model>
-    <model name='wall_west_planting_13'>
-      <static>true</static>
-      <pose>0.513333 0.673440 0.175000 0 0 2.623230</pose>
-      <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.084796 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.084796 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
-      </link>
-    </model>
-    <model name='wall_west_planting_14'>
-      <static>true</static>
-      <pose>0.474222 0.761280 0.175000 0 0 1.642233</pose>
-      <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.142989 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.142989 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
-      </link>
-    </model>
-    <model name='wall_west_planting_15'>
-      <static>true</static>
-      <pose>0.481556 0.919880 0.175000 0 0 1.436233</pose>
-      <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.188207 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.188207 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
-      </link>
-    </model>
-    <model name='wall_west_planting_16'>
-      <static>true</static>
-      <pose>0.503556 1.127280 0.175000 0 0 1.487504</pose>
-      <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.241055 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.241055 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
-      </link>
-    </model>
-    <model name='wall_west_planting_17'>
-      <static>true</static>
-      <pose>0.515778 1.371280 0.175000 0 0 1.551533</pose>
-      <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.259807 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.259807 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
-      </link>
-    </model>
-    <model name='wall_west_planting_18'>
-      <static>true</static>
-      <pose>0.513333 1.637240 0.175000 0 0 1.605933</pose>
-      <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.284332 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.284332 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
-      </link>
-    </model>
-    <model name='wall_west_planting_19'>
-      <static>true</static>
-      <pose>0.508444 1.922720 0.175000 0 0 1.570796</pose>
-      <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.298800 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.298800 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
-      </link>
-    </model>
-    <model name='wall_west_planting_20'>
-      <static>true</static>
-      <pose>0.510889 2.215520 0.175000 0 0 1.554101</pose>
-      <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.298841 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.298841 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
-      </link>
-    </model>
-    <model name='wall_west_planting_21'>
-      <static>true</static>
-      <pose>0.513333 2.491240 0.175000 0 0 1.570796</pose>
+      <pose>0.899556 1.549400 0.175000 0 0 -1.570796</pose>
       <link name='wall'>
         <collision name='barrier'><geometry><box><size>0.264640 0.022000 0.350000</size></box></geometry></collision>
         <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.264640 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
       </link>
     </model>
+    <model name='wall_west_planting_10'>
+      <static>true</static>
+      <pose>0.865333 1.310280 0.175000 0 0 -1.872932</pose>
+      <link name='wall'>
+        <collision name='barrier'><geometry><box><size>0.236019 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.236019 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name='wall_west_planting_11'>
+      <static>true</static>
+      <pose>0.796889 1.137040 0.175000 0 0 -2.065498</pose>
+      <link name='wall'>
+        <collision name='barrier'><geometry><box><size>0.150164 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.150164 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name='wall_west_planting_12'>
+      <static>true</static>
+      <pose>0.735778 1.088240 0.175000 0 0 2.643011</pose>
+      <link name='wall'>
+        <collision name='barrier'><geometry><box><size>0.067232 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.067232 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name='wall_west_planting_13'>
+      <static>true</static>
+      <pose>0.694222 1.159000 0.175000 0 0 1.826424</pose>
+      <link name='wall'>
+        <collision name='barrier'><geometry><box><size>0.122010 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.122010 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name='wall_west_planting_14'>
+      <static>true</static>
+      <pose>0.679556 1.315160 0.175000 0 0 1.570796</pose>
+      <link name='wall'>
+        <collision name='barrier'><geometry><box><size>0.206080 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.206080 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name='wall_west_planting_15'>
+      <static>true</static>
+      <pose>0.682000 1.512800 0.175000 0 0 1.545756</pose>
+      <link name='wall'>
+        <collision name='barrier'><geometry><box><size>0.201261 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.201261 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name='wall_west_planting_16'>
+      <static>true</static>
+      <pose>0.684444 1.720200 0.175000 0 0 1.570796</pose>
+      <link name='wall'>
+        <collision name='barrier'><geometry><box><size>0.225600 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.225600 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name='wall_west_planting_17'>
+      <static>true</static>
+      <pose>0.684444 1.949560 0.175000 0 0 1.570796</pose>
+      <link name='wall'>
+        <collision name='barrier'><geometry><box><size>0.245120 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.245120 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name='wall_west_planting_18'>
+      <static>true</static>
+      <pose>0.686889 2.188680 0.175000 0 0 1.550354</pose>
+      <link name='wall'>
+        <collision name='barrier'><geometry><box><size>0.245170 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.245170 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name='wall_west_planting_19'>
+      <static>true</static>
+      <pose>0.689333 2.418040 0.175000 0 0 1.570796</pose>
+      <link name='wall'>
+        <collision name='barrier'><geometry><box><size>0.225600 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.225600 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name='wall_west_planting_20'>
+      <static>true</static>
+      <pose>0.691778 2.610800 0.175000 0 0 1.541340</pose>
+      <link name='wall'>
+        <collision name='barrier'><geometry><box><size>0.171992 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.171992 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name='wall_west_planting_21'>
+      <static>true</static>
+      <pose>0.708889 2.764520 0.175000 0 0 1.366417</pose>
+      <link name='wall'>
+        <collision name='barrier'><geometry><box><size>0.150528 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.150528 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+      </link>
+    </model>
     <model name='wall_west_planting_22'>
       <static>true</static>
-      <pose>0.518222 2.725480 0.175000 0 0 1.524234</pose>
+      <pose>0.743111 2.881640 0.175000 0 0 1.171623</pose>
       <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.216068 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.216068 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+        <collision name='barrier'><geometry><box><size>0.106631 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.106631 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
       </link>
     </model>
     <model name='wall_west_planting_23'>
       <static>true</static>
-      <pose>0.542667 2.903600 0.175000 0 0 1.309741</pose>
+      <pose>0.789556 2.954840 0.175000 0 0 0.784488</pose>
       <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.157534 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.157534 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
-      </link>
-    </model>
-    <model name='wall_west_planting_24'>
-      <static>true</static>
-      <pose>0.598889 3.032920 0.175000 0 0 0.992061</pose>
-      <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.140073 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.140073 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
-      </link>
-    </model>
-    <model name='wall_west_planting_25'>
-      <static>true</static>
-      <pose>0.686889 3.118320 0.175000 0 0 0.518363</pose>
-      <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.124194 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.124194 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+        <collision name='barrier'><geometry><box><size>0.081984 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.081984 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
       </link>
     </model>
     <model name='wall_north_planting_00'>
       <static>true</static>
-      <pose>1.896889 2.925560 0.175000 0 0 0.385249</pose>
+      <pose>1.989778 2.901160 0.175000 0 0 0.399588</pose>
       <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.174818 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.174818 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+        <collision name='barrier'><geometry><box><size>0.143981 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.143981 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
       </link>
     </model>
     <model name='wall_north_planting_01'>
       <static>true</static>
-      <pose>2.160889 2.957280 0.175000 0 0 0.000000</pose>
+      <pose>2.200000 2.928000 0.175000 0 0 0.000000</pose>
       <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.377556 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.377556 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+        <collision name='barrier'><geometry><box><size>0.299333 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.299333 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
       </link>
     </model>
     <model name='wall_north_planting_02'>
       <static>true</static>
-      <pose>2.544667 2.954840 0.175000 0 0 -0.012323</pose>
+      <pose>2.525111 2.925560 0.175000 0 0 -0.013673</pose>
       <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.402030 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.402030 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+        <collision name='barrier'><geometry><box><size>0.362922 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.362922 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
       </link>
     </model>
     <model name='wall_north_planting_03'>
       <static>true</static>
-      <pose>2.884444 2.915800 0.175000 0 0 -0.252635</pose>
+      <pose>2.794000 2.886520 0.175000 0 0 -0.384524</pose>
       <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.298851 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.298851 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+        <collision name='barrier'><geometry><box><size>0.201138 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.201138 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
       </link>
     </model>
     <model name='wall_north_planting_04'>
       <static>true</static>
-      <pose>3.072667 2.806000 0.175000 0 0 -1.005404</pose>
+      <pose>2.923556 2.781600 0.175000 0 0 -1.050866</pose>
       <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.179382 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.179382 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+        <collision name='barrier'><geometry><box><size>0.163446 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.163446 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
       </link>
     </model>
     <model name='wall_north_planting_05'>
       <static>true</static>
-      <pose>3.102000 2.608360 0.175000 0 0 -1.707444</pose>
+      <pose>2.940667 2.630320 0.175000 0 0 -1.830018</pose>
       <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.257222 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.257222 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+        <collision name='barrier'><geometry><box><size>0.177655 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.177655 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
       </link>
     </model>
     <model name='wall_north_planting_06'>
       <static>true</static>
-      <pose>2.999333 2.469280 0.175000 0 0 -2.972117</pose>
+      <pose>2.862444 2.522960 0.175000 0 0 -2.732130</pose>
       <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.179598 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.179598 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+        <collision name='barrier'><geometry><box><size>0.128577 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.128577 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
       </link>
     </model>
     <model name='wall_north_planting_07'>
       <static>true</static>
-      <pose>2.838000 2.391200 0.175000 0 0 -2.444586</pose>
+      <pose>2.732889 2.452200 0.175000 0 0 -2.577846</pose>
       <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.203655 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.203655 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+        <collision name='barrier'><geometry><box><size>0.179517 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.179517 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
       </link>
     </model>
     <model name='wall_north_planting_08'>
       <static>true</static>
-      <pose>2.708444 2.222840 0.175000 0 0 -2.044441</pose>
+      <pose>2.608222 2.330200 0.175000 0 0 -2.167052</pose>
       <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.241799 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.241799 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+        <collision name='barrier'><geometry><box><size>0.188828 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.188828 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
       </link>
     </model>
     <model name='wall_north_planting_09'>
       <static>true</static>
-      <pose>2.608222 2.000800 0.175000 0 0 -1.948329</pose>
+      <pose>2.508000 2.196000 0.175000 0 0 -2.266430</pose>
       <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.257986 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.257986 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+        <collision name='barrier'><geometry><box><size>0.158570 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.158570 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
       </link>
     </model>
     <model name='wall_north_planting_10'>
       <static>true</static>
-      <pose>2.508000 1.842200 0.175000 0 0 -2.484584</pose>
+      <pose>2.398000 2.088640 0.175000 0 0 -2.467739</pose>
       <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.141833 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.141833 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+        <collision name='barrier'><geometry><box><size>0.162410 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.162410 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
       </link>
     </model>
     <model name='wall_north_planting_11'>
       <static>true</static>
-      <pose>2.314889 1.815360 0.175000 0 0 3.036905</pose>
+      <pose>2.251333 2.049600 0.175000 0 0 3.028006</pose>
       <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.286201 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.286201 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+        <collision name='barrier'><geometry><box><size>0.178221 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.178221 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
       </link>
     </model>
     <model name='wall_north_planting_12'>
       <static>true</static>
-      <pose>2.102222 1.873920 0.175000 0 0 2.601976</pose>
+      <pose>2.116889 2.098400 0.175000 0 0 2.467739</pose>
       <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.176959 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.176959 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+        <collision name='barrier'><geometry><box><size>0.131128 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.131128 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
       </link>
     </model>
     <model name='wall_north_planting_13'>
       <static>true</static>
-      <pose>1.980000 1.995920 0.175000 0 0 2.130214</pose>
+      <pose>2.028889 2.166720 0.175000 0 0 2.498965</pose>
       <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.190246 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.190246 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+        <collision name='barrier'><geometry><box><size>0.103714 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.103714 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
       </link>
     </model>
     <model name='wall_north_planting_14'>
       <static>true</static>
-      <pose>1.889556 2.169160 0.175000 0 0 1.982528</pose>
+      <pose>1.965333 2.266760 0.175000 0 0 1.903417</pose>
       <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.213676 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.213676 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+        <collision name='barrier'><geometry><box><size>0.155727 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.155727 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
       </link>
     </model>
     <model name='wall_north_planting_15'>
       <static>true</static>
-      <pose>1.804000 2.386320 0.175000 0 0 1.916932</pose>
+      <pose>1.904222 2.432680 0.175000 0 0 1.938580</pose>
       <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.265384 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.265384 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+        <collision name='barrier'><geometry><box><size>0.209960 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.209960 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
       </link>
     </model>
     <model name='wall_north_planting_16'>
       <static>true</static>
-      <pose>1.747778 2.593720 0.175000 0 0 1.712948</pose>
+      <pose>1.855333 2.603480 0.175000 0 0 1.730996</pose>
       <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.178540 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.178540 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+        <collision name='barrier'><geometry><box><size>0.159242 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.159242 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
       </link>
     </model>
     <model name='wall_north_planting_17'>
       <static>true</static>
-      <pose>1.750222 2.745000 0.175000 0 0 1.351742</pose>
+      <pose>1.857778 2.737680 0.175000 0 0 1.325389</pose>
       <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.140986 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.140986 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+        <collision name='barrier'><geometry><box><size>0.126737 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.126737 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
       </link>
     </model>
     <model name='wall_north_planting_18'>
       <static>true</static>
-      <pose>1.791778 2.852360 0.175000 0 0 0.995661</pose>
+      <pose>1.899333 2.835280 0.175000 0 0 0.967659</pose>
       <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.104866 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.104866 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+        <collision name='barrier'><geometry><box><size>0.100808 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.100808 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
       </link>
     </model>
     <model name='wall_northeast_planting_00'>
       <static>true</static>
-      <pose>4.312000 2.991440 0.175000 0 0 2.648411</pose>
+      <pose>4.312000 2.918240 0.175000 0 0 2.648411</pose>
       <link name='wall'>
         <collision name='barrier'><geometry><box><size>0.150308 0.022000 0.350000</size></box></geometry></collision>
         <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.150308 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
@@ -522,7 +583,7 @@
     </model>
     <model name='wall_northeast_planting_01'>
       <static>true</static>
-      <pose>4.175111 3.050000 0.175000 0 0 2.820388</pose>
+      <pose>4.175111 2.976800 0.175000 0 0 2.820388</pose>
       <link name='wall'>
         <collision name='barrier'><geometry><box><size>0.160572 0.022000 0.350000</size></box></geometry></collision>
         <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.160572 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
@@ -530,7 +591,7 @@
     </model>
     <model name='wall_northeast_planting_02'>
       <static>true</static>
-      <pose>4.018667 3.074400 0.175000 0 0 3.141593</pose>
+      <pose>4.018667 3.001200 0.175000 0 0 3.141593</pose>
       <link name='wall'>
         <collision name='barrier'><geometry><box><size>0.172222 0.022000 0.350000</size></box></geometry></collision>
         <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.172222 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
@@ -538,7 +599,7 @@
     </model>
     <model name='wall_northeast_planting_03'>
       <static>true</static>
-      <pose>3.859778 3.050000 0.175000 0 0 -2.830082</pose>
+      <pose>3.859778 2.976800 0.175000 0 0 -2.830082</pose>
       <link name='wall'>
         <collision name='barrier'><geometry><box><size>0.165218 0.022000 0.350000</size></box></geometry></collision>
         <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.165218 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
@@ -546,7 +607,7 @@
     </model>
     <model name='wall_northeast_planting_04'>
       <static>true</static>
-      <pose>3.715556 2.981680 0.175000 0 0 -2.571083</pose>
+      <pose>3.715556 2.908480 0.175000 0 0 -2.571083</pose>
       <link name='wall'>
         <collision name='barrier'><geometry><box><size>0.168648 0.022000 0.350000</size></box></geometry></collision>
         <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.168648 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
@@ -554,7 +615,7 @@
     </model>
     <model name='wall_northeast_planting_05'>
       <static>true</static>
-      <pose>3.600667 2.881640 0.175000 0 0 -2.262136</pose>
+      <pose>3.600667 2.808440 0.175000 0 0 -2.262136</pose>
       <link name='wall'>
         <collision name='barrier'><geometry><box><size>0.151692 0.022000 0.350000</size></box></geometry></collision>
         <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.151692 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
@@ -562,7 +623,7 @@
     </model>
     <model name='wall_northeast_planting_06'>
       <static>true</static>
-      <pose>3.583556 2.766960 0.175000 0 0 -1.106420</pose>
+      <pose>3.583556 2.693760 0.175000 0 0 -1.106420</pose>
       <link name='wall'>
         <collision name='barrier'><geometry><box><size>0.136992 0.022000 0.350000</size></box></geometry></collision>
         <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.136992 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
@@ -570,7 +631,7 @@
     </model>
     <model name='wall_northeast_planting_07'>
       <static>true</static>
-      <pose>3.666667 2.662040 0.175000 0 0 -0.711457</pose>
+      <pose>3.666667 2.588840 0.175000 0 0 -0.711457</pose>
       <link name='wall'>
         <collision name='barrier'><geometry><box><size>0.148004 0.022000 0.350000</size></box></geometry></collision>
         <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.148004 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
@@ -578,7 +639,7 @@
     </model>
     <model name='wall_northeast_planting_08'>
       <static>true</static>
-      <pose>3.781556 2.564440 0.175000 0 0 -0.697764</pose>
+      <pose>3.781556 2.491240 0.175000 0 0 -0.697764</pose>
       <link name='wall'>
         <collision name='barrier'><geometry><box><size>0.165501 0.022000 0.350000</size></box></geometry></collision>
         <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.165501 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
@@ -586,7 +647,7 @@
     </model>
     <model name='wall_northeast_planting_09'>
       <static>true</static>
-      <pose>3.896444 2.449760 0.175000 0 0 -0.867642</pose>
+      <pose>3.896444 2.376560 0.175000 0 0 -0.867642</pose>
       <link name='wall'>
         <collision name='barrier'><geometry><box><size>0.172333 0.022000 0.350000</size></box></geometry></collision>
         <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.172333 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
@@ -594,7 +655,7 @@
     </model>
     <model name='wall_northeast_planting_10'>
       <static>true</static>
-      <pose>3.991778 2.325320 0.175000 0 0 -0.972773</pose>
+      <pose>3.991778 2.252120 0.175000 0 0 -0.972773</pose>
       <link name='wall'>
         <collision name='barrier'><geometry><box><size>0.153619 0.022000 0.350000</size></box></geometry></collision>
         <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.153619 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
@@ -602,7 +663,7 @@
     </model>
     <model name='wall_northeast_planting_11'>
       <static>true</static>
-      <pose>4.087111 2.208200 0.175000 0 0 -0.806708</pose>
+      <pose>4.087111 2.135000 0.175000 0 0 -0.806708</pose>
       <link name='wall'>
         <collision name='barrier'><geometry><box><size>0.161454 0.022000 0.350000</size></box></geometry></collision>
         <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.161454 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
@@ -610,7 +671,7 @@
     </model>
     <model name='wall_northeast_planting_12'>
       <static>true</static>
-      <pose>4.202000 2.093520 0.175000 0 0 -0.764084</pose>
+      <pose>4.202000 2.020320 0.175000 0 0 -0.764084</pose>
       <link name='wall'>
         <collision name='barrier'><geometry><box><size>0.175279 0.022000 0.350000</size></box></geometry></collision>
         <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.175279 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
@@ -618,7 +679,7 @@
     </model>
     <model name='wall_northeast_planting_13'>
       <static>true</static>
-      <pose>4.294889 1.993480 0.175000 0 0 -0.917071</pose>
+      <pose>4.294889 1.920280 0.175000 0 0 -0.917071</pose>
       <link name='wall'>
         <collision name='barrier'><geometry><box><size>0.110507 0.022000 0.350000</size></box></geometry></collision>
         <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.110507 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
@@ -626,7 +687,7 @@
     </model>
     <model name='wall_northeast_planting_14'>
       <static>true</static>
-      <pose>4.351111 1.910520 0.175000 0 0 -1.038277</pose>
+      <pose>4.351111 1.837320 0.175000 0 0 -1.038277</pose>
       <link name='wall'>
         <collision name='barrier'><geometry><box><size>0.102294 0.022000 0.350000</size></box></geometry></collision>
         <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.102294 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
@@ -634,231 +695,215 @@
     </model>
     <model name='wall_east_planting_00'>
       <static>true</static>
-      <pose>4.089556 0.705160 0.175000 0 0 3.133061</pose>
+      <pose>4.131111 0.705160 0.175000 0 0 3.131611</pose>
       <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.578021 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.578021 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+        <collision name='barrier'><geometry><box><size>0.494913 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.494913 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
       </link>
     </model>
     <model name='wall_east_planting_01'>
       <static>true</static>
-      <pose>3.669111 0.714920 0.175000 0 0 3.087200</pose>
+      <pose>3.766889 0.724680 0.175000 0 0 2.999950</pose>
       <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.275287 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.275287 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+        <collision name='barrier'><geometry><box><size>0.247979 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.247979 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
       </link>
     </model>
     <model name='wall_east_planting_02'>
       <static>true</static>
-      <pose>3.476000 0.751520 0.175000 0 0 2.678673</pose>
+      <pose>3.573778 0.778360 0.175000 0 0 2.678673</pose>
       <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.137135 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.137135 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+        <collision name='barrier'><geometry><box><size>0.169919 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.169919 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
       </link>
     </model>
     <model name='wall_east_planting_03'>
       <static>true</static>
-      <pose>3.348889 0.841800 0.175000 0 0 2.413642</pose>
+      <pose>3.441778 0.873520 0.175000 0 0 2.357104</pose>
       <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.189365 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.189365 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+        <collision name='barrier'><geometry><box><size>0.171784 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.171784 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
       </link>
     </model>
     <model name='wall_east_planting_04'>
       <static>true</static>
-      <pose>3.219333 0.976000 0.175000 0 0 2.266430</pose>
+      <pose>3.329333 0.997960 0.175000 0 0 2.255397</pose>
       <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.196712 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.196712 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+        <collision name='barrier'><geometry><box><size>0.176085 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.176085 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
       </link>
     </model>
     <model name='wall_east_planting_05'>
       <static>true</static>
-      <pose>3.099556 1.127280 0.175000 0 0 2.215171</pose>
-      <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.201328 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.201328 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
-      </link>
-    </model>
-    <model name='wall_east_planting_06'>
-      <static>true</static>
-      <pose>3.001778 1.285880 0.175000 0 0 2.022964</pose>
-      <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.185032 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.185032 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
-      </link>
-    </model>
-    <model name='wall_east_planting_07'>
-      <static>true</static>
-      <pose>2.923556 1.437160 0.175000 0 0 2.075732</pose>
-      <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.167699 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.167699 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
-      </link>
-    </model>
-    <model name='wall_east_planting_08'>
-      <static>true</static>
-      <pose>2.842889 1.583560 0.175000 0 0 2.073168</pose>
-      <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.178607 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.178607 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
-      </link>
-    </model>
-    <model name='wall_east_planting_09'>
-      <static>true</static>
-      <pose>2.784222 1.722640 0.175000 0 0 1.834248</pose>
-      <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.137414 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.137414 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
-      </link>
-    </model>
-    <model name='wall_east_planting_10'>
-      <static>true</static>
-      <pose>2.776889 1.839760 0.175000 0 0 1.390622</pose>
-      <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.115126 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.115126 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
-      </link>
-    </model>
-    <model name='wall_east_planting_11'>
-      <static>true</static>
-      <pose>2.830667 1.937360 0.175000 0 0 0.784488</pose>
-      <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.130338 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.130338 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
-      </link>
-    </model>
-    <model name='wall_east_planting_12'>
-      <static>true</static>
-      <pose>2.926000 1.995920 0.175000 0 0 0.277819</pose>
-      <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.112760 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.112760 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
-      </link>
-    </model>
-    <model name='wall_east_planting_13'>
-      <static>true</static>
-      <pose>3.028667 1.998360 0.175000 0 0 -0.233333</pose>
-      <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.111526 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.111526 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
-      </link>
-    </model>
-    <model name='wall_east_planting_14'>
-      <static>true</static>
-      <pose>3.116667 1.920280 0.175000 0 0 -1.062925</pose>
-      <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.156793 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.156793 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
-      </link>
-    </model>
-    <model name='wall_east_planting_15'>
-      <static>true</static>
-      <pose>3.214444 1.800720 0.175000 0 0 -0.720752</pose>
-      <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.168679 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.168679 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
-      </link>
-    </model>
-    <model name='wall_east_planting_16'>
-      <static>true</static>
-      <pose>3.331778 1.710440 0.175000 0 0 -0.577070</pose>
-      <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.140172 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.140172 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
-      </link>
-    </model>
-    <model name='wall_east_planting_17'>
-      <static>true</static>
-      <pose>3.436889 1.605520 0.175000 0 0 -0.949686</pose>
+      <pose>3.226667 1.132160 0.175000 0 0 2.191907</pose>
       <link name='wall'>
         <collision name='barrier'><geometry><box><size>0.174021 0.022000 0.350000</size></box></geometry></collision>
         <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.174021 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
       </link>
     </model>
+    <model name='wall_east_planting_06'>
+      <static>true</static>
+      <pose>3.141111 1.268800 0.175000 0 0 2.063363</pose>
+      <link name='wall'>
+        <collision name='barrier'><geometry><box><size>0.161075 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.161075 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name='wall_east_planting_07'>
+      <static>true</static>
+      <pose>3.070222 1.400560 0.175000 0 0 2.065498</pose>
+      <link name='wall'>
+        <collision name='barrier'><geometry><box><size>0.150164 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.150164 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name='wall_east_planting_08'>
+      <static>true</static>
+      <pose>3.011556 1.525000 0.175000 0 0 1.951931</pose>
+      <link name='wall'>
+        <collision name='barrier'><geometry><box><size>0.137431 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.137431 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name='wall_east_planting_09'>
+      <static>true</static>
+      <pose>2.984667 1.642120 0.175000 0 0 1.614326</pose>
+      <link name='wall'>
+        <collision name='barrier'><geometry><box><size>0.118346 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.118346 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name='wall_east_planting_10'>
+      <static>true</static>
+      <pose>3.006667 1.744600 0.175000 0 0 1.085568</pose>
+      <link name='wall'>
+        <collision name='barrier'><geometry><box><size>0.110819 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.110819 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name='wall_east_planting_11'>
+      <static>true</static>
+      <pose>3.075111 1.817800 0.175000 0 0 0.547740</pose>
+      <link name='wall'>
+        <collision name='barrier'><geometry><box><size>0.109080 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.109080 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name='wall_east_planting_12'>
+      <static>true</static>
+      <pose>3.155778 1.842200 0.175000 0 0 -0.066447</pose>
+      <link name='wall'>
+        <collision name='barrier'><geometry><box><size>0.079496 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.079496 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name='wall_east_planting_13'>
+      <static>true</static>
+      <pose>3.231556 1.800720 0.175000 0 0 -0.784488</pose>
+      <link name='wall'>
+        <collision name='barrier'><geometry><box><size>0.116522 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.116522 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name='wall_east_planting_14'>
+      <static>true</static>
+      <pose>3.322000 1.700680 0.175000 0 0 -0.871240</pose>
+      <link name='wall'>
+        <collision name='barrier'><geometry><box><size>0.165450 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.165450 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name='wall_east_planting_15'>
+      <static>true</static>
+      <pose>3.422222 1.581120 0.175000 0 0 -0.875163</pose>
+      <link name='wall'>
+        <collision name='barrier'><geometry><box><size>0.158570 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.158570 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name='wall_east_planting_16'>
+      <static>true</static>
+      <pose>3.512667 1.451800 0.175000 0 0 -1.039786</pose>
+      <link name='wall'>
+        <collision name='barrier'><geometry><box><size>0.170120 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.170120 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name='wall_east_planting_17'>
+      <static>true</static>
+      <pose>3.590889 1.298080 0.175000 0 0 -1.154632</pose>
+      <link name='wall'>
+        <collision name='barrier'><geometry><box><size>0.187403 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.187403 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+      </link>
+    </model>
     <model name='wall_east_planting_18'>
       <static>true</static>
-      <pose>3.520000 1.466440 0.175000 0 0 -1.120324</pose>
+      <pose>3.678889 1.134600 0.175000 0 0 -1.003243</pose>
       <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.163202 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.163202 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+        <collision name='barrier'><geometry><box><size>0.196983 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.196983 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
       </link>
     </model>
     <model name='wall_east_planting_19'>
       <static>true</static>
-      <pose>3.576222 1.312720 0.175000 0 0 -1.311575</pose>
+      <pose>3.798667 1.002840 0.175000 0 0 -0.642628</pose>
       <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.177655 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.177655 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+        <collision name='barrier'><geometry><box><size>0.176999 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.176999 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
       </link>
     </model>
     <model name='wall_east_planting_20'>
       <static>true</static>
-      <pose>3.649556 1.144360 0.175000 0 0 -1.029574</pose>
+      <pose>3.952667 0.915000 0.175000 0 0 -0.404233</pose>
       <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.205281 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.205281 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+        <collision name='barrier'><geometry><box><size>0.192111 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.192111 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
       </link>
     </model>
     <model name='wall_east_planting_21'>
       <static>true</static>
-      <pose>3.769333 1.005280 0.175000 0 0 -0.665085</pose>
+      <pose>4.106667 0.868640 0.175000 0 0 -0.141642</pose>
       <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.179968 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.179968 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+        <collision name='barrier'><geometry><box><size>0.144274 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.144274 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
       </link>
     </model>
     <model name='wall_east_planting_22'>
       <static>true</static>
-      <pose>3.930667 0.915000 0.175000 0 0 -0.375340</pose>
+      <pose>4.275333 0.880840 0.175000 0 0 0.215704</pose>
       <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.205679 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.205679 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
-      </link>
-    </model>
-    <model name='wall_east_planting_23'>
-      <static>true</static>
-      <pose>4.096889 0.868640 0.175000 0 0 -0.132313</pose>
-      <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.153960 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.153960 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
-      </link>
-    </model>
-    <model name='wall_east_planting_24'>
-      <static>true</static>
-      <pose>4.272889 0.880840 0.175000 0 0 0.210721</pose>
-      <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.215978 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.215978 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+        <collision name='barrier'><geometry><box><size>0.211200 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.211200 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
       </link>
     </model>
     <model name='wall_south_planting_00'>
       <static>true</static>
-      <pose>0.290889 0.148840 0.175000 0 0 0.287934</pose>
+      <pose>0.290889 0.109800 0.175000 0 0 0.120079</pose>
       <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.469990 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.469990 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+        <collision name='barrier'><geometry><box><size>0.454116 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.454116 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
       </link>
     </model>
     <model name='wall_south_planting_01'>
       <static>true</static>
-      <pose>0.669778 0.287920 0.175000 0 0 0.437638</pose>
+      <pose>0.652667 0.197640 0.175000 0 0 0.412661</pose>
       <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.351445 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.351445 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+        <collision name='barrier'><geometry><box><size>0.310202 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.310202 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
       </link>
     </model>
     <model name='wall_south_planting_02'>
       <static>true</static>
-      <pose>0.970444 0.485560 0.175000 0 0 0.711898</pose>
+      <pose>0.928889 0.375760 0.175000 0 0 0.707727</pose>
       <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.386974 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.386974 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+        <collision name='barrier'><geometry><box><size>0.366309 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.366309 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
       </link>
     </model>
     <model name='wall_south_planting_03'>
       <static>true</static>
-      <pose>1.263778 0.724680 0.175000 0 0 0.655608</pose>
+      <pose>1.214889 0.607560 0.175000 0 0 0.655608</pose>
       <link name='wall'>
         <collision name='barrier'><geometry><box><size>0.382221 0.022000 0.350000</size></box></geometry></collision>
         <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.382221 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
@@ -866,7 +911,7 @@
     </model>
     <model name='wall_south_planting_04'>
       <static>true</static>
-      <pose>1.588889 0.919880 0.175000 0 0 0.429073</pose>
+      <pose>1.540000 0.802760 0.175000 0 0 0.429073</pose>
       <link name='wall'>
         <collision name='barrier'><geometry><box><size>0.393089 0.022000 0.350000</size></box></geometry></collision>
         <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.393089 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
@@ -874,7 +919,7 @@
     </model>
     <model name='wall_south_planting_05'>
       <static>true</static>
-      <pose>1.877333 1.058960 0.175000 0 0 0.480141</pose>
+      <pose>1.828444 0.941840 0.175000 0 0 0.480141</pose>
       <link name='wall'>
         <collision name='barrier'><geometry><box><size>0.259559 0.022000 0.350000</size></box></geometry></collision>
         <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.259559 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
@@ -882,7 +927,7 @@
     </model>
     <model name='wall_south_planting_06'>
       <static>true</static>
-      <pose>2.109556 1.163880 0.175000 0 0 0.369293</pose>
+      <pose>2.060667 1.046760 0.175000 0 0 0.369293</pose>
       <link name='wall'>
         <collision name='barrier'><geometry><box><size>0.262873 0.022000 0.350000</size></box></geometry></collision>
         <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.262873 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
@@ -890,7 +935,7 @@
     </model>
     <model name='wall_south_planting_07'>
       <static>true</static>
-      <pose>2.324667 1.210240 0.175000 0 0 0.000000</pose>
+      <pose>2.275778 1.093120 0.175000 0 0 0.000000</pose>
       <link name='wall'>
         <collision name='barrier'><geometry><box><size>0.196667 0.022000 0.350000</size></box></geometry></collision>
         <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.196667 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
@@ -898,7 +943,7 @@
     </model>
     <model name='wall_south_planting_08'>
       <static>true</static>
-      <pose>2.503111 1.166320 0.175000 0 0 -0.486147</pose>
+      <pose>2.454222 1.049200 0.175000 0 0 -0.486147</pose>
       <link name='wall'>
         <collision name='barrier'><geometry><box><size>0.194005 0.022000 0.350000</size></box></geometry></collision>
         <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.194005 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
@@ -906,7 +951,7 @@
     </model>
     <model name='wall_south_planting_09'>
       <static>true</static>
-      <pose>2.644889 1.049200 0.175000 0 0 -0.895167</pose>
+      <pose>2.596000 0.932080 0.175000 0 0 -0.895167</pose>
       <link name='wall'>
         <collision name='barrier'><geometry><box><size>0.193617 0.022000 0.350000</size></box></geometry></collision>
         <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.193617 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
@@ -914,7 +959,7 @@
     </model>
     <model name='wall_south_planting_10'>
       <static>true</static>
-      <pose>2.767111 0.871080 0.175000 0 0 -1.026158</pose>
+      <pose>2.718222 0.753960 0.175000 0 0 -1.026158</pose>
       <link name='wall'>
         <collision name='barrier'><geometry><box><size>0.251337 0.022000 0.350000</size></box></geometry></collision>
         <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.251337 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
@@ -922,7 +967,7 @@
     </model>
     <model name='wall_south_planting_11'>
       <static>true</static>
-      <pose>2.911333 0.646600 0.175000 0 0 -0.977255</pose>
+      <pose>2.862444 0.529480 0.175000 0 0 -0.977255</pose>
       <link name='wall'>
         <collision name='barrier'><geometry><box><size>0.294456 0.022000 0.350000</size></box></geometry></collision>
         <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.294456 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
@@ -930,7 +975,7 @@
     </model>
     <model name='wall_south_planting_12'>
       <static>true</static>
-      <pose>3.065333 0.412360 0.175000 0 0 -1.001866</pose>
+      <pose>3.016444 0.295240 0.175000 0 0 -1.001866</pose>
       <link name='wall'>
         <collision name='barrier'><geometry><box><size>0.278245 0.022000 0.350000</size></box></geometry></collision>
         <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.278245 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
@@ -938,146 +983,146 @@
     </model>
     <model name='wall_south_planting_13'>
       <static>true</static>
-      <pose>3.204667 0.229360 0.175000 0 0 -0.802669</pose>
+      <pose>3.180222 0.117120 0.175000 0 0 -0.611682</pose>
       <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.195985 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.195985 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+        <collision name='barrier'><geometry><box><size>0.226951 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.226951 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
       </link>
     </model>
     <model name='wall_south_planting_14'>
       <static>true</static>
-      <pose>3.346444 0.100040 0.175000 0 0 -0.677773</pose>
+      <pose>3.346444 0.046360 0.175000 0 0 -0.096299</pose>
       <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.200559 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.200559 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+        <collision name='barrier'><geometry><box><size>0.158261 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.158261 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
       </link>
     </model>
     <model name='wall_roundabout_00'>
       <static>true</static>
-      <pose>1.637643 1.572839 0.175000 0 0 -1.723328</pose>
+      <pose>1.688020 1.601696 0.175000 0 0 -1.721103</pose>
       <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.072130 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.072130 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+        <collision name='barrier'><geometry><box><size>0.053220 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.053220 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
       </link>
     </model>
     <model name='wall_roundabout_01'>
       <static>true</static>
-      <pose>1.618312 1.512452 0.175000 0 0 -2.047471</pose>
+      <pose>1.674417 1.558563 0.175000 0 0 -2.041412</pose>
       <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.068363 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.068363 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+        <collision name='barrier'><geometry><box><size>0.050407 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.050407 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
       </link>
     </model>
     <model name='wall_roundabout_02'>
       <static>true</static>
-      <pose>1.582593 1.466234 0.175000 0 0 -2.428693</pose>
+      <pose>1.649281 1.525550 0.175000 0 0 -2.421301</pose>
       <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.062610 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.062610 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+        <collision name='barrier'><geometry><box><size>0.046094 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.046094 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
       </link>
     </model>
     <model name='wall_roundabout_03'>
       <static>true</static>
-      <pose>1.535924 1.441221 0.175000 0 0 -2.889680</pose>
+      <pose>1.616440 1.507683 0.175000 0 0 -2.886053</pose>
       <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.058161 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.058161 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+        <collision name='barrier'><geometry><box><size>0.042740 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.042740 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
       </link>
     </model>
     <model name='wall_roundabout_04'>
       <static>true</static>
-      <pose>1.485410 1.441221 0.175000 0 0 2.889680</pose>
+      <pose>1.580893 1.507683 0.175000 0 0 2.886053</pose>
       <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.058161 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.058161 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+        <collision name='barrier'><geometry><box><size>0.042740 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.042740 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
       </link>
     </model>
     <model name='wall_roundabout_05'>
       <static>true</static>
-      <pose>1.438741 1.466234 0.175000 0 0 2.428693</pose>
+      <pose>1.548052 1.525550 0.175000 0 0 2.421301</pose>
       <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.062610 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.062610 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+        <collision name='barrier'><geometry><box><size>0.046094 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.046094 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
       </link>
     </model>
     <model name='wall_roundabout_06'>
       <static>true</static>
-      <pose>1.403022 1.512452 0.175000 0 0 2.047471</pose>
+      <pose>1.522916 1.558563 0.175000 0 0 2.041412</pose>
       <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.068363 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.068363 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+        <collision name='barrier'><geometry><box><size>0.050407 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.050407 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
       </link>
     </model>
     <model name='wall_roundabout_07'>
       <static>true</static>
-      <pose>1.383691 1.572839 0.175000 0 0 1.723328</pose>
+      <pose>1.509313 1.601696 0.175000 0 0 1.721103</pose>
       <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.072130 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.072130 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+        <collision name='barrier'><geometry><box><size>0.053220 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.053220 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
       </link>
     </model>
     <model name='wall_roundabout_08'>
       <static>true</static>
-      <pose>1.383691 1.638201 0.175000 0 0 1.418264</pose>
+      <pose>1.509313 1.648384 0.175000 0 0 1.420490</pose>
       <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.072130 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.072130 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+        <collision name='barrier'><geometry><box><size>0.053220 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.053220 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
       </link>
     </model>
     <model name='wall_roundabout_09'>
       <static>true</static>
-      <pose>1.403022 1.698588 0.175000 0 0 1.094122</pose>
+      <pose>1.522916 1.691517 0.175000 0 0 1.100181</pose>
       <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.068363 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.068363 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+        <collision name='barrier'><geometry><box><size>0.050407 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.050407 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
       </link>
     </model>
     <model name='wall_roundabout_10'>
       <static>true</static>
-      <pose>1.438741 1.744806 0.175000 0 0 0.712899</pose>
+      <pose>1.548052 1.724530 0.175000 0 0 0.720292</pose>
       <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.062610 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.062610 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+        <collision name='barrier'><geometry><box><size>0.046094 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.046094 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
       </link>
     </model>
     <model name='wall_roundabout_11'>
       <static>true</static>
-      <pose>1.485410 1.769819 0.175000 0 0 0.251913</pose>
+      <pose>1.580893 1.742397 0.175000 0 0 0.255539</pose>
       <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.058161 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.058161 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+        <collision name='barrier'><geometry><box><size>0.042740 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.042740 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
       </link>
     </model>
     <model name='wall_roundabout_12'>
       <static>true</static>
-      <pose>1.535924 1.769819 0.175000 0 0 -0.251913</pose>
+      <pose>1.616440 1.742397 0.175000 0 0 -0.255539</pose>
       <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.058161 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.058161 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+        <collision name='barrier'><geometry><box><size>0.042740 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.042740 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
       </link>
     </model>
     <model name='wall_roundabout_13'>
       <static>true</static>
-      <pose>1.582593 1.744806 0.175000 0 0 -0.712899</pose>
+      <pose>1.649281 1.724530 0.175000 0 0 -0.720292</pose>
       <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.062610 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.062610 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+        <collision name='barrier'><geometry><box><size>0.046094 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.046094 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
       </link>
     </model>
     <model name='wall_roundabout_14'>
       <static>true</static>
-      <pose>1.618312 1.698588 0.175000 0 0 -1.094122</pose>
+      <pose>1.674417 1.691517 0.175000 0 0 -1.100181</pose>
       <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.068363 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.068363 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+        <collision name='barrier'><geometry><box><size>0.050407 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.050407 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
       </link>
     </model>
     <model name='wall_roundabout_15'>
       <static>true</static>
-      <pose>1.637643 1.638201 0.175000 0 0 -1.418264</pose>
+      <pose>1.688020 1.648384 0.175000 0 0 -1.420490</pose>
       <link name='wall'>
-        <collision name='barrier'><geometry><box><size>0.072130 0.022000 0.350000</size></box></geometry></collision>
-        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.072130 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
+        <collision name='barrier'><geometry><box><size>0.053220 0.022000 0.350000</size></box></geometry></collision>
+        <visual name='barrier_surface'><pose>0 0 .098 0 0 0</pose><cast_shadows>false</cast_shadows><geometry><box><size>0.053220 0.022000 0.085000</size></box></geometry><material><ambient>0.20 0.24 0.14 1</ambient><diffuse>0.20 0.24 0.14 1</diffuse></material></visual>
       </link>
     </model>
   </world>

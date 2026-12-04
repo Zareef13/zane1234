@@ -52,6 +52,31 @@ def test_rudolph_bend_has_room_and_connects_to_the_approach():
 
     with (WORLDS / "demo_arena.traffic.json").open() as layout_file:
         rudolph = json.load(layout_file)["rudolph"]
-    points = [(3.35, 2.65), (3.45, 2.30), (3.65, 2.05), (3.88, 1.80), rudolph]
+    points = [(3.25, 2.62), (3.18, 2.35), (3.55, 2.20), (3.85, 1.94), rudolph]
     route = np.concatenate([np.linspace(a, b, 100) for a, b in zip(points, points[1:])])
     assert all(wall_clearance(route, wall).min() > 0.22 for wall in walls)
+
+
+def test_two_robot_lanes_fit_along_every_marked_road():
+    """Sweep both lane centers, including mitered bends, against real walls."""
+    with (WORLDS / "demo_arena.lanes.json").open() as layout_file:
+        lanes = json.load(layout_file)
+    world = ElementTree.parse(WORLDS / "demo_arena.sdf")
+    walls = [w for w in world.findall("./world/model") if w.get("name", "").startswith("wall_")]
+    # A 12.5 cm radius contains the shifted 14 cm chassis and both wheels
+    # in asl_tb3.sdf, including when turning. Lane centers are 27 cm apart.
+    assert lanes["nominal_lane_width"] > 2 * .125
+    for name, line in lanes["centerlines"].items():
+        points = np.array(line)
+        tangent = np.diff(points, axis=0)
+        tangent /= np.linalg.norm(tangent, axis=1)[:, None]
+        normals = np.column_stack((-tangent[:, 1], tangent[:, 0]))
+        miters = (normals[:-1] + normals[1:]) / (
+            1 + np.sum(normals[:-1] * normals[1:], axis=1)
+        )[:, None]
+        offsets = np.vstack((normals[0], miters, normals[-1])) * lanes["nominal_lane_width"] / 2
+        for side in (-1, 1):
+            lane = points + side * offsets
+            route = np.concatenate([np.linspace(a, b, 200) for a, b in zip(lane, lane[1:])])
+            for wall in walls:
+                assert wall_clearance(route, wall).min() > .125, (name, side, wall.get("name"))

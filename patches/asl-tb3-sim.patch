@@ -1,3 +1,24 @@
+diff --git a/asl_tb3_sim/launch/root.launch.py b/asl_tb3_sim/launch/root.launch.py
+index e3ecd101c26557d8619e0476262d70fbd99063d5..176126d05077aefc87e4fcebedefd462670b69fc 100644
+--- a/asl_tb3_sim/launch/root.launch.py
++++ b/asl_tb3_sim/launch/root.launch.py
+@@ -51,7 +51,7 @@ def generate_launch_description():
+         executable="create",
+         arguments=[
+             "-world", "default",
+-            "-file", PathJoinSubstitution([FindPackageShare("asl_tb3_sim"), "models", "asl_tb3.sdf"]),
++            "-file", LaunchConfiguration("robot_sdf"),
+             "-name", "asl_tb3",
+             "-x", x_init,
+             "-y", y_init,
+@@ -97,6 +97,7 @@ def generate_launch_description():
+         DeclareLaunchArgument("x_init", default_value="-2.0"),
+         DeclareLaunchArgument("y_init", default_value="-0.5"),
+         DeclareLaunchArgument("world", default_value=default_world),
++        DeclareLaunchArgument("robot_sdf", default_value=sdf_file),
+         robot_state_pub,
+         gz_launch,
+         spawn_turtlebot,
 diff --git a/asl_tb3_sim/models/asl_tb3.sdf b/asl_tb3_sim/models/asl_tb3.sdf
 index 5894684ce82bb79714eebe471cae6356a5d48b7d..68a8593cde799935b914a2146589e8537eb2d7cc 100644
 --- a/asl_tb3_sim/models/asl_tb3.sdf
