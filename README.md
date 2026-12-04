@@ -190,6 +190,32 @@ ros2 topic echo /mission_state                             # exploring / stop_si
 
 Float parameters need a decimal point (`4.0`, not `4`).
 
+### Live web dashboard (extra credit)
+
+`dashboard.py` serves a page with the robot's camera view (the detector's
+boxes included), the current mission state with a stop-sign countdown, stops
+obeyed, pedestrian waits, distance driven, the path with each find marked, and
+a log of events. A voice button makes the browser read each event aloud. The
+node only listens and publishes nothing, so the mission runs the same with or
+without it. It needs only Python and ROS, nothing to install.
+
+```bash
+# Add dashboard:=true to the usual autonomy launch, then open http://localhost:8080
+ros2 launch autonomy_repo frontier_exploration.launch.py use_sim_time:=false rviz:=false dashboard:=true
+```
+
+Click the Voice button once; browsers block sound until someone clicks the page.
+Add `dashboard_host:=0.0.0.0` to let other computers on the network open it,
+and `dashboard_port:=8081` if 8080 is taken. The camera comes from
+`/detector_image/compressed`, published by the robot's camera launch, and the
+node only pulls it over Wi-Fi while a page is open.
+
+Preview without ROS on any computer with Python 3:
+`python3 autonomy_repo/scripts/dashboard_server.py --demo`, then open
+http://localhost:8080. In Gazebo, which has no camera, add `dashboard:=true` to
+`demo_sim.launch.py` and run `python3 src/zane1234/autonomy_repo/test/fake_camera.py`
+in another sourced terminal for sample camera frames.
+
 ### Tests
 
 ```bash

@@ -26,6 +26,7 @@ def generate_launch_description():
         DeclareLaunchArgument("look_around", default_value="false"),
         DeclareLaunchArgument("explore_after_rudolph", default_value="true"),
         DeclareLaunchArgument("celebration_duration", default_value="4.0"),
+        DeclareLaunchArgument("dashboard", default_value="false"),
         IncludeLaunchDescription(
             PathJoinSubstitution([FindPackageShare("asl_tb3_sim"), "launch", [course, ".launch.py"]]),
             condition=UnlessCondition(demo_arena),
@@ -47,6 +48,7 @@ def generate_launch_description():
                 "clearance_window": clearance,
                 "search_after_mapping": traffic,
                 "look_around": LaunchConfiguration("look_around"),
+                "dashboard": LaunchConfiguration("dashboard"),
             }.items(),
         ),
         Node(

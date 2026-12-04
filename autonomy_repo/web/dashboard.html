@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="live">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saving Christmas Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE  an instrument panel for judges and the team: quiet, exact, readable from a step back
+   IDEA   a telemetry sheet ruled into cells, like a race-control timing screen
+   PICTURE the robot's own camera view, large, with the current detection tagged on it
+   COLOUR white or near-black ground, ink, hairline rules; colour only for signals: stop red, crossing blue, Rudolph ochre, go green
+   TYPE   Inter Tight for the state and figures, Inter for everything else, tabular numerals
+   LAYOUT laptop: camera left with status and figures right, log and path below; phone: one column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1013);--ink:light-dark(#111318,#eceef2);--muted:light-dark(#626875,#9aa1ad);--rule:light-dark(#e3e5e9,#262a31);--sunk:light-dark(#f5f6f8,#15181d);--stop:light-dark(#d1291e,#f0574b);--walk:light-dark(#1f5fd0,#5b9bff);--deer:light-dark(#a8670f,#e2a447);--go:light-dark(#137a55,#40c08a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:15px/1.5 Inter,"Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,p,ol{margin:0}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;padding:14px max(2.5vw,16px);border-bottom:1px solid var(--rule)}
+.brand h1{font:600 20px/1.2 "Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.01em}
+.brand p{color:var(--muted);font-size:13px}
+.link{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.link i{width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.link.ok i{background:var(--go)}.link.bad i{background:var(--stop)}
+.tools{margin-left:auto;display:flex;align-items:center;gap:24px}
+.btn{font:500 14px/1 Inter,system-ui,sans-serif;color:var(--ink);background:transparent;border:1px solid var(--rule);border-radius:6px;min-height:40px;padding:0 14px;cursor:pointer}
+.btn:hover{border-color:var(--muted)}.btn:focus-visible{outline:2px solid var(--walk);outline-offset:2px}
+.btn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.clock span{display:block;font-size:12px;color:var(--muted);text-align:right}
+.clock b{display:block;font:600 30px/1 "Inter Tight",Inter,system-ui,sans-serif}
+.demo{display:none;padding:8px max(2.5vw,16px);font-size:13px;color:var(--muted);border-bottom:1px solid var(--rule);background:var(--sunk)}
+.demo b{color:var(--ink);font-weight:600;margin-right:6px}
+[data-mode=replay] .demo{display:block}
+</style>
+<header class="top">
+  <div class="brand"><h1>Saving Christmas</h1><p>AA 174A final demo · TurtleBot Goldie</p></div>
+  <div class="link" id="link"><i></i><span id="linkText">Connecting</span></div>
+  <div class="tools">
+    <button class="btn" id="voice" type="button" aria-pressed="false">Voice off</button>
+    <div class="clock"><span>Mission time</span><b class="num" id="clock">0:00</b></div>
+  </div>
+</header>
+<p class="demo"><b>Demo replay</b>A scripted sample run. Camera frames are illustrations, not robot footage.</p>
+
+<style>
+.sheet{display:grid;gap:1px;background:var(--rule);border-bottom:1px solid var(--rule);grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-areas:"cam side" "log map"}
+.cell{background:var(--bg);padding:18px max(1.6vw,16px)}
+.cell h2{font:600 13px/1.3 Inter,system-ui,sans-serif;color:var(--muted);margin-bottom:10px}
+.cam{grid-area:cam;padding:0;position:relative;aspect-ratio:4/3;background:#0b0c0e;overflow:hidden}
+.cam img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.empty{position:absolute;inset:0;display:grid;place-content:center;gap:4px;text-align:center;padding:24px;color:#9aa1ad;font-size:14px}
+.empty b{color:#eceef2;font-weight:600;font-size:16px}
+.tag{position:absolute;padding:5px 9px;border-radius:3px;background:rgba(10,11,13,.74);color:#f2f3f5;font-size:13px;font-weight:500}
+.tag.fps{right:12px;top:12px}
+.tag.sees{left:12px;bottom:12px;font-size:15px;font-weight:600;opacity:0;transition:opacity .2s}
+.tag.sees.on{opacity:1}
+.tag.sees i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#40c08a;margin-right:8px;vertical-align:1px}
+</style>
+<main class="sheet">
+  <section class="cell cam" aria-label="Robot camera">
+    <img id="camImg" alt="Live view from the robot's camera with detection boxes" hidden>
+    <div class="empty" id="camEmpty"><b id="camEmptyTitle">No camera frames yet</b><span>Start bringup on the robot with camera:=true.</span></div>
+    <span class="tag fps num">Detector view · <span id="fps">0.0 fps</span></span>
+    <span class="tag sees" id="sees"><i></i><span id="seesText">stop sign</span></span>
+  </section>
+
+<style>
+.side{grid-area:side;display:grid;grid-template-rows:auto 1fr;gap:1px;background:var(--rule);padding:0}
+.status{--sig:var(--go);background:color-mix(in srgb,var(--sig) 7%,var(--bg));padding:20px max(1.6vw,16px) 22px}
+.status h2{display:flex;align-items:center;gap:8px;font:600 13px/1.3 Inter,system-ui,sans-serif;color:var(--muted);margin-bottom:10px}
+.status h2 i{width:10px;height:10px;border-radius:2px;background:var(--sig)}
+.state{font:600 clamp(30px,3.3vw,42px)/1.08 "Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.02em;text-wrap:balance}
+.sub{color:var(--muted);margin-top:6px;font-size:15px}
+.meter{position:relative;height:6px;background:var(--rule);border-radius:3px;margin:18px 0 22px}
+.meter b{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:3px;background:var(--sig)}
+.meter span{position:absolute;top:-5px;width:1px;height:16px;background:var(--ink)}
+.meter em{position:absolute;top:14px;transform:translateX(-50%);font-size:12px;font-style:normal;color:var(--muted);white-space:nowrap}
+.s-stop_sign{--sig:var(--stop)}.s-pedestrian{--sig:var(--walk)}.s-celebrating,.s-done{--sig:var(--deer)}.s-waiting{--sig:var(--muted)}
+.figs{background:var(--bg);padding:8px max(1.6vw,16px) 12px}
+.figs table{width:100%;border-collapse:collapse}
+.figs th{text-align:left;font-weight:400;color:var(--muted);padding:11px 0;border-bottom:1px solid var(--rule);vertical-align:baseline}
+.figs td{text-align:right;padding:11px 0;border-bottom:1px solid var(--rule);vertical-align:baseline}
+.figs tr:last-child th,.figs tr:last-child td{border-bottom:0}
+.figs strong{font:600 19px/1.2 "Inter Tight",Inter,system-ui,sans-serif}
+.figs small{display:block;color:var(--muted);font-size:13px}
+.found strong{color:var(--deer)}
+</style>
+  <section class="side">
+    <div class="status s-waiting" id="status" aria-live="polite">
+      <h2><i></i>Status</h2>
+      <p class="state" id="stateName">Waiting for robot</p>
+      <p class="sub" id="stateSub">No mission state yet. Is the mission manager running?</p>
+      <div class="meter" id="meter" hidden><b id="meterFill"></b><span id="meterTick"></span><em id="meterLabel">5 s minimum</em></div>
+    </div>
+    <div class="figs">
+      <table aria-label="Mission figures"><tbody>
+        <tr><th scope="row">Distance driven</th><td><strong class="num" id="dist">0.0 m</strong><small class="num" id="pose">No position yet</small></td></tr>
+        <tr><th scope="row">Stop signs obeyed</th><td><strong class="num" id="stops">0</strong><small class="num" id="stopList">Each hold at least 5 s</small></td></tr>
+        <tr><th scope="row">Pedestrian waits</th><td><strong class="num" id="peds">0</strong><small class="num" id="pedList">Until they have left</small></td></tr>
+        <tr id="rudolphRow"><th scope="row">Rudolph</th><td><strong id="rudolph">Searching</strong><small id="explore">Mapping the course</small></td></tr>
+      </tbody></table>
+    </div>
+  </section>
+
+<style>
+.log{grid-area:log;display:flex;flex-direction:column;max-height:340px}
+.log ol{list-style:none;padding:0;overflow-y:auto;flex:1;border-top:1px solid var(--rule)}
+.log li{display:grid;grid-template-columns:3.4em 10px minmax(0,1fr);gap:12px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--rule)}
+.log time{color:var(--muted)}
+.log li i{width:8px;height:8px;border-radius:2px;background:var(--rule);align-self:start;margin-top:7px}
+.k-stop_sign i{background:var(--stop)!important}.k-pedestrian i{background:var(--walk)!important}
+.k-rudolph i,.k-complete i,.k-celebrate i{background:var(--deer)!important}.k-resume i,.k-exploration i{background:var(--go)!important}
+.k-rudolph span,.k-complete span{font-weight:600}
+.map{grid-area:map;display:flex;flex-direction:column}
+.fig{position:relative;flex:1;min-height:250px}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%}
+.keys{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--muted);margin-top:10px}
+.keys i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+@media (max-width:880px){.sheet{grid-template-columns:minmax(0,1fr);grid-template-areas:"cam" "side" "map" "log"}.log{max-height:none}.log ol{max-height:360px}}
+@media (max-width:460px){.tools{margin-left:0;width:100%;justify-content:space-between}}
+</style>
+  <section class="cell log" aria-label="Event log">
+    <h2>Event log</h2>
+    <ol id="events"><li class="k-info"><time class="num">0:00</time><i></i><span>Waiting for the robot's first message.</span></li></ol>
+  </section>
+  <section class="cell map" aria-label="Path driven">
+    <h2>Path driven</h2>
+    <div class="fig"><canvas id="path"></canvas></div>
+    <div class="keys"><span><i style="background:var(--stop)"></i>Stop sign</span><span><i style="background:var(--walk)"></i>Pedestrian</span><span><i style="background:var(--deer)"></i>Rudolph</span><span><i style="border:1.5px solid var(--muted)"></i>Start</span></div>
+  </section>
+</main>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const REPLAY = document.documentElement.dataset.mode === "replay";
+const NAMES = {
+  waiting: ["Waiting for robot", "No mission state yet. Is the mission manager running?"],
+  exploring: ["Exploring", "Driving to the frontier that reveals the most new map."],
+  stop_sign: ["Holding at a stop sign", ""],
+  pedestrian: ["Waiting for a pedestrian", ""],
+  celebrating: ["Rudolph found", "Turning in place to celebrate."],
+  done: ["Mission complete", "Rudolph found. Christmas is saved."]};
+
+let ui = {streams: 0, session: null, lastEvent: 0, trail: [], markers: [], pose: null, voice: false, rudolphAt: null};
+const mmss = s => { s = Math.max(0, Math.floor(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
+const secs = list => list.map(s => `${s.toFixed(1)} s`).join(", ");
+
+function reset(session) {
+  ui = {...ui, session, lastEvent: 0, trail: [], markers: [], pose: null, rudolphAt: null};
+  $("events").replaceChildren();
+  if (!REPLAY) $("camImg").removeAttribute("src");   // reconnect the stream after a restart
+}
+
+function speak(text) {
+  if (!ui.voice || !text || !window.speechSynthesis) return;
+  try {
+    if (speechSynthesis.pending) speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text); u.rate = 1.05; speechSynthesis.speak(u);
+  } catch (e) { /* voice is optional */ }
+}
+
+function apply(d) {
+  if (d.session !== ui.session) reset(d.session);
+  for (const e of d.events) {
+    if (e.id <= ui.lastEvent) continue;
+    ui.lastEvent = e.id;
+    if (e.kind === "rudolph") ui.rudolphAt = e.t;
+    const li = document.createElement("li"); li.className = `k-${e.kind}`;
+    const t = document.createElement("time"); t.className = "num"; t.textContent = mmss(e.t);
+    const msg = document.createElement("span"); msg.textContent = e.text;
+    li.append(t, document.createElement("i"), msg); $("events").prepend(li);
+    while ($("events").children.length > 150) $("events").lastChild.remove();
+    speak(e.say);
+  }
+  if (d.trail.from === ui.trail.length) ui.trail.push(...d.trail.points);
+  else if (d.trail.from === 0) ui.trail = d.trail.points.slice();
+  ui.markers = d.markers; ui.pose = d.pose;
+  render(d); drawPath();
+}
+
+function render(d) {
+  $("clock").textContent = mmss(d.elapsed);
+  const [name, sub] = NAMES[d.state] || [d.state, ""];
+  $("status").className = `status s-${d.state}`;
+  $("stateName").textContent = name;
+  const holding = d.stop_seconds !== null && d.stop_seconds !== undefined;
+  let detail = sub;
+  if (d.state === "stop_sign") detail = `${d.stop_seconds.toFixed(1)} of ${d.stop_hold.toFixed(1)} s held. Drives on when the hold is complete.`;
+  if (d.state === "pedestrian") detail = `Waiting ${d.state_seconds.toFixed(1)} s. Resumes 3 s after the last sighting.` + (holding ? " Stop-sign hold continues." : "");
+  $("stateSub").textContent = detail;
+  $("meter").hidden = !holding;
+  if (holding) {
+    const full = Math.max(d.stop_hold, d.stop_seconds) * 1.1;
+    $("meterFill").style.width = `${Math.min(100, 100 * d.stop_seconds / full)}%`;
+    $("meterTick").style.left = $("meterLabel").style.left = `${100 * 5 / full}%`;
+  }
+  $("dist").textContent = `${d.distance_m.toFixed(1)} m`;
+  $("pose").textContent = d.pose ? `x ${d.pose[0].toFixed(2)} m, y ${d.pose[1].toFixed(2)} m` : "No position yet";
+  $("stops").textContent = d.stop_holds.length;
+  $("stopList").textContent = d.stop_holds.length ? `Held ${secs(d.stop_holds)}` : "Each hold at least 5 s";
+  $("peds").textContent = d.pedestrian_waits.length;
+  $("pedList").textContent = d.pedestrian_waits.length ? `Waited ${secs(d.pedestrian_waits)}` : "Until they have left";
+  $("rudolphRow").classList.toggle("found", d.rudolph_found);
+  $("rudolph").textContent = d.rudolph_found ? `Found at ${mmss(ui.rudolphAt ?? d.elapsed)}` : "Searching";
+  $("explore").textContent = d.exploration_complete ? "Course fully explored" : (d.mission_complete ? "Mission finished" : "Mapping the course");
+
+  const cam = d.camera, img = $("camImg");
+  if (REPLAY && d.demo_frame) { const src = `frames/${d.demo_frame}.jpg`; if (img.getAttribute("src") !== src) img.src = src; }
+  else if (!REPLAY && !img.getAttribute("src")) img.src = `/stream?view=${++ui.streams}`;   // the node pulls frames only while a page watches
+  const fresh = REPLAY ? !!d.demo_frame : cam.frames > 0 && cam.age !== null && cam.age < 3;
+  img.hidden = !(REPLAY ? d.demo_frame : cam.frames > 0);
+  $("camEmpty").hidden = fresh;
+  if (!fresh && cam.frames > 0) $("camEmptyTitle").textContent = `Camera paused. Last frame ${cam.age.toFixed(0)} s ago`;
+  $("fps").textContent = REPLAY ? "5.0 fps" : `${cam.fps.toFixed(1)} fps`;
+  const sees = d.detection && d.detection.age < 1.5;
+  $("sees").classList.toggle("on", !!sees);
+  if (sees) $("seesText").textContent = `Sees ${d.detection.label}`;
+}
+
+const probe = document.createElement("span"); probe.hidden = true; document.body.append(probe);
+const colour = v => { probe.style.color = `var(${v})`; return getComputedStyle(probe).color; };
+
+function drawPath() {
+  const cv = $("path"), W = cv.clientWidth, H = cv.clientHeight, r = devicePixelRatio || 1;
+  if (!W || !H) return;
+  cv.width = W * r; cv.height = H * r;
+  const g = cv.getContext("2d"); g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, W, H);
+  const C = {ink: colour("--ink"), muted: colour("--muted"), rule: colour("--rule"), bg: colour("--bg"),
+             stop_sign: colour("--stop"), pedestrian: colour("--walk"), rudolph: colour("--deer")};
+  g.font = "13px Inter, system-ui, sans-serif";
+  const pts = ui.trail.concat(ui.markers.map(m => [m.x, m.y]));
+  if (!pts.length) { g.fillStyle = C.muted; g.fillText("Appears once the robot reports its position.", 0, 18); return; }
+  let [x0, x1, y0, y1] = [Infinity, -Infinity, Infinity, -Infinity];
+  for (const [x, y] of pts) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+  const pad = 18, foot = 26;   // never zoom in past 1.5 m across the shorter side
+  const s = Math.min((W - 2 * pad) / Math.max(x1 - x0, 0.01), (H - 2 * pad - foot) / Math.max(y1 - y0, 0.01), (Math.min(W, H) - 2 * pad) / 1.5);
+  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+  const P = (x, y) => [W / 2 + (x - cx) * s, (H - foot) / 2 - (y - cy) * s];
+  g.strokeStyle = C.rule; g.lineWidth = 1;
+  const step = 0.5, gx0 = Math.ceil((cx - W / 2 / s) / step) * step, gy0 = Math.ceil((cy - H / 2 / s) / step) * step;
+  for (let gx = gx0; gx < cx + W / 2 / s; gx += step) { const [px] = P(gx, 0); g.beginPath(); g.moveTo(Math.round(px) + .5, 0); g.lineTo(Math.round(px) + .5, H - foot); g.stroke(); }
+  for (let gy = gy0; gy < cy + H / 2 / s; gy += step) { const [, py] = P(0, gy); if (py > H - foot) continue; g.beginPath(); g.moveTo(0, Math.round(py) + .5); g.lineTo(W, Math.round(py) + .5); g.stroke(); }
+  g.strokeStyle = C.ink; g.lineWidth = 2; g.lineJoin = g.lineCap = "round"; g.beginPath();
+  ui.trail.forEach(([x, y], i) => { const [px, py] = P(x, y); i ? g.lineTo(px, py) : g.moveTo(px, py); }); g.stroke();
+  if (ui.trail.length) { const [px, py] = P(...ui.trail[0]); g.fillStyle = C.bg; g.strokeStyle = C.muted; g.lineWidth = 1.5; g.beginPath(); g.arc(px, py, 5, 0, 7); g.fill(); g.stroke(); }
+  for (const m of ui.markers) {
+    if (!C[m.kind]) continue;
+    const [px, py] = P(m.x, m.y); g.fillStyle = C[m.kind]; g.strokeStyle = C.bg; g.lineWidth = 2;
+    g.beginPath(); g.arc(px, py, 6, 0, 7); g.fill(); g.stroke();
+  }
+  if (ui.pose) {
+    const [px, py] = P(ui.pose[0], ui.pose[1]);
+    g.save(); g.translate(px, py); g.rotate(-ui.pose[2]); g.fillStyle = C.ink;
+    g.beginPath(); g.moveTo(9, 0); g.lineTo(-6, 6); g.lineTo(-3, 0); g.lineTo(-6, -6); g.closePath(); g.fill(); g.restore();
+  }
+  g.strokeStyle = C.muted; g.lineWidth = 1.5; g.beginPath(); g.moveTo(0, H - 8); g.lineTo(s, H - 8); g.moveTo(.75, H - 12); g.lineTo(.75, H - 4); g.moveTo(s - .75, H - 12); g.lineTo(s - .75, H - 4); g.stroke();
+  g.fillStyle = C.muted; g.fillText("1 m", s + 8, H - 4);
+}
+const pathObserver = new ResizeObserver(drawPath); pathObserver.observe($("path"));
+const themeObserver = new MutationObserver(drawPath); themeObserver.observe(document.documentElement, {attributes: true, attributeFilter: ["data-theme"]});
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", drawPath);
+
+function setLink(ok, text) { $("link").className = `link ${ok ? "ok" : "bad"}`; $("linkText").textContent = text; }
+
+$("voice").addEventListener("click", () => {
+  ui.voice = !ui.voice;
+  $("voice").setAttribute("aria-pressed", ui.voice);
+  $("voice").textContent = ui.voice ? "Voice on" : "Voice off";
+  if (ui.voice) speak("Voice on.");
+  else try { speechSynthesis.cancel(); } catch (e) {}
+});
+$("camImg").addEventListener("error", () => { if (!REPLAY) setTimeout(() => $("camImg").removeAttribute("src"), 1000); });
+
+async function pollLive() {
+  try {
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 2000);
+    const r = await fetch(`/status?events_after=${ui.lastEvent}&trail_from=${ui.trail.length}`, {cache: "no-store", signal: ctl.signal});
+    clearTimeout(timer);
+    if (!r.ok) throw new Error(r.status);
+    apply(await r.json()); setLink(true, "Live");
+  } catch (e) { setLink(false, "Reconnecting to the dashboard node"); }
+  setTimeout(pollLive, 250);
+}
+
+async function startReplay() {
+  let tl;
+  try { tl = await (await fetch("demo/timeline.json")).json(); }
+  catch (e) { setLink(false, "Demo data missing"); return; }
+  setLink(true, "Demo replay");
+  let i = 0, t0 = performance.now();
+  setInterval(() => {
+    const t = (performance.now() - t0) / 1000;
+    if (i >= tl.records.length && t > tl.length + 4) { i = 0; t0 = performance.now(); ui.session = null; return; }
+    while (i < tl.records.length && tl.records[i].at <= t) apply(tl.records[i++].data);
+  }, 100);
+}
+
+REPLAY ? startReplay() : pollLive();
+}
+</script>
+</body>
+</html>
