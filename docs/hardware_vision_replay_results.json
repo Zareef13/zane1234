@@ -1,0 +1,250 @@
+{
+  "image": "/home/zareef13/autonomy_ws/src/zane1234/autonomy_repo/test/frames/stop_sign.jpg",
+  "driver": "/home/zareef13/autonomy_ws/src/asl-tb3-driver/scripts/detector.py",
+  "domain": 194,
+  "threshold": 0.5,
+  "hold_seconds": 12.0,
+  "states": [
+    {
+      "t": 2.377,
+      "kind": "state",
+      "value": "exploring"
+    }
+  ],
+  "detections": 7,
+  "stop_detected": true,
+  "stop_state_observed": false,
+  "limits": "Still-image ROS replay on this CPU; no robot motion or real-prop/camera validation.",
+  "events": [
+    {
+      "t": 0.205,
+      "kind": "camera_started",
+      "value": true
+    },
+    {
+      "t": 2.377,
+      "kind": "detection",
+      "value": "stop sign"
+    },
+    {
+      "t": 2.377,
+      "kind": "state",
+      "value": "exploring"
+    },
+    {
+      "t": 2.377,
+      "kind": "paused",
+      "value": false
+    },
+    {
+      "t": 2.797,
+      "kind": "state",
+      "value": "exploring"
+    },
+    {
+      "t": 2.797,
+      "kind": "paused",
+      "value": false
+    },
+    {
+      "t": 3.001,
+      "kind": "state",
+      "value": "exploring"
+    },
+    {
+      "t": 3.001,
+      "kind": "paused",
+      "value": false
+    },
+    {
+      "t": 3.791,
+      "kind": "state",
+      "value": "exploring"
+    },
+    {
+      "t": 3.792,
+      "kind": "paused",
+      "value": false
+    },
+    {
+      "t": 5.124,
+      "kind": "detection",
+      "value": "stop sign"
+    },
+    {
+      "t": 5.124,
+      "kind": "state",
+      "value": "exploring"
+    },
+    {
+      "t": 5.124,
+      "kind": "paused",
+      "value": false
+    },
+    {
+      "t": 5.582,
+      "kind": "state",
+      "value": "exploring"
+    },
+    {
+      "t": 5.582,
+      "kind": "paused",
+      "value": false
+    },
+    {
+      "t": 6.986,
+      "kind": "detection",
+      "value": "stop sign"
+    },
+    {
+      "t": 6.986,
+      "kind": "state",
+      "value": "exploring"
+    },
+    {
+      "t": 6.986,
+      "kind": "paused",
+      "value": false
+    },
+    {
+      "t": 9.173,
+      "kind": "detection",
+      "value": "stop sign"
+    },
+    {
+      "t": 9.173,
+      "kind": "state",
+      "value": "exploring"
+    },
+    {
+      "t": 9.173,
+      "kind": "paused",
+      "value": false
+    },
+    {
+      "t": 9.511,
+      "kind": "state",
+      "value": "exploring"
+    },
+    {
+      "t": 9.511,
+      "kind": "paused",
+      "value": false
+    },
+    {
+      "t": 10.52,
+      "kind": "detection",
+      "value": "stop sign"
+    },
+    {
+      "t": 10.52,
+      "kind": "state",
+      "value": "exploring"
+    },
+    {
+      "t": 10.52,
+      "kind": "paused",
+      "value": false
+    },
+    {
+      "t": 11.005,
+      "kind": "state",
+      "value": "exploring"
+    },
+    {
+      "t": 11.005,
+      "kind": "paused",
+      "value": false
+    },
+    {
+      "t": 11.759,
+      "kind": "detection",
+      "value": "stop sign"
+    },
+    {
+      "t": 11.759,
+      "kind": "state",
+      "value": "exploring"
+    },
+    {
+      "t": 11.759,
+      "kind": "paused",
+      "value": false
+    },
+    {
+      "t": 11.984,
+      "kind": "state",
+      "value": "exploring"
+    },
+    {
+      "t": 11.984,
+      "kind": "paused",
+      "value": false
+    },
+    {
+      "t": 14.16,
+      "kind": "detection",
+      "value": "stop sign"
+    },
+    {
+      "t": 14.16,
+      "kind": "state",
+      "value": "exploring"
+    },
+    {
+      "t": 14.16,
+      "kind": "paused",
+      "value": false
+    },
+    {
+      "t": 15.561,
+      "kind": "state",
+      "value": "exploring"
+    },
+    {
+      "t": 15.561,
+      "kind": "paused",
+      "value": false
+    },
+    {
+      "t": 16.146,
+      "kind": "state",
+      "value": "exploring"
+    },
+    {
+      "t": 16.146,
+      "kind": "paused",
+      "value": false
+    },
+    {
+      "t": 16.565,
+      "kind": "state",
+      "value": "exploring"
+    },
+    {
+      "t": 16.565,
+      "kind": "paused",
+      "value": false
+    },
+    {
+      "t": 18.388,
+      "kind": "state",
+      "value": "exploring"
+    },
+    {
+      "t": 18.388,
+      "kind": "paused",
+      "value": false
+    },
+    {
+      "t": 18.559,
+      "kind": "state",
+      "value": "exploring"
+    },
+    {
+      "t": 18.56,
+      "kind": "paused",
+      "value": false
+    }
+  ]
+}

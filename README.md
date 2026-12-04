@@ -220,3 +220,5 @@ Preview without ROS using `python3 autonomy_repo/scripts/dashboard_server.py --d
 ```bash
 python3 -m pytest src/zane1234/autonomy_repo/test -q # from ~/autonomy_ws
 ```
+
+For exact detection thresholds, the simulator/hardware distance distinction, and real-model image and ROS replay checks without the robot, see [Hardware vision checks](HARDWARE_VISION_CHECK.md).
