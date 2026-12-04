@@ -20,6 +20,13 @@ def test_close_parallel_wall_allows_straight_motion_and_turning_in_place():
     assert limit_motion(wall, 0.0, 0.4, 0.125) == (0.0, 0.4)
 
 
+def test_added_clearance_stops_an_approach_and_allows_parallel_motion():
+    close_ahead = np.array([[0.155, 0.0]])
+    assert limit_motion(close_ahead, 0.15, 0.0, 0.145)[0] == 0.0
+    wall = np.column_stack((np.linspace(-0.23, 0.30, 54), np.full(54, 0.142)))
+    assert limit_motion(wall, 0.15, 0.0, 0.145) == (0.15, 0.0)
+
+
 def test_turning_towards_a_wall_has_a_different_limit_from_turning_away():
     wall = np.column_stack((np.linspace(-0.2, 0.3, 31), np.full(31, 0.13)))
     assert limit_motion(wall, 0.15, -0.4, 0.125) == (0.15, -0.4)

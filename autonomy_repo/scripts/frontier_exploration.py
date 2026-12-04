@@ -226,9 +226,11 @@ class FrontierExploration(Node):
     def choose_goal(self, frontier_states, travel, robot_xy, groups=None):
         """Return the selected target, blacklist count and optional lidar estimate."""
         distances = np.linalg.norm(frontier_states - robot_xy, axis=1)
+        route_lengths = travel * self.occupancy.resolution
+        viewpoint_costs = route_lengths + 0.18 * (self.occupancy.route_multiplier(frontier_states) - 1.0)
         blacklisted = 0
         candidates = []
-        for index in np.lexsort((distances, travel)):
+        for index in np.lexsort((distances, viewpoint_costs)):
             if distances[index] < self.param("min_goal_distance"):
                 continue
             target = frontier_states[index]
@@ -250,8 +252,8 @@ class FrontierExploration(Node):
         for view in views:
             index = candidates[view]
             gain = visible_unknown_count(occupancy.probs, cells[view], ray_range)
-            route_m = travel[index] * occupancy.resolution
-            score = np.log1p(gain) / (0.35 + route_m)
+            route_m = route_lengths[index]
+            score = np.log1p(gain) / (0.35 + viewpoint_costs[index])
             if best is None or (score, -route_m) > best[:2]:
                 best = (score, -route_m, index, gain)
         _, neg_route, index, gain = best
@@ -283,8 +285,7 @@ class FrontierExploration(Node):
             self.last_blacklist_reset = now
             return
 
-        heading = np.arctan2(target[1] - robot_xy[1], target[0] - robot_xy[0])
-        self.send_goal(target[0], target[1], heading)
+        self.send_goal(target[0], target[1], float("nan"))
         self.current_goal = target.copy()
         self.waiting_for_goal = True
         self.goal_elapsed = 0.0

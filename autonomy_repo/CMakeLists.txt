@@ -24,7 +24,7 @@ install(PROGRAMS
 install(FILES scripts/navigation_grid.py scripts/scan_guard.py scripts/exploration_planning.py
         DESTINATION lib/${PROJECT_NAME})
 
-install(DIRECTORY launch rviz
+install(DIRECTORY launch rviz worlds
         DESTINATION share/${PROJECT_NAME})
 
 if(BUILD_TESTING)

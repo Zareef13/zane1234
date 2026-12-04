@@ -73,6 +73,28 @@ ros2 topic echo /mission_state --qos-durability transient_local
 
 Press `Ctrl+C` in Terminal 1 to stop the simulator before starting another run. If Gazebo's window is absent, check that `DISABLE_GUI` is unset. If RViz stays empty, confirm that Gazebo is playing and that `ros2 topic echo /clock --once` and `ros2 topic info /map` show an active simulation in Terminal 2.
 
+## Rehearse in the photographed arena
+
+Use the same build and terminal setup, then choose the arena traced from the final demo photo and the three additional arena photos `IMG_2637` through `IMG_2639`.
+
+```bash
+unset DISABLE_GUI
+INSIDE_VM=1 ros2 launch autonomy_repo demo_sim.launch.py \
+  course:=demo_arena rviz:=true traffic_course:=true explore_after_rudolph:=false
+```
+
+This run finishes after the Rudolph signal and dance, as described in the handout. Set `explore_after_rudolph:=true` to continue testing coverage after the find.
+
+The [handout photo](final%20project%20137A.pdf) and JPEGs show the oval marking around the potted roundabout, the curved planted islands, and the painted approaches to the crossings. The western lane runs outside the long planting bed from the zebra crossing to the north straight. The robot starts just west of that crossing and faces across it. The model also includes the rear lane behind the northeast bed and the open apron with the snowman. The 4.40 m × 3.66 m reference footprint, fence heights, and lane widths are estimated from the photos and the robot's apparent size.
+
+Compare the recreated lane outlines in the [overhead Gazebo preview](docs/demo_arena_overview.jpg) and the [oblique Gazebo preview](docs/demo_arena_oblique.jpg). RViz shows the occupancy grid built live from lidar and SLAM.
+
+[The arena world](autonomy_repo/worlds/demo_arena.sdf) holds the physical barriers and paint. [The traffic layout](autonomy_repo/worlds/demo_arena.traffic.json) holds the west-crosswalk spawn, the photographed stop sign on the east crossing, and the timed pedestrians. For this rehearsal, Rudolph is staged beyond the east crossing so the robot reaches the stop sign before the find.
+
+From the repository root, run `python3 autonomy_repo/tools/generate_demo_arena_world.py` and then `python3 autonomy_repo/tools/generate_demo_arena_details.py` to regenerate the collision world and decorative mesh. Rebuild `autonomy_repo` to install those assets after editing them.
+
+With the live lidar guard enabled, this course uses a tighter grid buffer through its narrow bends. The navigator still favors extra space from walls and checks its stopping arc against each scan.
+
 ## Run the scripted rehearsal
 
 Use the same terminal setup as above. Start a fresh run in **Terminal 1** with scripted detections and the two windows visible.

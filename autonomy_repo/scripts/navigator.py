@@ -154,10 +154,12 @@ class AStar(object):
                 self.path = self.reconstruct_path()
                 return True
             closed.add(x_curr)
+            current_multiplier = self.occupancy.route_multiplier(x_curr)
             for neighbor in self.get_neighbors(x_curr):
                 if neighbor in closed:
                     continue
-                cost = cost_to_arrive[x_curr] + self.distance(x_curr, neighbor)
+                multiplier = (current_multiplier + self.occupancy.route_multiplier(neighbor)) / 2
+                cost = cost_to_arrive[x_curr] + multiplier * self.distance(x_curr, neighbor)
                 if cost >= cost_to_arrive.get(neighbor, float("inf")):
                     continue
                 self.came_from[neighbor] = x_curr
@@ -179,7 +181,7 @@ class Navigator(BaseNavigator):
         self.declare_parameter("celebration_duration", 0.0)
         self.celebration_started = None
         self.lidar_guard = self.declare_parameter("lidar_guard", False).value
-        self.declare_parameter("lidar_clearance", 0.125)
+        self.declare_parameter("lidar_clearance", 0.145)
         self.scan_time = None
         self.scan_points = None
         self.guard_blocked_since = None
@@ -219,21 +221,44 @@ class Navigator(BaseNavigator):
             self.resume_goal = None
             self.stop()
 
-    def replan(self, goal):
+    def replan(self, goal, *, recovering=False):
         if self.mission_complete:
             return
         if self.paused or self.state is None or self.occupancy is None:
             self.resume_goal = goal
             return
         self.resume_goal = None
+        self.goal = goal
         self.plan = None
         self.track_index = 0
+        self.recovering_path = recovering
         self.guard_blocked_since = None
-        super().replan(goal)
-        if self.mode == NavMode.PARK and self.is_planned:
-            self.nav_success_pub.publish(Bool(data=True))
-        if not self.is_planned:
+        if self.near_goal():
+            self.arrive()
+            return
+
+        self.stop()
+        self.plan = self.compute_trajectory_plan(
+            self.state, goal, self.occupancy,
+            self.get_parameter("plan_resolution").value,
+            self.get_parameter("plan_horizon").value,
+        )
+        self.is_planned = self.plan is not None
+        if self.plan is None:
             self.switch_mode(NavMode.IDLE)
+            self.nav_success_pub.publish(Bool(data=False))
+            return
+
+        self.get_logger().info(f"Replanned to ({goal.x:.2f}, {goal.y:.2f})")
+        self.publish_planned_path()
+        self.publish_smooth_path()
+        self.switch_mode(NavMode.TRACK)
+
+    def arrive(self):
+        # A frontier requests a position. Manual pose goals can also request a yaw.
+        self.is_planned = bool(np.isfinite(self.goal.theta))
+        self.switch_mode(NavMode.PARK if self.is_planned else NavMode.IDLE)
+        self.nav_success_pub.publish(Bool(data=True))
 
     def map_callback(self, msg):
         self.occupancy = NavigationGrid(msg, self.get_parameter("clearance_window").value)
@@ -257,7 +282,7 @@ class Navigator(BaseNavigator):
         self.scan_time = self.get_clock().now()
 
     def guard_motion(self, speed, omega):
-        """Let in-place turns proceed, and protect each moving command's stopping arc."""
+        """Check the stopping arc against the latest scan."""
         speed = min(speed, self.v_max)
         if not self.lidar_guard:
             return TurtleBotControl(v=float(speed), omega=float(omega))
@@ -272,7 +297,7 @@ class Navigator(BaseNavigator):
             (speed >= 0.03 and limited_speed == 0.0)
             or (speed == 0.0 and abs(omega) >= 0.05 and limited_omega == 0.0)
         )
-        if blocked and not self.paused and self.mode in (NavMode.ALIGN, NavMode.TRACK):
+        if blocked and not self.paused and self.mode == NavMode.TRACK:
             if self.guard_blocked_since is None:
                 self.guard_blocked_since = now
             elif (now - self.guard_blocked_since).nanoseconds >= 2_500_000_000:
@@ -325,14 +350,12 @@ class Navigator(BaseNavigator):
             return TurtleBotControl()
         if self.mode == NavMode.TRACK:
             if self.near_goal():
-                self.switch_mode(NavMode.PARK)
-                self.nav_success_pub.publish(Bool(data=True))
+                self.arrive()
             else:
                 return self.follow_path()
         return super().compute_control()
 
     def compute_trajectory_tracking_control(self, state, plan, t):
-        # BaseNavigator calls this when ALIGN switches to TRACK in the same tick.
         return self.follow_path()
 
     def compute_heading_control(self, state: TurtleBotState, goal: TurtleBotState) -> TurtleBotControl:
@@ -344,21 +367,22 @@ class Navigator(BaseNavigator):
         position = np.array([self.state.x, self.state.y])
         path = self.plan.path
         lookahead = self.get_parameter("lookahead_distance").value
+        distances = np.linalg.norm(path - position, axis=1)
+        # Advance even when steering cuts a corner and misses a waypoint's center.
         while (
             self.track_index < len(path) - 1
-            and np.linalg.norm(path[self.track_index] - position) < 0.08
+            and distances[self.track_index + 1] < distances[self.track_index]
             and self.occupancy.segment_is_free(position, path[self.track_index + 1])
         ):
             self.track_index += 1
 
         target = None
-        for point in path[self.track_index:]:
-            distance = np.linalg.norm(point - position)
-            if distance > lookahead and target is not None:
+        for index in range(self.track_index, len(path)):
+            if distances[index] > lookahead and target is not None:
                 break
-            if not self.occupancy.segment_is_free(position, point):
+            if not self.occupancy.segment_is_free(position, path[index]):
                 break
-            target = point
+            target = path[index]
 
         if target is None or np.linalg.norm(target - position) < 0.015:
             if self.recovering_path:
@@ -368,14 +392,14 @@ class Navigator(BaseNavigator):
                 self.nav_success_pub.publish(Bool(data=False))
             else:
                 self.get_logger().info("Replanning because the next waypoint is blocked")
-                self.recovering_path = True
-                self.replan(self.goal)
+                self.replan(self.goal, recovering=True)
             return TurtleBotControl()
 
         self.recovering_path = False
         delta = target - position
         error = wrap_angle(np.arctan2(delta[1], delta[0]) - self.state.theta)
-        speed = min(0.15, float(np.linalg.norm(delta))) * max(0.0, 1.0 - abs(error) / 0.65)
+        speed_factor = float(np.clip((1.2 - abs(error)) / 0.9, 0.0, 1.0))
+        speed = min(0.15, float(np.linalg.norm(delta))) * speed_factor
         return self.guard_motion(speed, float(np.clip(self.kp * error, -self.om_max, self.om_max)))
 
     def compute_trajectory_plan(self,
@@ -427,12 +451,20 @@ class Navigator(BaseNavigator):
 
     @staticmethod
     def shorten_path(path, occupancy):
-        """Remove unnecessary turns while keeping every shortcut in known free space."""
+        """Remove unnecessary turns while preserving the route's clearance preference."""
+        multipliers = occupancy.route_multiplier(path)
+        lengths = np.linalg.norm(np.diff(path, axis=0), axis=1)
+        costs = np.r_[0.0, np.cumsum(lengths * (multipliers[:-1] + multipliers[1:]) / 2)]
         sections = [path[:1]]
         start = 0
         while start < len(path) - 1:
             end = start + 1
-            while end + 1 < len(path) and occupancy.segment_is_free(path[start], path[end + 1]):
+            while (
+                end + 1 < len(path)
+                and occupancy.segment_is_free(path[start], path[end + 1])
+                and occupancy.shortcut_cost(path[start], path[end + 1])
+                <= costs[end + 1] - costs[start] + 0.15 * occupancy.resolution
+            ):
                 end += 1
             count = max(1, int(np.ceil(np.linalg.norm(path[end] - path[start]) / occupancy.resolution)))
             sections.append(np.linspace(path[start], path[end], count + 1)[1:])

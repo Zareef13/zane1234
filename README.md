@@ -11,7 +11,7 @@ See the [Ubuntu demo guide](UBUNTU_DEMO.md) for setup and a two-terminal rehears
 
 | File | Job |
 |---|---|
-| `frontier_exploration.py` | Compares reachable viewpoints by predicted lidar gain and driving distance. It sends the selected goal to `/cmd_nav`, retries stalled routes, and looks around before reporting completion. |
+| `frontier_exploration.py` | Compares reachable viewpoints by predicted lidar gain, driving distance, and wall clearance. It sends position goals to `/cmd_nav` and retries stalled routes. |
 | `navigator.py` | A* routes through mapped free space. The controller follows reachable waypoints using the measured pose, slows down at turns, and replans when a route is blocked. It holds at traffic stops and turns in place for the configured Rudolph dance. |
 | `mission_manager.py` | Reads `/detector_class` and `/exploration_complete`, manages traffic holds, celebrates and marks finds in RViz. It sets the detector's classes and threshold. |
 | `mission_rules.py` | The decision rules as plain Python, no ROS. Tested in `autonomy_repo/test`. |
@@ -130,11 +130,13 @@ gaps in the mapped walls and whether the region connects to the robot's reachabl
 area or the edge of the map. The occupancy map retains those cells as unknown.
 Completion reports enclosed and other unknown cells.
 
-The navigator shortens the A* route where it can keep the full shortcut clear.
-Planning uses a circular buffer around the robot. The simulator checks the
-commanded arc against the latest lidar scan and falls back to another frontier
-if a route stays blocked. The scan guard also checks the chassis corners on
-close in-place turns and allows wall-parallel motion when there is clearance.
+The navigator uses a circular buffer around the robot and gives routes more
+room from walls when the map allows it. The preference adds to the cost of a
+route, so a narrow lane stays usable if it clears the buffer. A* shortcuts
+respect both the buffer and the route cost. The robot steers while moving where
+it can and ends frontier goals at its arrival heading. The simulator checks
+the commanded arc against the latest lidar scan and tries another frontier if
+a route stays blocked.
 
 ### Manual traffic rehearsal
 
@@ -162,11 +164,12 @@ Rudolph is reported within 0.55 m of the prop. These detections use Gazebo
 positions and scene controls. Check the real camera with the real props.
 
 In the simulator, the Rudolph dance is a four-second turn right and left in
-place. Pedestrian and stop-sign holds take priority. After the dance, the
-robot continues to reachable frontiers and makes a final look-around. The
-mission ends when it has both found Rudolph and exhausted the reachable
-frontiers. Watch `/mission_state` for the dance and completion, and
-`/exploration_complete` for coverage.
+place. Pedestrian and stop-sign holds take priority. The robot continues to
+reachable frontiers after the dance. The 360-degree simulated lidar lets the
+map settle at the final frontier without a separate spin. The mission ends
+when it has both found Rudolph and exhausted the reachable frontiers. Watch
+`/mission_state` for the dance and completion and `/exploration_complete`
+for coverage.
 
 The simulator accepts `explore_after_rudolph:=false` to finish after the dance
 and `celebration_duration:=0.0` to disable the dance. The hardware launch

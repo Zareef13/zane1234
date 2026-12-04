@@ -2,7 +2,7 @@
 
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
-from launch.conditions import IfCondition
+from launch.conditions import IfCondition, UnlessCondition
 from launch.substitutions import LaunchConfiguration, PathJoinSubstitution, PythonExpression
 from launch_ros.actions import Node
 from launch_ros.parameter_descriptions import ParameterValue
@@ -10,22 +10,29 @@ from launch_ros.substitutions import FindPackageShare
 
 
 def generate_launch_description():
-    world_launch = [LaunchConfiguration("course"), ".launch.py"]
-    traffic = PythonExpression([
-        "'", LaunchConfiguration("traffic_course"), "' == 'true' and '",
-        LaunchConfiguration("course"), "' == 'project_city'",
+    course = LaunchConfiguration("course")
+    demo_arena = PythonExpression(["'", course, "' == 'demo_arena'"])
+    traffic = PythonExpression(["'", LaunchConfiguration("traffic_course"), "' == 'true' and '", course, "' != 'maze'"])
+    clearance = PythonExpression([
+        "5 if '", course, "' == 'demo_arena' and '", LaunchConfiguration("lidar_guard"), "' == 'true' else 7",
     ])
     return LaunchDescription([
-        DeclareLaunchArgument("course", default_value="project_city", choices=["project_city", "maze"]),
+        DeclareLaunchArgument("course", default_value="project_city", choices=["project_city", "maze", "demo_arena"]),
         DeclareLaunchArgument("rviz", default_value="false"),
         DeclareLaunchArgument("gazebo_props", default_value="true"),
         DeclareLaunchArgument("auto_stop_sign", default_value="false"),
         DeclareLaunchArgument("traffic_course", default_value="false", choices=["true", "false"]),
         DeclareLaunchArgument("lidar_guard", default_value="true"),
+        DeclareLaunchArgument("look_around", default_value="false"),
         DeclareLaunchArgument("explore_after_rudolph", default_value="true"),
         DeclareLaunchArgument("celebration_duration", default_value="4.0"),
         IncludeLaunchDescription(
-            PathJoinSubstitution([FindPackageShare("asl_tb3_sim"), "launch", world_launch]),
+            PathJoinSubstitution([FindPackageShare("asl_tb3_sim"), "launch", [course, ".launch.py"]]),
+            condition=UnlessCondition(demo_arena),
+        ),
+        IncludeLaunchDescription(
+            PathJoinSubstitution([FindPackageShare("autonomy_repo"), "launch", "demo_arena.launch.py"]),
+            condition=IfCondition(demo_arena),
         ),
         IncludeLaunchDescription(
             PathJoinSubstitution([
@@ -37,7 +44,9 @@ def generate_launch_description():
                 "explore_after_rudolph": LaunchConfiguration("explore_after_rudolph"),
                 "celebration_duration": LaunchConfiguration("celebration_duration"),
                 "lidar_guard": LaunchConfiguration("lidar_guard"),
+                "clearance_window": clearance,
                 "search_after_mapping": traffic,
+                "look_around": LaunchConfiguration("look_around"),
             }.items(),
         ),
         Node(
@@ -59,6 +68,7 @@ def generate_launch_description():
             parameters=[{
                 "use_sim_time": True,
                 "gazebo_props": LaunchConfiguration("gazebo_props"),
+                "course": course,
                 "auto_stop_sign": LaunchConfiguration("auto_stop_sign"),
                 "traffic_course": ParameterValue(traffic, value_type=bool),
             }],

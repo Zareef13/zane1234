@@ -4,7 +4,7 @@ from heapq import heappop, heappush
 
 import numpy as np
 from asl_tb3_lib.grids import StochOccupancyGrid2D
-from scipy.ndimage import convolve
+from scipy.ndimage import convolve, distance_transform_edt
 
 
 GRID_STEPS = tuple(
@@ -31,6 +31,13 @@ class NavigationGrid(StochOccupancyGrid2D):
         self.free = (
             (self.probs >= 0) & (self.probs < 50) & (window_log_free > np.log1p(-self.thresh))
         )
+        self.wall_cost = np.ones(self.free.shape)
+        walls = self.probs >= 50
+        if np.any(walls):
+            clearance = distance_transform_edt(~walls) * self.resolution
+            # Prefer a 26 cm center-to-wall distance without closing narrow lanes.
+            shortfall = np.clip((0.26 - clearance) / 0.11, 0.0, 1.0)
+            self.wall_cost += 0.65 * shortfall ** 2
 
     def state2grid(self, state_xy):
         return np.rint((state_xy - self.origin_xy) / self.resolution).astype(int)
@@ -41,6 +48,24 @@ class NavigationGrid(StochOccupancyGrid2D):
 
     def cell_is_free(self, x, y):
         return 0 <= x < self.size_xy[0] and 0 <= y < self.size_xy[1] and self.free[y, x]
+
+    def route_multiplier(self, points):
+        cells = self.state2grid(points)
+        x, y = cells.T
+        if cells.ndim == 1:
+            if 0 <= x < self.size_xy[0] and 0 <= y < self.size_xy[1]:
+                return self.wall_cost[y, x]
+            return 1.0
+        # SLAM can briefly place the start just outside the current grid.
+        x, y = np.clip(cells, 0, self.size_xy - 1).T
+        return self.wall_cost[y, x]
+
+    def shortcut_cost(self, start, end):
+        length = np.linalg.norm(end - start)
+        count = max(1, int(np.ceil(4.0 * length / self.resolution)))
+        fractions = (np.arange(count) + 0.5) / count
+        points = start + fractions[:, None] * (end - start)
+        return length * np.mean(self.route_multiplier(points))
 
     def segment_is_free(self, start, end):
         length = np.linalg.norm(end - start)

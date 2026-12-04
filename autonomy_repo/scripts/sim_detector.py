@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Publish simulated detections and show the controlled props in Gazebo."""
 
+import json
 import math
 from pathlib import Path
 from xml.etree import ElementTree
@@ -32,7 +33,7 @@ CITY_CROSSINGS = ((3.19, 2.26), (2.34, 1.16), (0.28, 0.88))
 CITY_RUDOLPH = (0.45, 0.35)
 
 
-def city_walls(world_file):
+def course_walls(world_file):
     for model in ElementTree.parse(world_file).find("world").findall("model"):
         if not model.get("name", "").startswith("wall_"):
             continue
@@ -93,6 +94,7 @@ class SimDetector(Node):
         self.declare_parameter("visible_classes", Parameter.Type.STRING_ARRAY)
         self.declare_parameter("confidence", 0.95)
         self.declare_parameter("gazebo_props", False)
+        self.declare_parameter("course", "project_city")
         self.declare_parameter("auto_stop_sign", False)
         self.declare_parameter("traffic_course", False)
         self.declare_parameter("rudolph_position", Parameter.Type.DOUBLE_ARRAY)
@@ -101,7 +103,8 @@ class SimDetector(Node):
         self.props = {}
         self.pending = set()
         self.gazebo_props = self.get_parameter("gazebo_props").value
-        self.auto_stop_sign = self.get_parameter("auto_stop_sign").value
+        self.course = self.get_parameter("course").value
+        self.auto_stop_sign = self.course == "project_city" and self.get_parameter("auto_stop_sign").value
         self.traffic_course = self.gazebo_props and self.get_parameter("traffic_course").value
         self.crossings_seen = set()
         self.crossing = None
@@ -109,8 +112,20 @@ class SimDetector(Node):
         self.next_crossing_time = 0.0
         if self.traffic_course:
             worlds = Path(get_package_share_directory("asl_tb3_sim")) / "worlds"
-            self.walls = list(city_walls(worlds / "project_city.sdf"))
             self.sign_mesh = escape((worlds / "stop_sign" / "stopsign.obj").as_uri())
+            self.signs = CITY_SIGNS
+            self.crossings = CITY_CROSSINGS
+            self.rudolph = CITY_RUDOLPH
+            self.original_sign = CITY_SIGN_POSITION
+            if self.course == "demo_arena":
+                worlds = Path(get_package_share_directory("autonomy_repo")) / "worlds"
+                with (worlds / "demo_arena.traffic.json").open() as layout_file:
+                    layout = json.load(layout_file)
+                self.signs = layout["stop_signs"]
+                self.crossings = layout["pedestrian_crossings"]
+                self.rudolph = layout["rudolph"]
+                self.original_sign = None
+            self.walls = list(course_walls(worlds / f"{self.course}.sdf"))
         if self.gazebo_props:
             self.spawn = self.create_client(SpawnEntity, "/world/default/create")
             self.remove = self.create_client(DeleteEntity, "/world/default/remove")
@@ -170,7 +185,7 @@ class SimDetector(Node):
         return not self.traffic_course or not wall_between(origin, position, self.walls)
 
     def traffic_labels(self):
-        for name, position in CITY_SIGNS.items():
+        for name, position in self.signs.items():
             if name not in self.pending and name not in self.props:
                 sdf = (
                     f"<sdf version='1.8'><model name='{name}'><static>true</static>"
@@ -180,8 +195,9 @@ class SimDetector(Node):
                     "</mesh></geometry></visual></link></model></sdf>"
                 )
                 self.place_prop(name, name, position, sdf)
-        sign_positions = (self.props[name] for name in CITY_SIGNS if name in self.props)
-        if self.can_see(CITY_SIGN_POSITION) or any(self.can_see(position, 0.44) for position in sign_positions):
+        sign_positions = (self.props[name] for name in self.signs if name in self.props)
+        original_visible = self.original_sign is not None and self.can_see(self.original_sign)
+        if original_visible or any(self.can_see(position, 0.44) for position in sign_positions):
             yield STOP
         yield RUDOLPH
 
@@ -193,7 +209,7 @@ class SimDetector(Node):
                 self.crossing = self.crossing_started = None
                 self.next_crossing_time = now + 12.0
         if self.crossing is None and now >= self.next_crossing_time:
-            for index, position in enumerate(CITY_CROSSINGS):
+            for index, position in enumerate(self.crossings):
                 if index not in self.crossings_seen and self.can_see(position, 0.43):
                     self.crossings_seen.add(index)
                     self.crossing = position
@@ -221,7 +237,7 @@ class SimDetector(Node):
             if label == RUDOLPH and fixed is not None and len(fixed) == 2:
                 position = tuple(fixed)
             elif label == RUDOLPH and self.traffic_course:
-                position = CITY_RUDOLPH
+                position = self.rudolph
             elif label == PERSON and self.crossing is not None:
                 position = self.crossing
             self.place_prop(label, name, position, prop_sdf(label))

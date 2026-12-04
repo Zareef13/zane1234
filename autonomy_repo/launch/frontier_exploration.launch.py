@@ -30,6 +30,9 @@ def generate_launch_description():
     celebration = {
         "celebration_duration": ParameterValue(LaunchConfiguration("celebration_duration"), value_type=float)
     }
+    clearance = {
+        "clearance_window": ParameterValue(LaunchConfiguration("clearance_window"), value_type=int)
+    }
 
     return LaunchDescription(
         [
@@ -41,6 +44,8 @@ def generate_launch_description():
             DeclareLaunchArgument("celebration_duration", default_value="0.0"),
             DeclareLaunchArgument("lidar_guard", default_value="false"),
             DeclareLaunchArgument("search_after_mapping", default_value="false"),
+            DeclareLaunchArgument("look_around", default_value="true"),
+            DeclareLaunchArgument("clearance_window", default_value="7"),
 
             IncludeLaunchDescription(
                 PathJoinSubstitution(
@@ -66,7 +71,7 @@ def generate_launch_description():
             Node(
                 executable="navigator.py",
                 package="autonomy_repo",
-                parameters=[sim_time, celebration, {
+                parameters=[sim_time, celebration, clearance, {
                     "lidar_guard": LaunchConfiguration("lidar_guard"),
                 }],
                 output="screen",
@@ -75,8 +80,9 @@ def generate_launch_description():
             Node(
                 executable="frontier_exploration.py",
                 package="autonomy_repo",
-                parameters=[sim_time, {
+                parameters=[sim_time, clearance, {
                     "search_after_mapping": LaunchConfiguration("search_after_mapping"),
+                    "look_around": LaunchConfiguration("look_around"),
                 }],
                 output="screen",
             ),
