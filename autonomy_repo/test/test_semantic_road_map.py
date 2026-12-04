@@ -1,0 +1,140 @@
+"""Known ground points and camera motion validate projection without ROS."""
+from pathlib import Path
+import sys
+import math
+import numpy as np
+import pytest
+import cv2
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
+from semantic_road_map import (FreeSpace, ProjectionUnavailable, RoadEvidence,
+    project_pixels, sample_regions, transform_matrix, transform_points)
+
+
+K = {'width': 640, 'height': 480, 'k': [457., 0, 320, 0, 457., 240, 0, 0, 1],
+     'd': [], 'distortion_model': 'plumb_bob'}
+
+
+def camera(x=0., y=0., yaw=0.):
+    rotation = np.array([[math.cos(.35), 0, math.sin(.35)], [0, 1, 0],
+                         [-math.sin(.35), 0, math.cos(.35)]])
+    optical = np.array([[0, 0, 1], [-1, 0, 0], [0, -1, 0]])
+    mount = np.eye(4)
+    mount[:3, :3] = rotation @ optical
+    mount[:3, 3] = [.08, 0, .17]
+    return transform_matrix([x, y, 0], [0, 0, math.sin(yaw/2), math.cos(yaw/2)]) @ mount
+
+
+def pixels(points, transform):
+    p = transform_points(points, np.linalg.inv(transform))
+    return p[:, :2]/p[:, 2:3]*457 + [320, 240]
+
+
+def test_ground_projection_recovers_known_coordinates_with_rotated_robot():
+    pose = camera(1., 2., math.pi/2)
+    expected = np.array([[1.06, 2.65, 0.], [.9, 2.8, 0.]])
+    result, valid = project_pixels(pixels(expected, pose), K, pose)
+    assert list(valid) == [0, 1]
+    assert np.allclose(result, expected, atol=1e-7)
+
+
+def test_two_image_time_camera_poses_map_the_same_paint_to_the_same_place():
+    expected = np.array([[.615, .045, 0.]])
+    evidence = RoadEvidence()
+    for i, dx in enumerate((0., .05, .1)):
+        at_image = camera(dx)
+        mapped, _ = project_pixels(pixels(expected, at_image), K, at_image)
+        evidence.observe({'yellow': mapped}, 10+i*.125)
+    result = evidence.snapshot(np.eye(4), 10.25)
+    assert len(result['cells']) == 1
+    assert result['cells'][0][3] == 3 and result['cells'][0][5]
+    assert np.allclose(result['cells'][0][:2], expected[0, :2])
+
+
+def test_horizon_out_of_image_and_distant_pixels_are_not_projected():
+    transform = camera()
+    distant = pixels([[5., 0, 0]], transform)[0]
+    points, valid = project_pixels([[320, 0], [-1, 300], [700, 300], distant], K, transform)
+    assert points.shape == (0, 3) and len(valid) == 0
+
+
+def test_invalid_calibration_or_mount_fails_closed():
+    with pytest.raises(ProjectionUnavailable):
+        project_pixels([[320, 300]], dict(K, k=[0]*9), camera())
+    with pytest.raises(ProjectionUnavailable):
+        project_pixels([[320, 300]], dict(K, distortion_model='unknown'), camera())
+    with pytest.raises(ProjectionUnavailable):
+        project_pixels([[320, 300]], K, camera(), ground_z=.18)
+
+
+def test_known_free_space_and_occlusion_filter():
+    grid = np.zeros((12, 20), dtype=int)
+    grid[5, 8] = 100  # wall between camera and far endpoint
+    grid[8, 8] = -1
+    free = FreeSpace(grid, .1, [-.5, -.5, 0])
+    points = np.array([[.8, .05, 0], [.2, .05, 0], [.35, .35, 0]])
+    assert list(free.visible(points, [0, .05, .17])) == [False, True, False]
+
+
+def test_rotated_map_origin_indexes_occupancy_correctly():
+    grid = np.full((3, 3), 100)
+    grid[1, 0] = 0
+    free = FreeSpace(grid, .1, [1, 2, math.pi/2])
+    assert list(free.contains([[.85, 2.05], [.95, 2.15]])) == [True, False]
+
+
+def test_many_pixels_one_frame_and_duplicate_messages_are_not_confirmation():
+    evidence = RoadEvidence()
+    point = np.tile([.615, .045, 0], (100, 1))
+    assert evidence.observe({'white': point}, 10)
+    assert not evidence.observe({'white': point}, 10)
+    result = evidence.snapshot(np.eye(4), 10)
+    assert result['cells'][0][3] == 1
+    assert not result['cells'][0][5]
+    assert result['observations'] == 1
+
+
+def test_map_correction_moves_old_evidence_without_reprojecting_old_pixels():
+    evidence = RoadEvidence()
+    evidence.observe({'yellow': [[.615, .045, 0]]}, 10)
+    correction = transform_matrix([2, -1, 0], [0, 0, math.sin(.2), math.cos(.2)])
+    result = evidence.snapshot(correction, 10)
+    expected = transform_points([[.615, .045, 0]], correction)[0]
+    assert np.allclose(result['cells'][0][:2], expected[:2], atol=.001)
+
+
+def test_evidence_expires_is_bounded_and_clears():
+    evidence = RoadEvidence(max_cells=5)
+    evidence.observe({'yellow': [[i*.1, 0, 0] for i in range(20)]}, 10)
+    assert len(evidence.cells) == 5
+    assert not evidence.snapshot(np.eye(4), 19)['cells']
+    for t in (20, 20.125, 20.25):
+        evidence.observe({'white': [[.615, .045, 0]]}, t)
+    assert evidence.snapshot(np.eye(4), 30)['confirmed_cells'] == 1
+    assert not evidence.snapshot(np.eye(4), 621)['cells']
+    evidence.clear()
+    assert evidence.frames == 0 and evidence.last_stamp is None
+
+
+def test_region_sampling_never_bridges_dashes():
+    samples = sample_regions([[[20, 20], [30, 20], [30, 50], [20, 50]],
+                              [[60, 20], [70, 20], [70, 50], [60, 50]]], [100, 100])
+    assert len(samples) > 0
+    assert not np.any((samples[:, 0] > 30) & (samples[:, 0] < 60))
+
+
+def test_thin_paint_between_sampling_grid_lines_is_not_lost():
+    samples = sample_regions([[[22, 22], [24, 22], [24, 44], [22, 44]]], [100, 100])
+    assert len(samples) >= 4
+    assert np.all((samples[:, 0] >= 22) & (samples[:, 0] <= 24))
+
+
+def test_lens_distortion_is_removed_before_ground_projection():
+    transform = camera()
+    expected = np.array([[.6, .12, 0.], [.7, -.15, 0.]])
+    local = transform_points(expected, np.linalg.inv(transform))
+    distortion = [.12, -.03, .001, -.002, 0.]
+    uv, _ = cv2.projectPoints(local, np.zeros(3), np.zeros(3), np.array(K['k']).reshape(3, 3), np.array(distortion))
+    recovered, valid = project_pixels(uv.reshape(-1, 2), dict(K, d=distortion), transform)
+    assert len(valid) == 2
+    assert np.allclose(recovered, expected, atol=1e-5)

@@ -52,7 +52,7 @@ h1,h2,p,ol{margin:0}
 <p class="demo"><b>Demo replay</b>A scripted sample run. Camera frames are illustrations, not robot footage.</p>
 
 <style>
-.sheet{display:grid;gap:1px;background:var(--rule);border-bottom:1px solid var(--rule);grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-areas:"cam side" "log map" "sensors sensors"}
+.sheet{display:grid;gap:1px;background:var(--rule);border-bottom:1px solid var(--rule);grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-areas:"cam side" "map map" "sensors log"}
 .cell{background:var(--bg);padding:18px max(1.6vw,16px)}
 .cell h2{font:600 13px/1.3 Inter,system-ui,sans-serif;color:var(--muted);margin-bottom:10px}
 .cam{grid-area:cam;padding:0;position:relative;aspect-ratio:4/3;background:#0b0c0e;overflow:hidden}
@@ -139,8 +139,25 @@ h1,h2,p,ol{margin:0}
   </section>
   <section class="cell map" aria-label="Live map and navigation">
     <h2>Live map and navigation <span id="mapStatus"></span></h2>
-    <div class="fig"><canvas id="path"></canvas></div>
-    <div class="keys"><span><i style="background:#d49a27"></i>Planned</span><span><i style="background:#138766"></i>Smoothed</span><span><i style="background:var(--ink)"></i>Driven</span><span><i style="background:var(--stop)"></i>Stop sign</span><span><i style="background:var(--walk)"></i>Pedestrian</span><span><i style="background:var(--deer)"></i>Rudolph</span><span><i style="border:1.5px solid var(--muted)"></i>Start</span></div>
+    <div class="map-tools" aria-label="Map controls">
+      <div class="map-buttons"><button class="btn" id="mapFit">Fit arena</button>
+        <button class="btn" id="mapZoomIn" aria-label="Zoom in">+</button>
+        <button class="btn" id="mapZoomOut" aria-label="Zoom out">−</button><output id="mapZoomLevel" aria-label="Map zoom">1.0×</output>
+        <button class="btn" id="mapFollow" aria-pressed="false">Follow robot</button>
+        <button class="btn" id="mapExpand">Expand</button><button class="btn" id="mapSave">Save map image</button></div>
+      <div class="map-layers">
+        <label><input type="checkbox" id="layerPaint" checked> Road paint</label>
+        <label><input type="checkbox" id="layerRoutes" checked> Routes</label>
+        <label><input type="checkbox" id="layerTrail" checked> Driven trail</label>
+        <label><input type="checkbox" id="layerFrontiers"> Unknown pockets</label>
+        <label><input type="checkbox" id="layerCamera"> Camera window</label>
+      </div>
+    </div>
+    <p id="roadMapStatus" class="road-map-status" aria-live="polite">Waiting for mapped road observations</p>
+    <div class="fig"><canvas id="path" tabindex="0" aria-label="Interactive map. Drag to pan, scroll to zoom, click a marking to inspect. Use arrow keys to pan, plus or minus to zoom, R to fit."></canvas></div>
+    <p id="mapInspect" class="map-inspect">Drag to pan · scroll to zoom · select a marking to inspect its observations.</p>
+    <div class="keys"><span><i style="background:#edbb23"></i>Yellow paint</span><span><i style="background:#f9fcff;border:1px solid #25859b"></i>White paint</span><span><i style="background:#b150a8"></i>Crossing candidate</span><span><i style="background:#315db9"></i>Planned</span><span><i style="background:#138766"></i>Smoothed</span><span><i style="background:#82939e"></i>Driven</span><span><i style="background:var(--stop)"></i>Stop event</span><span><i style="background:var(--walk)"></i>Pedestrian wait</span><span><i style="background:var(--deer)"></i>Rudolph event</span></div>
+    <p class="map-note">Faint paint: recent candidate · solid paint: seen repeatedly. Flat-ground projection estimates; event pins show where the robot was.</p>
   </section>
   <section class="cell sensors" aria-label="Robot telemetry">
     <h2>Robot telemetry <a href="/status" download="robot-telemetry.json">Download current data</a></h2>
@@ -173,7 +190,12 @@ h1,h2,p,ol{margin:0}
 .readings th{font-weight:400;color:var(--muted);text-align:left}.readings td{text-align:right;font-variant-numeric:tabular-nums}.readings th,.readings td{padding:8px 0;border-bottom:1px solid var(--rule)}
 .scan{margin:0;text-align:center;font-size:13px;color:var(--muted)}.scan canvas{max-width:100%;height:230px}.scan small{font-size:11px}
 .note,details{color:var(--muted);font-size:13px;margin-top:16px}summary{cursor:pointer}pre{max-height:360px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}
-#mapStatus{font-weight:400;font-size:11px;margin-left:6px}.fig{min-height:330px}
+#mapStatus{font-weight:400;font-size:11px;margin-left:6px}.fig{min-height:420px;height:60vh;max-height:740px;flex:none;background:var(--sunk);border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+.map-tools{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-bottom:10px}.map-buttons,.map-layers{display:flex;flex-wrap:wrap;align-items:center;gap:7px}.map-layers{font-size:13px;gap:14px}.map-layers label{cursor:pointer;white-space:nowrap}.map-buttons .btn{min-height:34px;padding:0 11px;font-size:13px}
+.road-map-status{font-size:13px;color:var(--muted);margin-bottom:10px}.map-inspect{min-height:22px;font-size:13px;margin-top:8px;color:var(--ink)}.map-note{font-size:12px;color:var(--muted);margin-top:7px}
+#path{touch-action:none;cursor:grab}#path:active{cursor:grabbing}#path:focus-visible{outline:2px solid var(--walk);outline-offset:-3px}
+.map:fullscreen{background:var(--bg);padding:20px;overflow:auto}.map:fullscreen .fig{height:calc(100vh - 240px);max-height:none}
+@media(max-width:600px){.fig{height:55vh;min-height:330px}.map-buttons{gap:5px}.map-layers{gap:9px}}
 @media(max-width:600px){.sensor-grid{grid-template-columns:1fr}.camera-tools label{display:none}}
 </style>
 
@@ -190,6 +212,7 @@ const NAMES = {
   done: ["Mission complete", "Rudolph found. Christmas is saved."]};
 
 let selectedCamera = "raw", lastData = null;
+const mapView = {zoom:1, center:null, follow:false, projection:null, selected:null};
 let ui = {telemetry: {}, map: null, mapImage: null, mapImageInfo: null, mapRequested: null, streams: 0, session: null, lastEvent: 0, trail: [], markers: [], pose: null, voice: false, rudolphAt: null};
 const mmss = s => { s = Math.max(0, Math.floor(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
 const secs = list => list.map(s => `${s.toFixed(1)} s`).join(", ");
@@ -197,6 +220,7 @@ const secs = list => list.map(s => `${s.toFixed(1)} s`).join(", ");
 function reset(session) {
   ui = {...ui, session, lastEvent: 0, trail: [], markers: [], pose: null, rudolphAt: null,
     telemetry: {}, map: null, mapImage: null, mapImageInfo: null, mapRequested: null};
+  mapView.zoom=1;mapView.center=null;mapView.selected=null;
   $("events").replaceChildren();
   if (!REPLAY) $("camImg").removeAttribute("src");   // reconnect the stream after a restart
 }
@@ -293,6 +317,8 @@ function renderTelemetry(d) {
   $("crossingReading").textContent=road?.valid?(road.crosswalk_repeated?"Repeated candidate":road.crosswalk_candidate?"Candidate":"None in current view"):"Waiting";
   $("calibration").textContent=cal?`${cal.width} × ${cal.height} · fx ${number(cal.k[0],1)} px`:"Unavailable";
   $("battery").textContent=bat?`${number(bat.percentage===null?null:bat.percentage*100,0)}% · ${number(bat.voltage)} V`:"Unavailable";
+  const semantic=t.road_map?.data;
+  $("roadMapStatus").textContent=semantic ? `${semantic.status} · ${semantic.confirmed_cells || 0} cells seen repeatedly · ${semantic.observations || 0} camera observations` : "Waiting for calibrated road mapping";
   $("mapStatus").textContent=d.map?`${d.map.width} × ${d.map.height} · ${number(d.map.age,1)} s old · ${d.map.frame}`:"Waiting for map";
   if($("dataDetails").open) $("sourceData").textContent=JSON.stringify({cameras:d.cameras,map:d.map,telemetry:t},null,2);
   const scan=fresh("scan"), canvas=$("scan"), g=canvas.getContext("2d");g.clearRect(0,0,300,230);
@@ -310,64 +336,94 @@ const probe = document.createElement("span"); probe.hidden = true; document.body
 const colour = v => { probe.style.color = `var(${v})`; return getComputedStyle(probe).color; };
 
 function drawPath() {
-  const cv = $("path"), W = cv.clientWidth, H = cv.clientHeight, r = devicePixelRatio || 1;
-  if (!W || !H) return;
-  cv.width = W * r; cv.height = H * r;
-  const g = cv.getContext("2d"); g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, W, H);
-  const C = {ink: colour("--ink"), muted: colour("--muted"), rule: colour("--rule"), bg: colour("--bg"),
-             stop_sign: colour("--stop"), pedestrian: colour("--walk"), rudolph: colour("--deer")};
-  g.font = "13px Inter, system-ui, sans-serif";
-  const map = ui.mapImageInfo || ui.map;
-  const mapFrame = map ? map.frame.replace(/^\//, "") : "map";
-  const poseCompatible = mapFrame === "map";
-  const pts = (poseCompatible ? ui.trail.concat(ui.markers.map(m => [m.x, m.y])) : []).slice();
-  const mapCorners = map ? [[0,0],[map.width*map.resolution,0],[0,map.height*map.resolution],[map.width*map.resolution,map.height*map.resolution]].map(([x,y]) => [map.origin[0]+x*Math.cos(map.origin[2])-y*Math.sin(map.origin[2]), map.origin[1]+x*Math.sin(map.origin[2])+y*Math.cos(map.origin[2])]) : [];
-  pts.push(...mapCorners);
-  if (!pts.length) { g.fillStyle = C.muted; g.fillText("Appears once the robot reports its position.", 0, 18); return; }
-  let [x0, x1, y0, y1] = [Infinity, -Infinity, Infinity, -Infinity];
-  for (const [x, y] of pts) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
-  const pad = 18, foot = 26;   // never zoom in past 1.5 m across the shorter side
-  const s = Math.min((W - 2 * pad) / Math.max(x1 - x0, 0.01), (H - 2 * pad - foot) / Math.max(y1 - y0, 0.01), (Math.min(W, H) - 2 * pad) / 1.5);
-  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
-  const P = (x, y) => [W / 2 + (x - cx) * s, (H - foot) / 2 - (y - cy) * s];
-  g.strokeStyle = C.rule; g.lineWidth = 1;
-  const step = 0.5, gx0 = Math.ceil((cx - W / 2 / s) / step) * step, gy0 = Math.ceil((cy - H / 2 / s) / step) * step;
-  for (let gx = gx0; gx < cx + W / 2 / s; gx += step) { const [px] = P(gx, 0); g.beginPath(); g.moveTo(Math.round(px) + .5, 0); g.lineTo(Math.round(px) + .5, H - foot); g.stroke(); }
-  for (let gy = gy0; gy < cy + H / 2 / s; gy += step) { const [, py] = P(0, gy); if (py > H - foot) continue; g.beginPath(); g.moveTo(0, Math.round(py) + .5); g.lineTo(W, Math.round(py) + .5); g.stroke(); }
-  if (map && ui.mapImage) {
-    const [mx,my] = P(map.origin[0], map.origin[1]);
-    g.save(); g.translate(mx,my); g.rotate(-map.origin[2]); g.scale(s*map.resolution,-s*map.resolution);
-    g.imageSmoothingEnabled=false; g.drawImage(ui.mapImage,0,0,map.width,map.height); g.restore();
+  const cv=$("path"), W=cv.clientWidth, H=cv.clientHeight, ratio=devicePixelRatio||1;
+  if(!W||!H)return;
+  cv.width=W*ratio;cv.height=H*ratio;
+  const g=cv.getContext("2d");g.setTransform(ratio,0,0,ratio,0,0);g.clearRect(0,0,W,H);
+  const C={ink:colour("--ink"),muted:colour("--muted"),rule:colour("--rule"),bg:colour("--bg"),stop_sign:colour("--stop"),pedestrian:colour("--walk"),rudolph:colour("--deer")};
+  g.font="12px system-ui";
+  const map=ui.mapImageInfo||ui.map, frame=map?map.frame.replace(/^\//,""):"map";
+  const compatible=frame==="map", foot=30, pad=24;
+  let pts=[];
+  if(map)pts=[[0,0],[map.width*map.resolution,0],[0,map.height*map.resolution],[map.width*map.resolution,map.height*map.resolution]].map(([x,y])=>[map.origin[0]+x*Math.cos(map.origin[2])-y*Math.sin(map.origin[2]),map.origin[1]+x*Math.sin(map.origin[2])+y*Math.cos(map.origin[2])]);
+  else if(compatible)pts=ui.trail.slice();
+  if(!pts.length){g.fillStyle=C.muted;g.fillText("Waiting for the SLAM map and robot pose.",20,30);return;}
+  const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  const fit=Math.min((W-2*pad)/Math.max(x1-x0,1.5),(H-2*pad-foot)/Math.max(y1-y0,1.5));
+  const scale=fit*mapView.zoom;
+  $("mapZoomLevel").textContent=`${mapView.zoom.toFixed(1)}×`;
+  const center=mapView.follow&&ui.pose&&compatible?ui.pose:(mapView.center||[(x0+x1)/2,(y0+y1)/2]);
+  const [cx,cy]=center, P=(x,y)=>[W/2+(x-cx)*scale,(H-foot)/2-(y-cy)*scale];
+  mapView.projection={scale,fit,cx,cy,W,H,foot,P};
+  g.save();g.beginPath();g.rect(0,0,W,H-foot);g.clip();
+  const step=scale>200?.1:scale>70?.5:1;
+  g.strokeStyle=C.rule;g.lineWidth=1;
+  for(let x=Math.ceil((cx-W/2/scale)/step)*step;x<cx+W/2/scale;x+=step){const p=P(x,cy);g.beginPath();g.moveTo(p[0],0);g.lineTo(p[0],H-foot);g.stroke();}
+  for(let y=Math.ceil((cy-H/2/scale)/step)*step;y<cy+H/2/scale;y+=step){const p=P(cx,y);g.beginPath();g.moveTo(0,p[1]);g.lineTo(W,p[1]);g.stroke();}
+  if(map&&ui.mapImage){const p=P(...map.origin);g.save();g.translate(...p);g.rotate(-map.origin[2]);g.scale(scale*map.resolution,-scale*map.resolution);g.imageSmoothingEnabled=false;g.drawImage(ui.mapImage,0,0,map.width,map.height);g.restore();}
+  if($("layerFrontiers").checked)for(const m of(ui.telemetry.exploration_markers?.data||[])){
+    if(m.action!==0||m.frame!==frame||m.ns!=="enclosed_unknown")continue;
+    g.fillStyle="rgba(60,100,190,.25)";for(const p of m.points){const q=P(...p);g.fillRect(q[0]-2,q[1]-2,4,4);}
   }
-  for (const [key, color] of [["planned_path","#d49a27"],["smoothed_path","#138766"]]) {
-    const record=ui.telemetry[key]; if (!record || (record.frame||"").replace(/^\//, "")!==mapFrame) continue;
-    g.strokeStyle=color; g.lineWidth=2; g.beginPath();
-    record.data.forEach(([x,y],i)=>{const [px,py]=P(x,y);i?g.lineTo(px,py):g.moveTo(px,py)});g.stroke();
+  if(compatible&&$("layerTrail").checked){g.strokeStyle="#82939e";g.globalAlpha=.45;g.lineWidth=1.4;g.beginPath();ui.trail.forEach((p,i)=>{const q=P(...p);i?g.lineTo(...q):g.moveTo(...q)});g.stroke();g.globalAlpha=1;}
+  const semantic=ui.telemetry.road_map?.data, cells=semantic?.frame===frame?(semantic.cells||[]):[];
+  if(semantic&&$("layerCamera").checked&&semantic.frame===frame&&semantic.footprint?.length>=3){
+    g.save();g.strokeStyle="#3b82c4";g.fillStyle="rgba(59,130,196,.06)";g.setLineDash([5,5]);g.beginPath();semantic.footprint.forEach((p,i)=>{const q=P(...p);i?g.lineTo(...q):g.moveTo(...q)});g.closePath();g.fill();g.stroke();g.restore();
   }
-  const goal=ui.telemetry.goal;
-  if(goal && goal.frame===mapFrame) {const [x,y]=P(...goal.data);g.strokeStyle="#d49a27";g.lineWidth=2;g.beginPath();g.arc(x,y,8,0,7);g.stroke();}
-  for(const m of (ui.telemetry.exploration_markers?.data || [])) {
-    if(m.action!==0 || m.frame!==mapFrame) continue;
-    if(m.ns==="enclosed_unknown") {g.fillStyle="rgba(60,100,190,.4)";for(const [x,y] of m.points){const p=P(x,y);g.fillRect(p[0]-2,p[1]-2,4,4);}}
-    if(m.ns==="selected_viewpoint") {const p=P(...m.position);g.fillStyle="#d49a27";g.beginPath();g.arc(...p,4,0,7);g.fill();}
+  if($("layerPaint").checked)for(const cell of cells){
+    const [x,y,kind,hits,age,confirmed]=cell,p=P(x,y),size=Math.max(2,(semantic.cell_size||.03)*scale);
+    g.globalAlpha=confirmed?(age<2?.95:.70):.28;
+    g.fillStyle=kind==="yellow"?"#edbb23":kind==="white"?"#f9fcff":"#b150a8";
+    g.strokeStyle=kind==="yellow"?"#a77911":kind==="white"?"#25859b":"#863b80";
+    g.lineWidth=.6;g.fillRect(p[0]-size/2,p[1]-size/2,size,size);g.strokeRect(p[0]-size/2,p[1]-size/2,size,size);
   }
-  if (!poseCompatible) return;
-  g.strokeStyle = C.ink; g.lineWidth = 2; g.lineJoin = g.lineCap = "round"; g.beginPath();
-  ui.trail.forEach(([x, y], i) => { const [px, py] = P(x, y); i ? g.lineTo(px, py) : g.moveTo(px, py); }); g.stroke();
-  if (ui.trail.length) { const [px, py] = P(...ui.trail[0]); g.fillStyle = C.bg; g.strokeStyle = C.muted; g.lineWidth = 1.5; g.beginPath(); g.arc(px, py, 5, 0, 7); g.fill(); g.stroke(); }
-  for (const m of ui.markers) {
-    if (!C[m.kind]) continue;
-    const [px, py] = P(m.x, m.y); g.fillStyle = C[m.kind]; g.strokeStyle = C.bg; g.lineWidth = 2;
-    g.beginPath(); g.arc(px, py, 6, 0, 7); g.fill(); g.stroke();
+  g.globalAlpha=1;
+  if($("layerRoutes").checked)for(const [key,color]of[["planned_path","#315db9"],["smoothed_path","#138766"]]){
+    const record=ui.telemetry[key];if(!record||(record.frame||"").replace(/^\//,"")!==frame)continue;
+    g.strokeStyle=color;g.lineWidth=2;g.setLineDash(key==="planned_path"?[6,4]:[]);g.beginPath();record.data.forEach((p,i)=>{const q=P(...p);i?g.lineTo(...q):g.moveTo(...q)});g.stroke();g.setLineDash([]);
   }
-  if (ui.pose) {
-    const [px, py] = P(ui.pose[0], ui.pose[1]);
-    g.save(); g.translate(px, py); g.rotate(-ui.pose[2]); g.fillStyle = C.ink;
-    g.beginPath(); g.moveTo(9, 0); g.lineTo(-6, 6); g.lineTo(-3, 0); g.lineTo(-6, -6); g.closePath(); g.fill(); g.restore();
+  const goal=ui.telemetry.goal;if(goal&&goal.frame===frame){const q=P(...goal.data);g.strokeStyle="#315db9";g.lineWidth=2;g.beginPath();g.arc(...q,8,0,7);g.stroke();}
+  if(compatible){
+    if(ui.trail.length){const q=P(...ui.trail[0]);g.fillStyle=C.bg;g.strokeStyle=C.muted;g.beginPath();g.arc(...q,4,0,7);g.fill();g.stroke();}
+    for(const m of ui.markers){if(!C[m.kind])continue;const q=P(m.x,m.y);g.fillStyle=C[m.kind];g.strokeStyle=C.bg;g.lineWidth=2;g.beginPath();g.arc(...q,6,0,7);g.fill();g.stroke();}
+    if(ui.pose){const q=P(...ui.pose);g.save();g.translate(...q);g.rotate(-ui.pose[2]);g.fillStyle="#173a54";g.strokeStyle="#fff";g.lineWidth=1.5;g.beginPath();g.moveTo(12,0);g.lineTo(-8,7);g.lineTo(-4,0);g.lineTo(-8,-7);g.closePath();g.fill();g.stroke();g.restore();}
   }
-  g.strokeStyle = C.muted; g.lineWidth = 1.5; g.beginPath(); g.moveTo(0, H - 8); g.lineTo(s, H - 8); g.moveTo(.75, H - 12); g.lineTo(.75, H - 4); g.moveTo(s - .75, H - 12); g.lineTo(s - .75, H - 4); g.stroke();
-  g.fillStyle = C.muted; g.fillText("1 m", s + 8, H - 4);
+  if(mapView.selected){const q=P(...mapView.selected);g.strokeStyle="#c13890";g.lineWidth=2;g.beginPath();g.arc(...q,10,0,7);g.stroke();}
+  g.restore();
+  const bar=[2,1,.5,.2,.1,.05,.02].find(v=>v*scale<=120)||.01;
+  g.strokeStyle=C.muted;g.lineWidth=1.5;g.beginPath();g.moveTo(14,H-12);g.lineTo(14+bar*scale,H-12);g.moveTo(14,H-17);g.lineTo(14,H-7);g.moveTo(14+bar*scale,H-17);g.lineTo(14+bar*scale,H-7);g.stroke();
+  g.fillStyle=C.muted;g.fillText(`${bar} m`,24+bar*scale,H-8);g.textAlign="right";g.fillText(`Map frame · ${mapView.zoom.toFixed(1)}×`,W-12,H-8);
 }
+
+function fitMap(){mapView.zoom=1;mapView.center=null;mapView.follow=false;mapView.selected=null;$("mapFollow").setAttribute("aria-pressed","false");drawPath();}
+function zoomMap(factor, x=null, y=null){
+  const p=mapView.projection;if(!p)return;
+  x=x??p.W/2;y=y??(p.H-p.foot)/2;
+  const wx=p.cx+(x-p.W/2)/p.scale,wy=p.cy-(y-(p.H-p.foot)/2)/p.scale;
+  mapView.zoom=Math.max(.5,Math.min(16,mapView.zoom*factor));
+  const scale=p.fit*mapView.zoom;
+  mapView.center=[wx-(x-p.W/2)/scale,wy+(y-(p.H-p.foot)/2)/scale];mapView.follow=false;$("mapFollow").setAttribute("aria-pressed","false");drawPath();
+}
+$("mapFit").onclick=fitMap;$("mapZoomIn").onclick=()=>zoomMap(1.3);$("mapZoomOut").onclick=()=>zoomMap(1/1.3);
+$("mapFollow").onclick=()=>{mapView.follow=!mapView.follow;$("mapFollow").setAttribute("aria-pressed",String(mapView.follow));drawPath();};
+$("mapExpand").onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $("path").closest("section").requestFullscreen();}catch(e){$("mapInspect").textContent="Full-screen mode is unavailable in this browser.";}};
+$("mapSave").onclick=()=>{const a=document.createElement("a");a.download="robot-semantic-map.png";a.href=$("path").toDataURL("image/png");a.click();};
+for(const id of["layerPaint","layerRoutes","layerTrail","layerFrontiers","layerCamera"])$(id).onchange=drawPath;
+const mapCanvas=$("path");let drag=null;
+mapCanvas.addEventListener("wheel",e=>{e.preventDefault();const b=mapCanvas.getBoundingClientRect();zoomMap(Math.exp(-e.deltaY*.0015),e.clientX-b.left,e.clientY-b.top);},{passive:false});
+mapCanvas.addEventListener("pointerdown",e=>{const p=mapView.projection;if(!p)return;drag={x:e.clientX,y:e.clientY,cx:p.cx,cy:p.cy,scale:p.scale,moved:false};mapCanvas.setPointerCapture(e.pointerId);});
+mapCanvas.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)>4)drag.moved=true;if(drag.moved){mapView.center=[drag.cx-dx/drag.scale,drag.cy+dy/drag.scale];mapView.follow=false;$("mapFollow").setAttribute("aria-pressed","false");drawPath();}});
+mapCanvas.addEventListener("pointerup",e=>{
+  if(drag&&!drag.moved&&mapView.projection){const p=mapView.projection,b=mapCanvas.getBoundingClientRect(),x=p.cx+(e.clientX-b.left-p.W/2)/p.scale,y=p.cy-(e.clientY-b.top-(p.H-p.foot)/2)/p.scale;
+    let nearest=null,distance=Math.max(.04,10/p.scale);const semantic=ui.telemetry.road_map?.data;
+    if($("layerPaint").checked)for(const c of(semantic?.cells||[])){const d=Math.hypot(c[0]-x,c[1]-y);if(d<distance){distance=d;nearest=c;}}
+    mapView.selected=nearest?nearest.slice(0,2):[x,y];
+    $("mapInspect").textContent=nearest?`${nearest[2]==="yellow"?"Yellow paint":nearest[2]==="white"?"White paint":"Crossing candidate"} · ${nearest[3]} observations · ${nearest[5]?"seen repeatedly":"tentative"} · last seen ${nearest[4].toFixed(1)} s ago · x ${nearest[0].toFixed(2)}, y ${nearest[1].toFixed(2)} m`:`Map position: x ${x.toFixed(2)}, y ${y.toFixed(2)} m`;
+    drawPath();
+  }drag=null;
+});
+mapCanvas.addEventListener("pointercancel",()=>{drag=null});mapCanvas.addEventListener("dblclick",fitMap);
+mapCanvas.addEventListener("keydown",e=>{const p=mapView.projection;if(!p)return;if(e.key==="+"||e.key==="="){e.preventDefault();zoomMap(1.3);}else if(e.key==="-"){e.preventDefault();zoomMap(1/1.3);}else if(e.key.toLowerCase()==="r")fitMap();else if(e.key.startsWith("Arrow")){e.preventDefault();mapView.follow=false;$("mapFollow").setAttribute("aria-pressed","false");mapView.center=[p.cx+(e.key==="ArrowRight"?.15:e.key==="ArrowLeft"?-.15:0),p.cy+(e.key==="ArrowUp"?.15:e.key==="ArrowDown"?-.15:0)];drawPath();}});
 const pathObserver = new ResizeObserver(drawPath); pathObserver.observe($("path"));
 const themeObserver = new MutationObserver(drawPath); themeObserver.observe(document.documentElement, {attributes: true, attributeFilter: ["data-theme"]});
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", drawPath);

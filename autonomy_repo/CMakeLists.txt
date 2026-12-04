@@ -26,6 +26,7 @@ install(PROGRAMS
 
 install(FILES scripts/navigation_grid.py scripts/scan_guard.py scripts/exploration_planning.py
         scripts/road_markings.py
+        scripts/semantic_road_map.py
         web/dashboard.html
         DESTINATION lib/${PROJECT_NAME})
 

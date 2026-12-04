@@ -209,6 +209,8 @@ Add `dashboard_host:=0.0.0.0` to either launch to view it from another computer 
 
 Mission timers use ROS time, so Gazebo holds are measured in simulated seconds. Freshness and camera FPS use wall time. The map is the live SLAM result; the known arena model is not substituted for it. The canvas respects the map origin, resolution and orientation. The lidar panel stays in its sensor frame. Routes are the last published plans, and absent data is shown as waiting/unavailable.
 
+The interactive map adds a camera-derived road layer: timestamped ground projection, known-free-space/occlusion checks, repeated-observation cells, and point inspection. It supports zoom, pan, fit, follow, layer toggles and PNG export. The layer starts collecting when the dashboard starts; run it from the beginning of the demo to cover the explored route. This is a flat-ground visualization estimate, not lane-following control. [Projection requirements and limits](UBUNTU_DEMO.md#road-marking-map-layer).
+
 HTTP endpoints: `/status` (mission, telemetry and metadata), `/map.png?v=<version>` (occupancy image), and `/stream?camera=raw|road|mask|detector` or `/frame?camera=...` for camera images. The display downsamples long routes, lidar scans and large exploration overlays; it is a monitor, not a lossless ROS recorder.
 
 Preview without ROS using `python3 autonomy_repo/scripts/dashboard_server.py --demo`. This is explicitly labeled scripted replay with illustrative frames. For the live simulator and verification commands see [UBUNTU_DEMO.md](UBUNTU_DEMO.md#live-website-with-camera-and-navigation-data).

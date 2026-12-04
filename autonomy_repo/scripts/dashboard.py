@@ -2,6 +2,7 @@
 """Read-only ROS telemetry and on-demand camera views for the demo website."""
 
 import json
+from collections import deque
 import math
 import time
 
@@ -12,6 +13,9 @@ import rclpy
 from rclpy.node import Node
 from rclpy.qos import QoSDurabilityPolicy, QoSProfile, qos_profile_sensor_data
 from rclpy.clock import Clock, ClockType
+from rclpy.duration import Duration
+from rclpy.time import Time
+from tf2_ros import Buffer, TransformException
 from sensor_msgs.msg import BatteryState, CameraInfo, CompressedImage, Image, Imu, LaserScan
 from geometry_msgs.msg import Twist
 from nav_msgs.msg import OccupancyGrid, Odometry, Path
@@ -21,8 +25,11 @@ from visualization_msgs.msg import MarkerArray
 from asl_tb3_msgs.msg import TurtleBotState
 
 from dashboard_server import DashboardState, start_server, stop_server
+from semantic_road_map import (FreeSpace, ProjectionUnavailable, RoadEvidence,
+    project_pixels, sample_regions, transform_matrix, transform_points)
 
 LATCHED = QoSProfile(depth=1, durability=QoSDurabilityPolicy.TRANSIENT_LOCAL)
+STATIC_TF_QOS = QoSProfile(depth=100, durability=QoSDurabilityPolicy.TRANSIENT_LOCAL)
 CAMERA_IDLE_SECONDS = 5.0
 
 
@@ -49,7 +56,7 @@ class Dashboard(Node):
         for name, default in (("host", "127.0.0.1"), ("port", 8080),
                 ("image_topic", "/detector_image/compressed"), ("raw_image_topic", "/image"),
                 ("road_image_topic", "/road_markings/image"), ("mask_image_topic", "/road_markings/mask"),
-                ("image_fps", 4.0), ("best_effort_camera", False), ("stop_hold", 5.5)):
+                ("road_ground_z", 0.0), ("road_projection_range", 1.5), ("image_fps", 4.0), ("best_effort_camera", False), ("stop_hold", 5.5)):
             self.declare_parameter(name, default)
         self.board = DashboardState(stop_hold=float(self.get_parameter("stop_hold").value),
             clock=lambda: self.get_clock().now().nanoseconds*1e-9, wall_clock=time.monotonic)
@@ -57,6 +64,16 @@ class Dashboard(Node):
         self.bridge = CvBridge()
         self.last_updates = {}
         self.transforms = {}
+        self.road_static_transforms = {}
+        self.tf_buffer = Buffer(cache_time=Duration(seconds=30), node=self)
+        self.road_evidence = RoadEvidence()
+        self.road_pending = deque(maxlen=20)
+        self.road_calibration = None
+        self.road_free_space = None
+        self.road_map_frame = "map"
+        self.road_status = "Waiting for calibrated camera observations"
+        self.last_road_clock = None
+        self.road_projection_config = None
         self.camera_topics = {key: self.get_parameter(param).value for key, param in (
             ("raw", "raw_image_topic"), ("road", "road_image_topic"),
             ("mask", "mask_image_topic"), ("detector", "image_topic"))}
@@ -86,9 +103,10 @@ class Dashboard(Node):
         self.create_subscription(Bool, "/pause_navigation", lambda m: board.set_telemetry("paused", m.data), LATCHED)
         self.create_subscription(Bool, "/nav_success", lambda m: board.set_telemetry("nav_success", m.data), 1)
         self.create_subscription(TFMessage, "/tf", self.on_tf, qos_profile_sensor_data)
-        self.create_subscription(TFMessage, "/tf_static", self.on_tf, LATCHED)
+        self.create_subscription(TFMessage, "/tf_static", lambda m: self.on_tf(m, static=True), STATIC_TF_QOS)
         # Viewer cleanup must continue even when simulation time is paused.
         self.create_timer(1., self._manage_camera, clock=Clock(clock_type=ClockType.STEADY_TIME))
+        self.create_timer(.20, self.update_road_map, clock=Clock(clock_type=ClockType.STEADY_TIME))
         host = self.get_parameter("host").value
         port = int(self.get_parameter("port").value)
         self.server = start_server(board, host, port)
@@ -125,13 +143,29 @@ class Dashboard(Node):
             "percentage": finite(msg.percentage) if 0 <= msg.percentage <= 1 else None}, msg)
 
     def on_camera_info(self, msg):
+        calibration = {"width": msg.width, "height": msg.height, "k": list(msg.k), "d": list(msg.d),
+            "distortion_model": msg.distortion_model, "frame_id": msg.header.frame_id.lstrip("/")}
+        if (msg.binning_x > 1 or msg.binning_y > 1 or msg.roi.x_offset or msg.roi.y_offset
+                or msg.roi.width not in (0, msg.width) or msg.roi.height not in (0, msg.height)):
+            self.road_evidence.clear()
+            self.road_pending.clear()
+            self.road_calibration = None
+            self.road_status = "Cropped/binned camera calibration is not supported"
+        else:
+            if self.road_calibration is not None and self.road_calibration != calibration:
+                self.road_evidence.clear()
+                self.road_pending.clear()
+            self.road_calibration = calibration
         if self.due("camera_info", 1):
             self.record("camera_info", {"width": msg.width, "height": msg.height,
                 "k": list(msg.k), "d": list(msg.d), "distortion_model": msg.distortion_model}, msg)
 
     def on_road(self, msg):
         try:
-            self.board.set_telemetry("road", json.loads(msg.data))
+            observation = json.loads(msg.data)
+            self.board.set_telemetry("road", observation)
+            if observation.get("valid"):
+                self.road_pending.append((observation, time.monotonic()))
         except (ValueError, TypeError):
             self.get_logger().warning("Ignoring invalid road observation JSON", throttle_duration_sec=10)
 
@@ -165,6 +199,13 @@ class Dashboard(Node):
             return
         q = msg.info.origin.orientation
         yaw = math.atan2(2*(q.w*q.z+q.x*q.y), 1-2*(q.y*q.y+q.z*q.z))
+        frame = msg.header.frame_id.lstrip("/")
+        if frame != self.road_map_frame:
+            self.road_evidence.clear()
+            self.road_pending.clear()
+        self.road_map_frame = frame
+        self.road_free_space = FreeSpace(grid, msg.info.resolution,
+            vector(msg.info.origin.position)[:2]+[yaw])
         self.board.set_map(encoded.tobytes(), {"width": msg.info.width, "height": msg.info.height,
             "resolution": msg.info.resolution, "origin": vector(msg.info.origin.position)[:2]+[yaw],
             "frame": msg.header.frame_id, "stamp": stamp(msg.header),
@@ -178,13 +219,104 @@ class Dashboard(Node):
             "points": [vector(p)[:2] for p in m.points[::max(1, math.ceil(len(m.points)/2000))]]}
             for m in msg.markers])
 
-    def on_tf(self, msg):
+    def on_tf(self, msg, static=False):
         for transform in msg.transforms:
+            if static:
+                self.road_static_transforms[transform.child_frame_id] = transform
+                self.tf_buffer.set_transform_static(transform, "dashboard")
+            else:
+                self.tf_buffer.set_transform(transform, "dashboard")
             self.transforms[transform.child_frame_id] = {"parent": transform.header.frame_id,
                 "child": transform.child_frame_id, "translation": vector(transform.transform.translation),
                 "rotation": quaternion(transform.transform.rotation), "stamp": stamp(transform.header)}
         if self.due("tf", 1):
             self.board.set_telemetry("transforms", list(self.transforms.values()))
+
+    def road_transform(self, target, source, at):
+        msg = self.tf_buffer.lookup_transform(target, source, at)
+        return transform_matrix(vector(msg.transform.translation), quaternion(msg.transform.rotation))
+
+    def update_road_map(self):
+        now = self.get_clock().now().nanoseconds*1e-9
+        if self.last_road_clock is not None and now < self.last_road_clock-.5:
+            self.road_evidence.clear()
+            self.road_pending.clear()
+            for transform in self.road_static_transforms.values():
+                self.tf_buffer.set_transform_static(transform, "dashboard")
+            self.road_status = "Simulation reset; starting a new road layer"
+        self.last_road_clock = now
+        try:
+            if self.road_calibration is None:
+                raise ProjectionUnavailable("Waiting for camera calibration")
+            if self.road_free_space is None:
+                raise ProjectionUnavailable("Waiting for the SLAM map")
+            ground_z = float(self.get_parameter("road_ground_z").value)
+            max_range = float(self.get_parameter("road_projection_range").value)
+            if not math.isfinite(ground_z) or not .2 <= max_range <= 3:
+                raise ProjectionUnavailable("Projection requires a finite ground height and a 0.2–3 m range")
+            if self.road_projection_config != (ground_z, max_range):
+                self.road_evidence.clear()
+                self.road_projection_config = (ground_z, max_range)
+            map_from_odom = self.road_transform(self.road_map_frame, "odom", Time())
+            for _ in range(min(3, len(self.road_pending))):
+                observation, received = self.road_pending[0]
+                source = observation.get("stamp", {})
+                image_stamp = source.get("sec", 0)+source.get("nanosec", 0)*1e-9
+                if (image_stamp <= 0 or now-image_stamp > 2 or image_stamp-now > .1
+                        or time.monotonic()-received > 4):
+                    self.road_pending.popleft()
+                    self.road_status = "Skipped stale image observations"
+                    continue
+                if image_stamp > now:
+                    break  # Let /clock catch up; never fuse a future observation.
+                if (self.road_evidence.last_stamp is not None
+                        and image_stamp <= self.road_evidence.last_stamp):
+                    self.road_pending.popleft()
+                    continue
+                frame = observation.get("frame_id", "").lstrip("/")
+                calibration = self.road_calibration
+                if (frame != calibration["frame_id"] or observation.get("image_size") !=
+                        [calibration["width"], calibration["height"]]):
+                    self.road_pending.popleft()
+                    raise ProjectionUnavailable("Image and camera calibration do not match")
+                # Exact image-time lookup: never attach old pixels to the current robot pose.
+                at = Time(nanoseconds=round(image_stamp*1e9), clock_type=ClockType.ROS_TIME)
+                try:
+                    camera_to_odom = self.road_transform("odom", frame, at)
+                except TransformException:
+                    self.road_status = "Waiting for the camera transform at image time"
+                    break
+                self.road_pending.popleft()
+                groups = {}
+                camera_in_map = transform_points([camera_to_odom[:3, 3]], map_from_odom)[0]
+                for kind, key in (("yellow", "yellow_regions"), ("white", "white_regions"),
+                                  ("crossing", "crosswalk_bars")):
+                    polygons = observation.get(key, [])
+                    if kind == "crossing" and not observation.get("crosswalk_repeated"):
+                        polygons = []
+                    pixels = sample_regions(polygons, observation["image_size"])
+                    points, _ = project_pixels(pixels, calibration, camera_to_odom, ground_z, max_range)
+                    in_map = transform_points(points, map_from_odom)
+                    groups[kind] = points[self.road_free_space.visible(in_map, camera_in_map)]
+                w, h = observation["image_size"]
+                footprint, valid = project_pixels([[0, h*.35], [w-1, h*.35], [w-1, h-1], [0, h-1]],
+                    calibration, camera_to_odom, ground_z, max_range)
+                self.road_evidence.observe(groups, image_stamp, footprint if len(valid)==4 else [])
+                self.road_status = "Mapping observed paint on the ground plane"
+            layer = self.road_evidence.snapshot(map_from_odom, now, self.road_free_space)
+            layer.update(status=self.road_status, frame=self.road_map_frame,
+                max_range=float(self.get_parameter("road_projection_range").value),
+                observation_age=None if self.road_evidence.last_stamp is None else now-self.road_evidence.last_stamp)
+            if layer['observation_age'] is not None and layer['observation_age'] > 2:
+                layer['status'] = "Retained road markings; waiting for fresh camera observations"
+                layer['footprint'] = []
+            self.board.set_telemetry("road_map", layer, frame=self.road_map_frame)
+        except (TransformException, ProjectionUnavailable, ValueError, TypeError, KeyError) as error:
+            # A clear waiting state is preferable to a plausible but misplaced overlay.
+            self.board.set_telemetry("road_map", {"cells": [], "footprint": [],
+                "status": str(error) if not isinstance(error, TransformException) else "Waiting for map / odom transform",
+                "frame": self.road_map_frame, "observations": self.road_evidence.frames,
+                "confirmed_cells": 0, "cell_size": self.road_evidence.cell_size}, frame=self.road_map_frame)
 
     def _on_image(self, msg, camera):
         if not self.due("image_"+camera, self.image_fps):
