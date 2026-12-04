@@ -271,7 +271,6 @@ class Dashboard(Node):
             if self.road_projection_config != (ground_z, max_range):
                 self.road_evidence.clear()
                 self.road_projection_config = (ground_z, max_range)
-            map_from_odom = self.road_transform(self.road_map_frame, "odom", Time())
             for _ in range(min(3, len(self.road_pending))):
                 observation, received = self.road_pending[0]
                 source = observation.get("stamp", {})
@@ -297,6 +296,7 @@ class Dashboard(Node):
                 at = Time(nanoseconds=round(image_stamp*1e9), clock_type=ClockType.ROS_TIME)
                 try:
                     camera_to_odom = self.road_transform("odom", frame, at)
+                    map_from_odom = self.road_transform(self.road_map_frame, "odom", at)
                 except TransformException as error:
                     self.road_status = "Waiting for the camera transform at image time"
                     self.get_logger().warning(f"Road projection: {error}", throttle_duration_sec=10)
@@ -312,13 +312,19 @@ class Dashboard(Node):
                     pixels = sample_regions(polygons, observation["image_size"])
                     points, _ = project_pixels(pixels, calibration, camera_to_odom, ground_z, max_range)
                     in_map = transform_points(points, map_from_odom)
-                    groups[kind] = points[self.road_free_space.visible(in_map, camera_in_map)]
+                    groups[kind] = in_map[self.road_free_space.visible(in_map, camera_in_map)]
                 w, h = observation["image_size"]
                 footprint, valid = project_pixels([[0, h*.35], [w-1, h*.35], [w-1, h-1], [0, h-1]],
                     calibration, camera_to_odom, ground_z, max_range)
-                self.road_evidence.observe(groups, image_stamp, footprint if len(valid)==4 else [])
+                clear, _ = project_pixels(observation.get("clear_road_pixels", []),
+                    calibration, camera_to_odom, ground_z, min(max_range, 1.0))
+                clear = transform_points(clear, map_from_odom)
+                clear = clear[self.road_free_space.visible(clear, camera_in_map)]
+                footprint = transform_points(footprint, map_from_odom)
+                self.road_evidence.observe(groups, image_stamp,
+                    footprint if len(valid)==4 else [], clear_points=clear)
                 self.road_status = "Mapping observed paint on the ground plane"
-            layer = self.road_evidence.snapshot(map_from_odom, now, self.road_free_space)
+            layer = self.road_evidence.snapshot(now, self.road_free_space)
             layer.update(status=self.road_status, frame=self.road_map_frame,
                 max_range=float(self.get_parameter("road_projection_range").value),
                 observation_age=None if self.road_evidence.last_stamp is None else now-self.road_evidence.last_stamp)

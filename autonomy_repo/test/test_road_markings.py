@@ -144,3 +144,20 @@ def test_camera_motion_preserves_confirmed_paint_without_old_pixels():
     assert result["yellow_regions"]
     assert np.any(tracked[255:280, 97:117])
     assert not np.any(np.any(tracked > 0, axis=2) & ~np.any(current > 0, axis=2))
+
+
+def test_clear_road_evidence_excludes_paint_wall_and_temporarily_unconfirmed_paint():
+    frame = floor()
+    frame[:, 450:] = (190, 190, 190)
+    cv2.rectangle(frame, (260, 250), (280, 450), (0, 210, 225), -1)
+    cv2.rectangle(frame, (330, 250), (350, 450), (220, 220, 220), -1)
+    history = PaintHistory()
+    result = detect_markings(frame, history=history)[2]
+    points = np.array(result['clear_road_pixels'])
+    assert len(points) > 0
+    assert np.all(points[:, 0] < 450)
+    assert not np.any((points[:, 0] >= 255) & (points[:, 0] <= 285)
+                     & (points[:, 1] >= 245) & (points[:, 1] <= 455))
+    assert not np.any((points[:, 0] >= 325) & (points[:, 0] <= 355)
+                     & (points[:, 1] >= 245) & (points[:, 1] <= 455))
+    assert not result['yellow_regions']  # First frame is not confirmed yet.

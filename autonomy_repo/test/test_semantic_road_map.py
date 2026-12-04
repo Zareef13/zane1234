@@ -45,7 +45,7 @@ def test_two_image_time_camera_poses_map_the_same_paint_to_the_same_place():
         at_image = camera(dx)
         mapped, _ = project_pixels(pixels(expected, at_image), K, at_image)
         evidence.observe({'yellow': mapped}, 10+i*.125)
-    result = evidence.snapshot(np.eye(4), 10.25)
+    result = evidence.snapshot(10.25)
     assert len(result['cells']) == 1
     assert result['cells'][0][3] == 3 and result['cells'][0][5]
     assert np.allclose(result['cells'][0][:2], expected[0, :2])
@@ -88,30 +88,40 @@ def test_many_pixels_one_frame_and_duplicate_messages_are_not_confirmation():
     point = np.tile([.615, .045, 0], (100, 1))
     assert evidence.observe({'white': point}, 10)
     assert not evidence.observe({'white': point}, 10)
-    result = evidence.snapshot(np.eye(4), 10)
+    result = evidence.snapshot(10)
     assert result['cells'][0][3] == 1
     assert not result['cells'][0][5]
     assert result['observations'] == 1
 
 
-def test_map_correction_moves_old_evidence_without_reprojecting_old_pixels():
+def test_revisit_with_odom_drift_and_slam_correction_keeps_one_map_marking():
     evidence = RoadEvidence()
-    evidence.observe({'yellow': [[.615, .045, 0]]}, 10)
-    correction = transform_matrix([2, -1, 0], [0, 0, math.sin(.2), math.cos(.2)])
-    result = evidence.snapshot(correction, 10)
-    expected = transform_points([[.615, .045, 0]], correction)[0]
-    assert np.allclose(result['cells'][0][:2], expected[:2], atol=.001)
+    expected = np.array([[.615, .045, 0.]])
+    for t in (10., 10.125, 10.25):
+        evidence.observe({'yellow': expected}, t)
+    correction = transform_matrix([.18, -.12, 0], [0, 0, math.sin(.08), math.cos(.08)])
+    physical_camera = camera(.05)
+    drifted_odom_camera = np.linalg.inv(correction) @ physical_camera
+    # The same physical pixels, but a different odometry origin on this pass.
+    uv = pixels(expected, physical_camera)
+    for t in (20., 20.125, 20.25):
+        in_odom, _ = project_pixels(uv, K, drifted_odom_camera)
+        evidence.observe({'yellow': transform_points(in_odom, correction)}, t)
+    result = evidence.snapshot(20.25)
+    assert len(result['cells']) == 1
+    assert result['cells'][0][3] == 6
+    assert np.allclose(result['cells'][0][:2], expected[0, :2], atol=.001)
 
 
 def test_evidence_expires_is_bounded_and_clears():
     evidence = RoadEvidence(max_cells=5)
     evidence.observe({'yellow': [[i*.1, 0, 0] for i in range(20)]}, 10)
     assert len(evidence.cells) == 5
-    assert not evidence.snapshot(np.eye(4), 19)['cells']
+    assert not evidence.snapshot(19)['cells']
     for t in (20, 20.125, 20.25):
         evidence.observe({'white': [[.615, .045, 0]]}, t)
-    assert evidence.snapshot(np.eye(4), 30)['confirmed_cells'] == 1
-    assert not evidence.snapshot(np.eye(4), 621)['cells']
+    assert evidence.snapshot(30)['confirmed_cells'] == 1
+    assert not evidence.snapshot(621)['cells']
     evidence.clear()
     assert evidence.frames == 0 and evidence.last_stamp is None
 
@@ -138,3 +148,53 @@ def test_lens_distortion_is_removed_before_ground_projection():
     recovered, valid = project_pixels(uv.reshape(-1, 2), dict(K, d=distortion), transform)
     assert len(valid) == 2
     assert np.allclose(recovered, expected, atol=1e-5)
+
+
+def test_revisit_matches_small_jitter_across_cell_boundary_once_per_frame():
+    evidence = RoadEvidence()
+    for t in (10., 10.125, 10.25):
+        evidence.observe({'yellow': [[.619, .029, 0]]}, t)
+    for t in (20., 20.125, 20.25):
+        evidence.observe({'yellow': np.tile([.625, .051, 0], (80, 1))}, t)
+    cells = evidence.snapshot(20.25)['cells']
+    assert len(cells) == 1 and cells[0][3] == 6
+
+
+def test_nearby_separate_lines_dashes_and_colors_stay_separate_on_return():
+    evidence = RoadEvidence()
+    points = [[.60, .01, 0], [.60, .12, 0], [.78, .01, 0]]
+    for t in (10., 10.125, 10.25, 20., 20.125, 20.25):
+        jitter = .012 if t >= 20 else 0
+        evidence.observe({'yellow': np.array(points)+[0,jitter,0],
+                          'white': [[.60, .01+jitter, 0]]}, t)
+    cells = evidence.snapshot(20.25)['cells']
+    assert len(cells) == 4
+    assert sum(c[2] == 'yellow' for c in cells) == 3
+    assert all(c[3] == 6 for c in cells)
+
+
+def test_only_repeated_clear_asphalt_retires_old_ghosts():
+    evidence = RoadEvidence()
+    old = [[.60, .10, 0]]
+    for t in (10., 10.125, 10.25):
+        evidence.observe({'yellow': old}, t)
+    # Missing detections / an obscured view are not negative evidence.
+    for t in (20., 20.25, 20.50, 20.75):
+        evidence.observe({}, t)
+    assert evidence.snapshot(20.75)['confirmed_cells'] == 1
+    # One clear frame does not erase a marking either.
+    evidence.observe({}, 21., clear_points=old)
+    assert evidence.snapshot(21.)['confirmed_cells'] == 1
+    for t in (21.25, 21.5, 21.75):
+        evidence.observe({}, t, clear_points=old)
+    assert evidence.snapshot(21.75)['cells'] == []
+    assert evidence.snapshot(21.75)['retired_cells'] == 1
+
+
+def test_visible_paint_protects_neighboring_cells_from_negative_evidence():
+    evidence = RoadEvidence()
+    point = [[.6,.1,0]]
+    for t in (10.,10.25,10.5,11.,11.25,11.5,11.75):
+        evidence.observe({'yellow': point}, t, clear_points=point)
+    assert evidence.snapshot(11.75)['confirmed_cells'] == 1
+    assert evidence.snapshot(11.75)['retired_cells'] == 0

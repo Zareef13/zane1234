@@ -1,13 +1,14 @@
 """Camera-pixel ground projection and bounded, repeated-evidence road map.
 
-No arena layout or simulator truth is used. Points live in odom and are
-transformed into the current SLAM map when displayed. This is a flat-ground
+No arena layout or simulator truth is used. Points are anchored in the SLAM
+map at the image timestamp; later odometry corrections do not move old paint. This is a flat-ground
 visualization estimate, not a navigation costmap or a calibrated probability.
 """
 import math
 
 import cv2
 import numpy as np
+from scipy.spatial import cKDTree
 
 
 class ProjectionUnavailable(ValueError):
@@ -146,6 +147,9 @@ class RoadEvidence:
         self.frames = 0
         self.last_stamp = None
         self.footprint = []
+        self.next_id = 0
+        self.merged_observations = 0
+        self.retired_cells = 0
 
     def prune(self, now):
         self.cells = {key: value for key, value in self.cells.items()
@@ -156,48 +160,95 @@ class RoadEvidence:
             newest = sorted(self.cells, key=lambda key: self.cells[key]['last'], reverse=True)[:self.max_cells]
             self.cells = {key: self.cells[key] for key in newest}
 
-    def observe(self, groups, stamp, footprint=()):
+    def observe(self, groups, stamp, footprint=(), clear_points=()):
+        """Fuse same-color observations within 4 cm, once per image.
+
+        Clear points must be directly observed unpainted asphalt, not the whole
+        camera frustum. Repeated contradictions can retire a displaced ghost;
+        missing detections, occlusion and a blind revisit cannot erase a lane.
+        """
         if self.last_stamp is not None and stamp <= self.last_stamp:
             return False
         self.prune(stamp)
         self.last_stamp = stamp
         self.frames += 1
         self.footprint = np.asarray(footprint).reshape(-1, 3).tolist()
+        observed = []
         for kind, points in groups.items():
             if kind not in ('yellow', 'white', 'crossing'):
                 continue
-            points = np.asarray(points).reshape(-1, 3)
+            points = np.asarray(points, dtype=float).reshape(-1, 3)
+            if not len(points):
+                continue
+            observed.extend(points)
             buckets = {}
-            for p in points:
-                key = (kind, int(math.floor(p[0]/self.cell_size)), int(math.floor(p[1]/self.cell_size)))
-                buckets.setdefault(key, []).append(p)
-            for key, samples in buckets.items():
-                center = np.mean(samples, axis=0)
-                old = self.cells.get(key)
-                if old is None:
-                    self.cells[key] = {'point': center, 'hits': 1, 'first': stamp, 'last': stamp}
-                elif stamp-old['last'] >= .10:
+            for point in points:
+                cell = tuple(np.floor(point[:2]/self.cell_size).astype(int))
+                buckets.setdefault(cell, []).append(point)
+            centers = np.array([np.mean(samples, axis=0) for samples in buckets.values()])
+            existing = [(key, value) for key, value in self.cells.items() if value['kind'] == kind]
+            matches = {}
+            if existing:
+                tree = cKDTree([value['point'][:2] for _, value in existing])
+                distances, indices = tree.query(centers[:, :2], distance_upper_bound=.04)
+            else:
+                distances, indices = np.full(len(centers), np.inf), np.zeros(len(centers), dtype=int)
+            for point, distance, index in zip(centers, distances, indices):
+                if math.isfinite(distance):
+                    matches.setdefault(existing[index][0], []).append(point)
+                else:
+                    self.cells[self.next_id] = dict(kind=kind, point=point, hits=1,
+                        first=stamp, last=stamp, misses=0, first_miss=None, last_miss=None)
+                    self.next_id += 1
+            for key, samples in matches.items():
+                old = self.cells[key]
+                if stamp-old['last'] >= .10:
                     weight = min(old['hits'], 10)
-                    old['point'] = (old['point']*weight+center)/(weight+1)
+                    old['point'] = (old['point']*weight+np.mean(samples, axis=0))/(weight+1)
                     old['hits'] += 1
                     old['last'] = stamp
+                    old['misses'] = 0
+                    old['first_miss'] = old['last_miss'] = None
+                    self.merged_observations += 1
+        clear = np.asarray(clear_points, dtype=float).reshape(-1, 3)
+        if len(clear) and self.cells:
+            items = list(self.cells.items())
+            positions = np.array([v['point'][:2] for _, v in items])
+            distances = cKDTree(clear[:, :2]).query(positions)[0]
+            paint_distance = (cKDTree(np.asarray(observed)[:, :2]).query(positions)[0]
+                              if observed else np.full(len(items), np.inf))
+            for (key, value), distance, to_paint in zip(items, distances, paint_distance):
+                if distance > .035 or to_paint <= .055 or stamp-value['last'] < .5:
+                    continue
+                last = value['last_miss']
+                if last is not None and stamp-last < .1:
+                    continue
+                if last is None or stamp-last > 1.:
+                    value['misses'] = 0
+                    value['first_miss'] = stamp
+                value['last_miss'] = stamp
+                value['misses'] += 1
+                if value['misses'] >= 4 and stamp-value['first_miss'] >= .75:
+                    del self.cells[key]
+                    self.retired_cells += 1
         self.prune(stamp)
         return True
 
-    def snapshot(self, map_from_odom, now, free_space=None):
+    def snapshot(self, now, free_space=None):
         self.prune(now)
         items = list(self.cells.items())
         output = []
         if items:
-            mapped = transform_points([value['point'] for _, value in items], map_from_odom)
+            mapped = np.array([value['point'] for _, value in items])
             valid = free_space.contains(mapped[:, :2]) if free_space else np.ones(len(items), dtype=bool)
-            for ((kind, _, _), value), point, keep in zip(items, mapped, valid):
+            for (_, value), point, keep in zip(items, mapped, valid):
                 if keep:
                     confirmed = value['hits'] >= 3 and value['last']-value['first'] >= .25
-                    output.append([round(float(point[0]), 3), round(float(point[1]), 3), kind,
+                    output.append([round(float(point[0]), 3), round(float(point[1]), 3), value['kind'],
                                    min(value['hits'], 999), round(now-value['last'], 2), confirmed])
-        footprint = transform_points(self.footprint, map_from_odom)[:, :2].tolist() if self.footprint else []
+        footprint = np.asarray(self.footprint)[:, :2].tolist() if self.footprint else []
         return {'cells': output, 'cell_size': self.cell_size, 'observations': self.frames,
                 'confirmed_cells': sum(cell[5] for cell in output), 'footprint': footprint,
                 'last_observation': self.last_stamp, 'ground_model': 'flat',
-                'max_age': self.confirmed_ttl}
+                'max_age': self.confirmed_ttl, 'anchoring': 'image_time_map',
+                'merged_observations': self.merged_observations, 'retired_cells': self.retired_cells}

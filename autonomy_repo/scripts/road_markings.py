@@ -246,6 +246,15 @@ def detect_markings(bgr, roi_fraction=.30, yellow_h_min=16, yellow_h_max=40,
     white = cv2.morphologyEx(white, cv2.MORPH_OPEN, kernel)
     yellow[:top] = white[:top] = 0
     yellow, white = paint_regions(yellow, support), paint_regions(white, support)
+    # Negative mapping evidence comes only from dark neutral road interiors.
+    # Exclude raw paint before temporal filtering so a briefly lost highlight
+    # cannot erase an existing map marking. Leave a margin around edges.
+    clear = np.uint8((support > 0) & (hsv[:, :, 1] < 60)
+                    & (hsv[:, :, 2] <= min(155, road_level+20))
+                    & (yellow == 0) & (white == 0))*255
+    clear = cv2.erode(clear, np.ones((9, 9), np.uint8), borderType=cv2.BORDER_CONSTANT, borderValue=0)
+    rows, cols = np.where(clear[::8, ::8] > 0)
+    clear_pixels = np.column_stack((cols*8, rows*8)).tolist()
     candidate_counts = [len(regions(yellow)), len(regions(white))]
     if history is not None:
         yellow, white = history.update(yellow, white, cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY))
@@ -292,6 +301,7 @@ def detect_markings(bgr, roi_fraction=.30, yellow_h_min=16, yellow_h_max=40,
         "crosswalk_candidate": bool(bars), "crosswalk_bars": bars,
         "road_support_fraction": float(np.count_nonzero(support)/(height*width)),
         "candidate_counts": candidate_counts,
+        "clear_road_pixels": clear_pixels,
         "temporal_filter": history is not None,
     }
     return overlay, mask, observations
