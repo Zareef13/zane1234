@@ -84,6 +84,23 @@ def prop_sdf(label):
     )
 
 
+def stop_sign_sdf(name, mesh, yaw=0.0):
+    # Source OBJ uses Y for height. At the old .3 scale the red face was
+    # above the road camera; orient the front toward the approach as well.
+    return (
+        f"<sdf version='1.8'><model name='{name}'><static>true</static>"
+        f"<link name='sign'><visual name='mesh'><pose>0 0 -.06 1.57079632679 0 {yaw}</pose>"
+        "<visibility_flags>2</visibility_flags>"
+        f"<geometry><mesh><uri>{mesh}</uri><scale>.18 .18 .18</scale>"
+        "</mesh></geometry><material><lighting>false</lighting><ambient>1 1 1 1</ambient>"
+        "<diffuse>1 1 1 1</diffuse><emissive>1 1 1 1</emissive><pbr><metal>"
+        f"<albedo_map>{mesh.rsplit('/', 1)[0]}/StopSign_Diffuse.png</albedo_map>"
+        f"<emissive_map>{mesh.rsplit('/', 1)[0]}/StopSign_Diffuse.png</emissive_map>"
+        "<metalness>0</metalness><roughness>1</roughness></metal></pbr>"
+        "</material></visual></link></model></sdf>"
+    )
+
+
 class SimDetector(Node):
     def __init__(self):
         super().__init__("mobilenet_detector")
@@ -98,6 +115,10 @@ class SimDetector(Node):
         self.declare_parameter("auto_stop_sign", False)
         self.declare_parameter("traffic_course", False)
         self.declare_parameter("rudolph_position", Parameter.Type.DOUBLE_ARRAY)
+        self.declare_parameter("pedestrian_trigger_distance", 1.05)
+        self.declare_parameter("rudolph_detection_distance", 1.20)
+        self.declare_parameter("stop_detection_distance", .90)
+        self.declare_parameter("camera_horizontal_fov", 1.22)
         self.pose = None
         self.localized = False
         self.props = {}
@@ -106,6 +127,7 @@ class SimDetector(Node):
         self.course = self.get_parameter("course").value
         self.auto_stop_sign = self.course == "project_city" and self.get_parameter("auto_stop_sign").value
         self.traffic_course = self.gazebo_props and self.get_parameter("traffic_course").value
+        self.sign_yaws = {}
         self.crossings_seen = set()
         self.crossing = None
         self.crossing_started = None
@@ -122,6 +144,7 @@ class SimDetector(Node):
                 with (worlds / "demo_arena.traffic.json").open() as layout_file:
                     layout = json.load(layout_file)
                 self.signs = layout["stop_signs"]
+                self.sign_yaws = layout.get("stop_sign_yaws", {})
                 self.crossings = layout["pedestrian_crossings"]
                 self.rudolph = layout["rudolph"]
                 self.original_sign = None
@@ -170,7 +193,8 @@ class SimDetector(Node):
     def visible_props(self):
         if PERSON in self.props:
             yield PERSON
-        if RUDOLPH in self.props and self.can_see(self.props[RUDOLPH]):
+        if RUDOLPH in self.props and self.can_see(self.props[RUDOLPH],
+                self.get_parameter("rudolph_detection_distance").value):
             yield RUDOLPH
 
     def near(self, position, distance=0.55):
@@ -182,22 +206,21 @@ class SimDetector(Node):
         if not self.near(position, distance):
             return False
         origin = (self.pose.position.x, self.pose.position.y)
+        bearing = math.atan2(position[1]-origin[1], position[0]-origin[0])
+        yaw = quaternion_to_yaw(self.pose.orientation)
+        relative = math.atan2(math.sin(bearing-yaw), math.cos(bearing-yaw))
+        if abs(relative) > self.get_parameter("camera_horizontal_fov").value/2:
+            return False
         return not self.traffic_course or not wall_between(origin, position, self.walls)
 
     def traffic_labels(self):
         for name, position in self.signs.items():
             if name not in self.pending and name not in self.props:
-                sdf = (
-                    f"<sdf version='1.8'><model name='{name}'><static>true</static>"
-                    "<link name='sign'><visual name='mesh'><pose>0 0 0 1.5708 0 0</pose>"
-                    "<visibility_flags>2</visibility_flags>"
-                    f"<geometry><mesh><uri>{self.sign_mesh}</uri><scale>.3 .3 .3</scale>"
-                    "</mesh></geometry></visual></link></model></sdf>"
-                )
+                sdf = stop_sign_sdf(name, self.sign_mesh, self.sign_yaws.get(name, 0.0))
                 self.place_prop(name, name, position, sdf)
         sign_positions = (self.props[name] for name in self.signs if name in self.props)
         original_visible = self.original_sign is not None and self.can_see(self.original_sign)
-        if original_visible or any(self.can_see(position, 0.44) for position in sign_positions):
+        if original_visible or any(self.can_see(position, self.get_parameter("stop_detection_distance").value) for position in sign_positions):
             yield STOP
         yield RUDOLPH
 
@@ -210,7 +233,7 @@ class SimDetector(Node):
                 self.next_crossing_time = now + 12.0
         if self.crossing is None and now >= self.next_crossing_time:
             for index, position in enumerate(self.crossings):
-                if index not in self.crossings_seen and self.can_see(position, 0.43):
+                if index not in self.crossings_seen and self.can_see(position, self.get_parameter("pedestrian_trigger_distance").value):
                     self.crossings_seen.add(index)
                     self.crossing = position
                     break

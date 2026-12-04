@@ -56,7 +56,7 @@ class Dashboard(Node):
         for name, default in (("host", "127.0.0.1"), ("port", 8080),
                 ("image_topic", "/detector_image/compressed"), ("raw_image_topic", "/image"),
                 ("road_image_topic", "/road_markings/image"), ("mask_image_topic", "/road_markings/mask"),
-                ("road_ground_z", 0.0), ("road_projection_range", 1.5), ("image_fps", 4.0), ("best_effort_camera", False), ("stop_hold", 5.5)):
+                ("road_ground_z", 0.0), ("road_projection_range", .9), ("image_fps", 4.0), ("best_effort_camera", False), ("stop_hold", 5.5)):
             self.declare_parameter(name, default)
         self.board = DashboardState(stop_hold=float(self.get_parameter("stop_hold").value),
             clock=lambda: self.get_clock().now().nanoseconds*1e-9, wall_clock=time.monotonic)
@@ -322,7 +322,9 @@ class Dashboard(Node):
                 clear = clear[self.road_free_space.visible(clear, camera_in_map)]
                 footprint = transform_points(footprint, map_from_odom)
                 self.road_evidence.observe(groups, image_stamp,
-                    footprint if len(valid)==4 else [], clear_points=clear)
+                    footprint if len(valid)==4 else [], clear_points=clear,
+                    view_angle=math.atan2((map_from_odom @ camera_to_odom)[1, 2],
+                                          (map_from_odom @ camera_to_odom)[0, 2]))
                 self.road_status = "Mapping observed paint on the ground plane"
             layer = self.road_evidence.snapshot(now, self.road_free_space)
             layer.update(status=self.road_status, frame=self.road_map_frame,

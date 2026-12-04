@@ -198,3 +198,45 @@ def test_visible_paint_protects_neighboring_cells_from_negative_evidence():
         evidence.observe({'yellow': point}, t, clear_points=point)
     assert evidence.snapshot(11.75)['confirmed_cells'] == 1
     assert evidence.snapshot(11.75)['retired_cells'] == 0
+
+
+def test_opposite_view_registers_shifted_dashes_without_mixing_lanes():
+    evidence = RoadEvidence()
+    paint = np.array([[x, .1, 0] for start in (.4,.65,.9)
+                      for x in np.linspace(start, start+.10, 8)])
+    for t in (10.,10.25,10.5):
+        evidence.observe({'yellow':paint}, t, view_angle=0.)
+    count = len(evidence.cells)
+    for t in (20.,20.25,20.5):
+        evidence.observe({'yellow':paint+[0,.08,0]}, t, view_angle=math.pi)
+    result=evidence.snapshot(20.5)
+    assert result['registered_views'] == 3
+    assert len(result['cells']) == count
+    assert max(abs(c[1]-.1) for c in result['cells']) < .01
+    assert not any(.51 < c[0] < .64 for c in result['cells'])
+
+
+def test_other_lane_is_not_registered_onto_existing_lane():
+    evidence = RoadEvidence()
+    paint = np.array([[x, .1, 0] for x in np.linspace(.4,1.,30)])
+    for t in (10.,10.25,10.5):
+        evidence.observe({'yellow':paint}, t, view_angle=0.)
+    for t in (20.,20.25,20.5):
+        evidence.observe({'yellow':paint+[0,.27,0]}, t, view_angle=math.pi)
+    result=evidence.snapshot(20.5)
+    assert result['registered_views']==0
+    assert any(c[1]>.35 and c[5] for c in result['cells'])
+    assert any(c[1]<.12 and c[5] for c in result['cells'])
+
+
+def test_ambiguous_single_dash_from_opposite_view_waits_for_more_evidence():
+    evidence=RoadEvidence()
+    paint=np.array([[x,.1,0] for x in np.linspace(.4,.5,10)])
+    for t in (10.,10.25,10.5):
+        evidence.observe({'yellow':paint},t,view_angle=0.)
+    count=len(evidence.cells)
+    for t in (20.,20.25,20.5,20.75):
+        evidence.observe({'yellow':paint+[0,.08,0]},t,clear_points=paint,view_angle=math.pi)
+    result=evidence.snapshot(20.75)
+    assert len(evidence.cells)==count
+    assert result['deferred_points']>0 and result['retired_cells']==0

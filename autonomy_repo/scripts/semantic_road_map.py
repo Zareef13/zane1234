@@ -134,6 +134,61 @@ class FreeSpace:
         return keep
 
 
+def align_return_view(groups, cells, view_angle):
+    """Bounded translation registration for opposite-view yellow paint.
+
+    Require distributed, same-color support and a large residual improvement.
+    For a straight marking, only correct perpendicular to it: dash spacing
+    must not slide observations along the road. Ambiguous nearby observations
+    are deferred rather than creating another confirmed line.
+    """
+    delta = np.zeros(3)
+    if view_angle is None:
+        return groups, delta, 0
+    reference = [v['point'] for v in cells.values() if v['kind'] == 'yellow'
+                 and v['hits'] >= 3 and v['last']-v['first'] >= .25
+                 and v.get('view_angle') is not None
+                 and abs(math.atan2(math.sin(view_angle-v['view_angle']),
+                                    math.cos(view_angle-v['view_angle']))) > math.pi/3]
+    source = np.asarray(groups.get('yellow', []), dtype=float).reshape(-1, 3)
+    if not reference or not len(source):
+        return groups, delta, 0
+    tree = cKDTree(np.asarray(reference)[:, :2])
+    # Equal spatial weighting: a nearby dash with many pixels cannot dominate.
+    _, indices = np.unique(np.floor(source[:, :2]/.03), axis=0, return_index=True)
+    sample = source[indices, :2]
+    before = tree.query(sample)[0]
+    supported = before <= .12
+    accepted = False
+    if np.count_nonzero(supported) >= 12 and np.mean(supported) >= .65:
+        points = sample[supported]
+        eigvals, eigvecs = np.linalg.eigh(np.cov(points.T))
+        if np.ptp(points, axis=0).max() >= .25:
+            shift = np.zeros(2)
+            for _ in range(6):
+                distance, nearest = tree.query(points+shift)
+                keep = distance <= min(.12, np.quantile(distance, .80)+.002)
+                if np.count_nonzero(keep) < 8:
+                    break
+                step = np.median(tree.data[nearest[keep]]-(points[keep]+shift), axis=0)
+                if eigvals[-1] > 10*max(eigvals[0], 1e-8):
+                    normal = eigvecs[:, 0]
+                    step = np.dot(step, normal)*normal
+                shift += step
+            after = tree.query(points+shift)[0]
+            initial = np.median(before[supported])
+            if (.01 <= np.linalg.norm(shift) <= .10 and initial > .025
+                    and np.quantile(after, .80) <= .018
+                    and np.median(after) < .5*initial):
+                delta[:2] = shift
+                accepted = True
+    if accepted:
+        return {k: np.asarray(v).reshape(-1, 3)+delta for k, v in groups.items()}, delta, 0
+    distance = tree.query(source[:, :2])[0]
+    ambiguous = (distance > .04) & (distance <= .12)
+    return dict(groups, yellow=source[~ambiguous]), delta, int(np.count_nonzero(ambiguous))
+
+
 class RoadEvidence:
     def __init__(self, cell_size=.03, max_cells=16000, confirmed_ttl=600., tentative_ttl=8.):
         self.cell_size = cell_size
@@ -150,6 +205,8 @@ class RoadEvidence:
         self.next_id = 0
         self.merged_observations = 0
         self.retired_cells = 0
+        self.registered_views = 0
+        self.deferred_points = 0
 
     def prune(self, now):
         self.cells = {key: value for key, value in self.cells.items()
@@ -160,7 +217,7 @@ class RoadEvidence:
             newest = sorted(self.cells, key=lambda key: self.cells[key]['last'], reverse=True)[:self.max_cells]
             self.cells = {key: self.cells[key] for key in newest}
 
-    def observe(self, groups, stamp, footprint=(), clear_points=()):
+    def observe(self, groups, stamp, footprint=(), clear_points=(), view_angle=None):
         """Fuse same-color observations within 4 cm, once per image.
 
         Clear points must be directly observed unpainted asphalt, not the whole
@@ -170,6 +227,14 @@ class RoadEvidence:
         if self.last_stamp is not None and stamp <= self.last_stamp:
             return False
         self.prune(stamp)
+        groups, alignment, deferred = align_return_view(groups, self.cells, view_angle)
+        self.registered_views += int(np.linalg.norm(alignment) > 0)
+        self.deferred_points += deferred
+        # Do not erase old evidence using a view whose registration is ambiguous.
+        if deferred:
+            clear_points = []
+        else:
+            clear_points = np.asarray(clear_points).reshape(-1, 3)+alignment
         self.last_stamp = stamp
         self.frames += 1
         self.footprint = np.asarray(footprint).reshape(-1, 3).tolist()
@@ -198,7 +263,7 @@ class RoadEvidence:
                     matches.setdefault(existing[index][0], []).append(point)
                 else:
                     self.cells[self.next_id] = dict(kind=kind, point=point, hits=1,
-                        first=stamp, last=stamp, misses=0, first_miss=None, last_miss=None)
+                        first=stamp, last=stamp, misses=0, first_miss=None, last_miss=None, view_angle=view_angle)
                     self.next_id += 1
             for key, samples in matches.items():
                 old = self.cells[key]
@@ -251,4 +316,5 @@ class RoadEvidence:
                 'confirmed_cells': sum(cell[5] for cell in output), 'footprint': footprint,
                 'last_observation': self.last_stamp, 'ground_model': 'flat',
                 'max_age': self.confirmed_ttl, 'anchoring': 'image_time_map',
-                'merged_observations': self.merged_observations, 'retired_cells': self.retired_cells}
+                'merged_observations': self.merged_observations, 'retired_cells': self.retired_cells,
+                'registered_views': self.registered_views, 'deferred_points': self.deferred_points}

@@ -200,3 +200,14 @@ def test_labels_are_case_and_space_insensitive():
     r = MissionRules()
     t = see(r, " Stop Sign ", 0.0, 3)
     assert r.update(t, (0, 0)) == ["stop_sign"]
+
+
+def test_first_confident_person_detection_pauses_immediately():
+    rules = MissionRules()
+    rules.add_detection(PERSON, 1.)
+    rules.update(1., (0,0))
+    assert rules.state == PEDESTRIAN
+    rules.update(3.9, (0,0))
+    assert rules.state == PEDESTRIAN
+    rules.update(4.1, (0,0))
+    assert rules.state == EXPLORING

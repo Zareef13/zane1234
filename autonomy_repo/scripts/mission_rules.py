@@ -36,6 +36,8 @@ class RulesConfig:
     # A class counts as seen after this many detections within the window.
     confirm_count: int = 3
     confirm_window: float = 1.0
+    # A confident person report pauses immediately; release still requires 3 s clear.
+    person_confirm_count: int = 1
     # Require stronger evidence before recording the find.
     rudolph_confirm_count: int = 5
     rudolph_confirm_window: float = 1.5
@@ -93,6 +95,8 @@ class MissionRules:
     def confirmed(self, label: str, now: float) -> bool:
         if label == RUDOLPH:
             count, window = self.cfg.rudolph_confirm_count, self.cfg.rudolph_confirm_window
+        elif label == PERSON:
+            count, window = self.cfg.person_confirm_count, self.cfg.confirm_window
         else:
             count, window = self.cfg.confirm_count, self.cfg.confirm_window
         times = self._seen[label]

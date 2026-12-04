@@ -1,8 +1,29 @@
 {
-  "spawn": [0.25, 0.43],
+  "spawn": [
+    0.25,
+    0.43
+  ],
   "stop_signs": {
-    "stop_start_crosswalk": [3.86, 0.42]
+    "stop_start_crosswalk": [
+      3.86,
+      0.42
+    ]
   },
-  "pedestrian_crossings": [[1.55, 2.90], [3.33, 2.91]],
-  "rudolph": [4.0, 1.47]
+  "pedestrian_crossings": [
+    [
+      1.55,
+      2.9
+    ],
+    [
+      3.33,
+      2.91
+    ]
+  ],
+  "rudolph": [
+    4.0,
+    1.47
+  ],
+  "stop_sign_yaws": {
+    "stop_start_crosswalk": -1.57079632679
+  }
 }
