@@ -9,7 +9,7 @@ import sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
 
 from mission_rules import (  # noqa: E402
-    DONE, EXPLORING, PEDESTRIAN, PERSON, RUDOLPH, STOP, STOP_SIGN,
+    CELEBRATING, DONE, EXPLORING, PEDESTRIAN, PERSON, RUDOLPH, STOP, STOP_SIGN,
     MissionRules, RulesConfig,
 )
 
@@ -51,19 +51,20 @@ def test_stop_sign_holds_at_least_five_seconds():
     assert r.state == EXPLORING
 
 
-def test_same_sign_ignored_until_robot_moves_one_metre():
+def test_same_sign_ignored_while_visible_even_after_driving_away():
     r = MissionRules()
     t = see(r, STOP, 0.0, 3)
     r.update(t, (0, 0))
     run(r, t, t + 6.0)                      # hold finishes
     assert r.state == EXPLORING
-    # Sign still visible while driving away 0.5 m: no second stop.
+    # Continuous sightings after the old rearm distance must not stop the trip.
     t2 = see(r, STOP, t + 6.0, 20)
-    assert run(r, t + 6.0, t2, xy=(0.5, 0.0)) == []
-    # After 1 m (and the 3 s minimum) a fresh sighting stops the robot.
-    run(r, t2, t2 + 1.0, xy=(1.5, 0.0))
+    assert run(r, t + 6.0, t2, xy=(1.5, 0.0)) == []
+    assert not r.stop_sign_armed()
+    # Once the old sign leaves view, a later sighting starts a fresh hold.
+    run(r, t2, t2 + 2.0, xy=(1.5, 0.0))
     assert r.stop_sign_armed()
-    t3 = see(r, STOP, t2 + 1.1, 3)
+    t3 = see(r, STOP, t2 + 2.1, 3)
     assert r.update(t3, (1.5, 0.0)) == ["stop_sign"]
 
 
@@ -91,6 +92,18 @@ def test_pedestrian_waits_until_gone_for_three_seconds():
     assert run(r, t + 2.9, t + 3.2) == ["resume"]
 
 
+def test_pedestrian_holds_with_old_sign_still_visible():
+    r = MissionRules()
+    t = see(r, STOP, 0.0, 3)
+    r.update(t, (0.0, 0.0))
+    run(r, t, t + 6.0)
+    t = see(r, PERSON, t + 6.0, 3)
+    assert r.update(t, (0.2, 0.0)) == ["pedestrian"]
+    t = see(r, STOP, t, 45)
+    assert run(r, t - 4.5, t, xy=(0.2, 0.0)) == ["resume"]
+    assert r.state == EXPLORING
+
+
 def test_pedestrian_during_stop_sign_extends_hold():
     r = MissionRules()
     t = see(r, STOP, 0.0, 3)
@@ -111,8 +124,18 @@ def test_rudolph_needs_stronger_evidence():
     t = see(r, RUDOLPH, 0.0, 4)
     assert r.update(t) == []
     t = see(r, RUDOLPH, t, 1)
-    assert r.update(t) == ["rudolph"]
+    assert r.update(t) == ["rudolph", "complete"]
     assert r.done and r.paused
+
+
+def test_stop_sign_seen_while_waiting_for_person_still_gets_full_hold():
+    r = MissionRules()
+    t = see(r, PERSON, 0.0, 3)
+    assert r.update(t) == ["pedestrian"]
+    t = see(r, STOP, t + 1.0, 3)
+    assert r.update(t) == ["stop_sign"]
+    assert run(r, t, t + 5.4) == []
+    assert run(r, t + 5.5, t + 5.7) == ["resume"]
 
 
 def test_rudolph_overrides_and_is_final():
@@ -120,11 +143,50 @@ def test_rudolph_overrides_and_is_final():
     t = see(r, PERSON, 0.0, 3)
     r.update(t)
     t = see(r, RUDOLPH, t, 5)
-    assert r.update(t) == ["rudolph"]
+    assert r.update(t) == ["rudolph", "complete"]
     assert r.state == DONE
     see(r, PERSON, t, 30)
     assert run(r, t, t + 10) == []
     assert r.state == DONE
+
+
+def test_one_dance_then_explore_until_all_reachable_frontiers_are_done():
+    r = MissionRules(RulesConfig(explore_after_rudolph=True, celebration_duration=4.0))
+    t = see(r, RUDOLPH, 0.0, 5)
+    assert r.update(t) == ["rudolph", "celebrate"]
+    assert r.state == CELEBRATING and r.paused
+    assert r.update(t + 3.9) == []
+    assert r.update(t + 4.1) == ["celebration_finished"]
+    assert r.state == EXPLORING and not r.paused and not r.done
+    t = see(r, RUDOLPH, t + 4.5, 20)
+    assert r.update(t) == []
+    assert r.update(t + 0.1, exploration_complete=True) == ["complete"]
+    assert r.done and r.paused
+
+
+def test_dance_waits_for_pedestrian_and_still_runs_if_map_is_already_explored():
+    r = MissionRules(RulesConfig(explore_after_rudolph=True, celebration_duration=4.0))
+    t = see(r, PERSON, 0.0, 3)
+    assert r.update(t, exploration_complete=True) == ["pedestrian"]
+    t = see(r, RUDOLPH, t + 0.1, 5)
+    assert r.update(t, exploration_complete=True) == ["rudolph"]
+    assert r.state == PEDESTRIAN
+    assert r.update(t + 3.0, exploration_complete=True) == ["resume", "celebrate"]
+    assert r.state == CELEBRATING
+    assert r.update(t + 7.1, exploration_complete=True) == ["celebration_finished", "complete"]
+    assert r.done
+
+
+def test_stop_sign_interrupts_the_dance():
+    r = MissionRules(RulesConfig(explore_after_rudolph=True, celebration_duration=4.0))
+    t = see(r, RUDOLPH, 0.0, 5)
+    r.update(t)
+    t = see(r, STOP, t + 1.0, 3)
+    assert r.update(t) == ["stop_sign"]
+    assert r.state == STOP_SIGN
+    assert r.update(t + 5.4) == []
+    assert r.update(t + 5.6) == ["resume", "celebrate"]
+    assert r.state == CELEBRATING
 
 
 def test_unknown_labels_are_ignored():

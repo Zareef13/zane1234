@@ -1,0 +1,151 @@
+diff --git a/launch/bringup.launch.py b/launch/bringup.launch.py
+index 633d8f380df4f1965a80175e91ad5ea52225d270..d3d8c71a3280e88c8229f05f087772e4daf11b11 100644
+--- a/launch/bringup.launch.py
++++ b/launch/bringup.launch.py
+@@ -59,6 +59,7 @@ def generate_launch_description():
+                 "launch",
+                 "turtlebot3_state_publisher.launch.py",
+             ]),
++            launch_arguments={"namespace": ""}.items(),
+         ),
+         Node(
+             package="turtlebot3_node",
+@@ -69,6 +70,8 @@ def generate_launch_description():
+                     "param",
+                     TURTLEBOT3_MODEL + ".yaml",
+                 ]),
++                # The course controllers and simulator bridge use geometry_msgs/Twist.
++                {"enable_stamped_cmd_vel": False},
+             ],
+             arguments=["-i", usb_port],
+         ),
+diff --git a/launch/bringup_with_cam.launch.py b/launch/bringup_with_cam.launch.py
+index ab98157dd507b01ffb15e64da344072f7a5eb8e5..778397a6d3fca448be29593753dcdd27fe79b52e 100644
+--- a/launch/bringup_with_cam.launch.py
++++ b/launch/bringup_with_cam.launch.py
+@@ -21,11 +21,9 @@
+ # SOFTWARE.
+ 
+ 
+-import os
+ from launch import LaunchDescription
+-from launch.actions import IncludeLaunchDescription, DeclareLaunchArgument
+-from launch.substitutions import LaunchConfiguration, PathJoinSubstitution
+-from launch_ros.actions import Node
++from launch.actions import IncludeLaunchDescription
++from launch.substitutions import PathJoinSubstitution
+ from launch_ros.substitutions import FindPackageShare
+ 
+ 
+@@ -36,29 +34,10 @@ def generate_launch_description():
+         ########################################################
+         IncludeLaunchDescription(
+             PathJoinSubstitution([
+-                FindPackageShare("asl_tb3_drivers"),
++                FindPackageShare("asl_tb3_driver"),
+                 "launch",
+                 "bringup.launch.py",
+             ]),
+-        ),
+-
+-        ########################################################
+-        # -------------------- Camera Node ------------------- #
+-        ########################################################
+-        Node(
+-            package="image_tools",
+-            executable="cam2image",
+-            output="log",
+-            ros_arguments=["--log-level", "cam2image:=WARN"]
+-        ),
+-
+-        Node(
+-            package="image_transport",
+-            executable="republish",
+-            arguments=["raw", "compressed"],
+-            remappings=[
+-                ("in", "image"),
+-                ("out/compressed", "image/compressed")
+-            ]
++            launch_arguments={"camera": "true"}.items(),
+         ),
+     ])
+diff --git a/scripts/detector.py b/scripts/detector.py
+index aaa93f850bcf5bbabaefa3d138032fa686c0e25f..537b4aaadcb523236a81b1a3d8c3a1768d9341f7 100755
+--- a/scripts/detector.py
++++ b/scripts/detector.py
+@@ -1,13 +1,13 @@
+ #!/usr/bin/env python3
+ import time
+-import pdb
+ 
+-import numpy as np
+ import rclpy
+ from rclpy.node import Node
++from rclpy.parameter import Parameter
++from rclpy.qos import QoSProfile, ReliabilityPolicy
+ from cv_bridge import CvBridge
+ from sensor_msgs.msg import Image
+-from std_msgs.msg import Bool
++from std_msgs.msg import Bool, String
+ import cv2
+ 
+ import torch
+@@ -38,6 +38,7 @@ class MobileNetDetector(Node):
+         # Setup ROS Parameters
+         self.declare_parameter("threshold", 0.5)
+         self.declare_parameter("target_class", "stop sign")
++        self.declare_parameter("target_classes", Parameter.Type.STRING_ARRAY)
+         self.declare_parameter("republish_img", True)
+ 
+         # load the model from torch hub
+@@ -58,10 +59,12 @@ class MobileNetDetector(Node):
+ 
+         # Image subscriber
+         self.image_sub = self.create_subscription(
+-            Image, "/image", self.image_callback, 10
++            Image, "/image", self.image_callback,
++            QoSProfile(depth=1, reliability=ReliabilityPolicy.BEST_EFFORT),
+         )
+ 
+         self.detection_bool_pub = self.create_publisher(Bool, "/detector_bool", 10)
++        self.detection_class_pub = self.create_publisher(String, "/detector_class", 10)
+ 
+         if self.republish_img:
+             self.highlight_pub = self.create_publisher(Image, "/detector_image", 10)
+@@ -99,24 +102,28 @@ class MobileNetDetector(Node):
+         colors = []
+         viz_texts = []
+         detection_bool = Bool()
++        targets = self.get_parameter_or("target_classes").value or [self.target_class]
++        seen_targets = set()
+         for i in range(classes.shape[0]):
+-            if COCO_LABELS[classes[i]] == self.target_class:
++            label = COCO_LABELS[classes[i]]
++            if label in targets:
+                 colors.append((0, 255, 0))
+                 detection_bool.data = True
++                seen_targets.add(label)
+             else:
+                 colors.append((0, 0, 255))
+-            viz_texts.append(f"{COCO_LABELS[classes[i]]} [p={scores[i]:.3f}]")
++            viz_texts.append(f"{label} [p={scores[i]:.3f}]")
+ 
+         # detection succecss
+         self.detection_bool_pub.publish(detection_bool)
+-
+-        # visualize
+-        img_viz = draw_bounding_boxes(torch.from_numpy(img_cv.transpose(2, 0, 1)),
+-                                      boxes,
+-                                      viz_texts,
+-                                      colors)
++        for label in sorted(seen_targets):
++            self.detection_class_pub.publish(String(data=label))
+ 
+         if self.republish_img:
++            img_viz = draw_bounding_boxes(
++                torch.from_numpy(img_cv.transpose(2, 0, 1).copy()),
++                boxes.cpu(), viz_texts, colors,
++            )
+             img_viz = img_viz.cpu().numpy().transpose(1, 2, 0)
+             color = [0, 255, 0]
+             font = cv2.FONT_HERSHEY_SIMPLEX

@@ -17,8 +17,12 @@ install(PROGRAMS
     scripts/frontier_exploration.py
     scripts/mission_manager.py
     scripts/mission_rules.py
+    scripts/sim_detector.py
     DESTINATION lib/${PROJECT_NAME}
 )
+
+install(FILES scripts/navigation_grid.py scripts/scan_guard.py scripts/exploration_planning.py
+        DESTINATION lib/${PROJECT_NAME})
 
 install(DIRECTORY launch rviz
         DESTINATION share/${PROJECT_NAME})

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Frontier exploration for the Saving Christmas demo.
 
-Picks the nearest reachable frontier (free cell next to unknown space, away
-from obstacles) and sends it to the navigator on /cmd_nav.
+Scores reachable viewpoints by predicted lidar gain and route length, and sends
+the selected goal to the navigator on /cmd_nav.
 
 Stop signs, pedestrians and Rudolph are handled by mission_manager.py; this
 node only listens to its decisions:
@@ -15,28 +15,40 @@ Safety nets for the arena:
     look-around     turn 360 degrees in place before declaring the map explored
 """
 
+import math
+
 import numpy as np
 import rclpy
 from rclpy.node import Node
+from rclpy.qos import DurabilityPolicy, QoSProfile
+from scipy.ndimage import binary_dilation, label
 from scipy.signal import convolve2d
-from asl_tb3_lib.grids import StochOccupancyGrid2D
 from asl_tb3_msgs.msg import TurtleBotState
+from geometry_msgs.msg import Point
 from nav_msgs.msg import OccupancyGrid
 from std_msgs.msg import Bool
+from visualization_msgs.msg import Marker, MarkerArray
+
+from exploration_planning import enclosed_unknown, shortlist, visible_unknown_count
+from navigation_grid import NavigationGrid
 
 TICK = 0.5          # seconds between exploration decisions
+OVERLAY_CLEARANCE_M = 0.12  # TurtleBot footprint and a small lidar map margin
 
 
 class FrontierExploration(Node):
     def __init__(self):
         super().__init__("frontier_exploration")
 
-        # Frontier detection (unchanged defaults from the maze version).
-        self.declare_parameter("window_size", 13)
+        self.declare_parameter("window_size", 9)
+        self.declare_parameter("clearance_window", 7)
         self.declare_parameter("unknown_ratio", 0.20)
         self.declare_parameter("free_ratio", 0.30)
-        self.declare_parameter("min_goal_distance", 0.5)
-        self.declare_parameter("blacklist_radius", 0.5)
+        self.declare_parameter("min_goal_distance", 0.35)
+        self.declare_parameter("gain_range", 1.5)
+        self.declare_parameter("viewpoint_spacing", 0.28)
+        self.declare_parameter("viewpoint_limit", 16)
+        self.declare_parameter("blacklist_radius", 0.30)
         # Watchdog.
         self.declare_parameter("progress_distance", 0.15)
         self.declare_parameter("progress_timeout", 20.0)
@@ -45,6 +57,8 @@ class FrontierExploration(Node):
         # Look-around when no frontiers are left.
         self.declare_parameter("look_around", True)
         self.declare_parameter("look_step_time", 6.0)      # 120 deg at om_max 0.4 rad/s takes ~5.2 s
+        self.declare_parameter("frontier_settle_time", 3.0)
+        self.declare_parameter("search_after_mapping", False)
 
         self.state = None
         self.occupancy = None
@@ -67,13 +81,22 @@ class FrontierExploration(Node):
         self.look_elapsed = 0.0
         self.looked_since_last_goal = False
         self.reported_complete = False
+        self.no_frontiers_since = None
+        self.rudolph_found = False
+        self.visited = []
+        self.search_announced = False
 
         self.create_subscription(TurtleBotState, "/state", self.state_callback, 10)
         self.create_subscription(OccupancyGrid, "/map", self.map_callback, 10)
         self.create_subscription(Bool, "/nav_success", self.nav_success_callback, 10)
-        self.create_subscription(Bool, "/pause_navigation", self.pause_callback, 10)
-        self.create_subscription(Bool, "/mission_complete", self.mission_complete_callback, 10)
+        mission_qos = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL)
+        self.create_subscription(Bool, "/pause_navigation", self.pause_callback, mission_qos)
+        self.create_subscription(Bool, "/mission_complete", self.mission_complete_callback, mission_qos)
+        self.create_subscription(Bool, "/rudolph_found", self.rudolph_callback, mission_qos)
         self.goal_pub = self.create_publisher(TurtleBotState, "/cmd_nav", 10)
+        self.exploration_pub = self.create_publisher(Bool, "/exploration_complete", mission_qos)
+        self.markers_pub = self.create_publisher(MarkerArray, "/exploration_markers", mission_qos)
+        self.exploration_pub.publish(Bool(data=False))
 
         self.create_timer(TICK, self.tick)
 
@@ -85,13 +108,7 @@ class FrontierExploration(Node):
         self.state = msg
 
     def map_callback(self, msg):
-        self.occupancy = StochOccupancyGrid2D(
-            resolution=msg.info.resolution,
-            size_xy=np.array([msg.info.width, msg.info.height]),
-            origin_xy=np.array([msg.info.origin.position.x, msg.info.origin.position.y]),
-            window_size=9,
-            probs=msg.data,
-        )
+        self.occupancy = NavigationGrid(msg, self.param("clearance_window"))
 
     def pause_callback(self, msg):
         if msg.data != self.paused:
@@ -103,15 +120,20 @@ class FrontierExploration(Node):
             self.get_logger().info("Mission complete. Exploration stopped.")
         self.mission_complete = self.mission_complete or msg.data
 
+    def rudolph_callback(self, msg):
+        self.rudolph_found = self.rudolph_found or msg.data
+
     def nav_success_callback(self, msg):
         if not self.waiting_for_goal:
             return
         if msg.data:
+            if np.linalg.norm(self.current_goal - [self.state.x, self.state.y]) > 0.15:
+                return
             self.get_logger().info("Reached the goal")
             self.finish_goal(failed=False)
         elif self.paused:
-            # Re-plans fail while stopped (e.g. a person in front of the lidar);
-            # the navigator retries on resume, so don't give up on the goal.
+            # A queued failure can arrive after a pause. The watchdog will
+            # recover if the navigator has already dropped that goal.
             return
         else:
             self.get_logger().info("Navigation planning failed")
@@ -125,6 +147,10 @@ class FrontierExploration(Node):
             return
         if self.goal_pub.get_subscription_count() == 0:
             return
+        if self.param("search_after_mapping") and not self.rudolph_found:
+            position = np.array([self.state.x, self.state.y])
+            if not self.visited or np.linalg.norm(position - self.visited[-1]) >= 0.12:
+                self.visited.append(position)
 
         if self.waiting_for_goal:
             self.check_watchdog()
@@ -154,6 +180,7 @@ class FrontierExploration(Node):
             return
         self.get_logger().warn(f"Dropping goal: {reason}")
         self.finish_goal(failed=True)
+        self.send_goal(self.state.x, self.state.y, self.state.theta)
 
     def finish_goal(self, failed):
         if failed and self.current_goal is not None:
@@ -162,73 +189,98 @@ class FrontierExploration(Node):
         self.waiting_for_goal = False
 
     # -------------------------------------------------------------- frontiers
-    def explore(self):
-        """Return the (x, y) of every frontier cell in the current map."""
+    def explore(self, robot_xy):
+        """Return reachable frontier positions and their distances through free cells."""
         occupancy = self.occupancy
         window_size = int(self.param("window_size"))
         window_area = window_size ** 2
         kernel = np.ones((window_size, window_size))
 
         unknown = occupancy.probs == -1
-        occupied = occupancy.probs >= 50
         unoccupied = (occupancy.probs >= 0) & (occupancy.probs < 50)
 
         unknown_counts = convolve2d(unknown.astype(int), kernel, mode="same")
-        occupied_counts = convolve2d(occupied.astype(int), kernel, mode="same")
         unoccupied_counts = convolve2d(unoccupied.astype(int), kernel, mode="same")
+        # A viewpoint must approach the unknown through free cells, so a wall
+        # between the robot and unmapped space cannot create a frontier by itself.
+        boundary = unoccupied & binary_dilation(unknown)
+        near_boundary = binary_dilation(boundary, iterations=max(1, window_size // 2), mask=unoccupied)
+        travel = occupancy.travel_distances(robot_xy)
 
         frontier = (
             (unknown_counts >= self.param("unknown_ratio") * window_area)
-            & (occupied_counts == 0)
             & (unoccupied_counts >= self.param("free_ratio") * window_area)
-            & unoccupied
+            & near_boundary
+            & (travel >= 0)
         )
 
         rows, cols = np.where(frontier)
         grid_xy = np.column_stack((cols, rows))
-        return occupancy.grid2state(grid_xy)
+        groups, _ = label(frontier, structure=np.ones((3, 3), dtype=int))
+        return occupancy.grid2state(grid_xy), travel[rows, cols], travel, groups
 
     def is_blacklisted(self, target):
         radius = self.param("blacklist_radius")
         return any(np.linalg.norm(target - failed) < radius for failed in self.failed_goals)
 
-    def choose_goal(self, frontier_states, robot_xy):
-        """Nearest frontier that is far enough, free, and not blacklisted.
-        Returns (target or None, number skipped only because of the blacklist)."""
+    def choose_goal(self, frontier_states, travel, robot_xy, groups=None):
+        """Return the selected target, blacklist count and optional lidar estimate."""
         distances = np.linalg.norm(frontier_states - robot_xy, axis=1)
         blacklisted = 0
-        for index in np.argsort(distances):
+        candidates = []
+        for index in np.lexsort((distances, travel)):
             if distances[index] < self.param("min_goal_distance"):
                 continue
             target = frontier_states[index]
-            if not self.occupancy.is_free(target):
-                continue
             if self.is_blacklisted(target):
                 blacklisted += 1
                 continue
-            return target, blacklisted
-        return None, blacklisted
+            if groups is None:
+                return target, blacklisted, None
+            candidates.append(index)
+        if not candidates:
+            return None, blacklisted, None
+
+        occupancy = self.occupancy
+        cells = occupancy.state2grid(frontier_states[candidates])
+        spacing = max(1, round(self.param("viewpoint_spacing") / occupancy.resolution))
+        ray_range = max(1, round(self.param("gain_range") / occupancy.resolution))
+        views = shortlist(cells, groups, spacing, max(1, self.param("viewpoint_limit")))
+        best = None
+        for view in views:
+            index = candidates[view]
+            gain = visible_unknown_count(occupancy.probs, cells[view], ray_range)
+            route_m = travel[index] * occupancy.resolution
+            score = np.log1p(gain) / (0.35 + route_m)
+            if best is None or (score, -route_m) > best[:2]:
+                best = (score, -route_m, index, gain)
+        _, neg_route, index, gain = best
+        return frontier_states[index], blacklisted, (gain, -neg_route)
 
     def publish_frontier_goal(self):
         robot_xy = np.array([self.state.x, self.state.y])
-        frontier_states = self.explore()
-        target = None
-        blacklisted = 0
-        if len(frontier_states) > 0:
-            target, blacklisted = self.choose_goal(frontier_states, robot_xy)
+        frontier_states, travel, routes, groups = self.explore(robot_xy)
+        target, blacklisted, estimate = self.choose_goal(frontier_states, travel, robot_xy, groups)
 
-        if target is None and blacklisted > 0:
-            now = self.get_clock().now().nanoseconds * 1e-9
-            if now - self.last_blacklist_reset >= self.param("blacklist_reset_interval"):
-                self.get_logger().info(
-                    f"Only blacklisted frontiers left; retrying {len(self.failed_goals)} old goals"
-                )
-                self.failed_goals.clear()
-                self.last_blacklist_reset = now
-                target, _ = self.choose_goal(frontier_states, robot_xy)
+        if target is None and self.param("search_after_mapping") and not self.rudolph_found:
+            viewpoints, lengths = self.search_viewpoints(routes)
+            target, blocked_views, estimate = self.choose_goal(viewpoints, lengths, robot_xy)
+            blacklisted += blocked_views
+            if target is not None and not self.search_announced:
+                self.get_logger().info("Checking unvisited viewpoints for Rudolph")
+                self.search_announced = True
 
         if target is None:
-            self.no_frontiers_left()
+            if blacklisted == 0:
+                self.no_frontiers_left(routes)
+                return
+            self.mark_exploration_incomplete()
+            now = self.get_clock().now().nanoseconds * 1e-9
+            if now - self.last_blacklist_reset < self.param("blacklist_reset_interval"):
+                return
+            self.get_logger().info("Retrying temporarily blocked viewpoints")
+            self.failed_goals.clear()
+            self.last_blacklist_reset = now
             return
 
         heading = np.arctan2(target[1] - robot_xy[1], target[0] - robot_xy[0])
@@ -239,14 +291,77 @@ class FrontierExploration(Node):
         self.since_progress = 0.0
         self.progress_xy = robot_xy
         self.looked_since_last_goal = False
-        self.reported_complete = False
-        self.get_logger().info(f"Sent frontier goal: ({target[0]:.2f}, {target[1]:.2f})")
+        self.mark_exploration_incomplete()
+        self.publish_exploration_markers(routes, target)
+        description = f"Sent frontier goal: ({target[0]:.2f}, {target[1]:.2f})"
+        if estimate is not None:
+            cells, route_m = estimate
+            description += f" | route {route_m:.2f} m, {cells} predicted unseen cells"
+        self.get_logger().info(description)
+
+    def publish_exploration_markers(self, routes, target=None):
+        occupancy = self.occupancy
+        min_cells = math.ceil(0.02 / occupancy.resolution ** 2)
+        enclosed, regions = enclosed_unknown(
+            occupancy.probs,
+            reachable=routes >= 0,
+            clearance_cells=OVERLAY_CLEARANCE_M / occupancy.resolution,
+            min_cells=min_cells,
+        )
+        stamp = self.get_clock().now().to_msg()
+        islands = Marker()
+        islands.header.frame_id = "map"
+        islands.header.stamp = stamp
+        islands.ns, islands.id = "enclosed_unknown", 0
+        islands.type = Marker.CUBE_LIST
+        islands.action = Marker.ADD if regions else Marker.DELETE
+        islands.pose.orientation.w = 1.0
+        islands.scale.x = islands.scale.y = occupancy.resolution
+        islands.scale.z = 0.015
+        islands.color.r, islands.color.g, islands.color.b, islands.color.a = 0.20, 0.35, 0.75, 0.4
+        rows, cols = np.where(enclosed)
+        centers = occupancy.grid2state(np.column_stack((cols, rows))) + 0.5 * occupancy.resolution
+        islands.points = [
+            Point(x=float(x), y=float(y), z=0.02)
+            for x, y in centers
+        ]
+        view = Marker()
+        view.header = islands.header
+        view.ns, view.id = "selected_viewpoint", 0
+        view.type = Marker.SPHERE
+        view.action = Marker.ADD if target is not None else Marker.DELETE
+        view.pose.orientation.w = 1.0
+        view.scale.x = view.scale.y = view.scale.z = 0.12
+        view.color.r, view.color.g, view.color.b, view.color.a = 1.0, 0.6, 0.05, 0.9
+        if target is not None:
+            view.pose.position = Point(x=float(target[0]), y=float(target[1]), z=0.08)
+        self.markers_pub.publish(MarkerArray(markers=[islands, view]))
+        return regions, int(np.count_nonzero(enclosed))
+
+    def search_viewpoints(self, routes):
+        """Find places the detector has not visited, even if lidar mapped them."""
+        occupancy = self.occupancy
+        height, width = routes.shape
+        visited = np.zeros(routes.shape, dtype=bool)
+        for x, y in occupancy.state2grid(np.asarray(self.visited).reshape(-1, 2)):
+            if 0 <= x < width and 0 <= y < height:
+                visited[y, x] = True
+        steps = max(1, round(0.30 / occupancy.resolution))
+        checked = binary_dilation(visited, iterations=steps, mask=occupancy.free)
+        rows, cols = np.where((routes >= 0) & ~checked)
+        return occupancy.grid2state(np.column_stack((cols, rows))), routes[rows, cols]
+
+    def mark_exploration_incomplete(self):
+        self.no_frontiers_since = None
+        if self.reported_complete:
+            self.reported_complete = False
+            self.exploration_pub.publish(Bool(data=False))
 
     def send_goal(self, x, y, theta):
         self.goal_pub.publish(TurtleBotState(x=float(x), y=float(y), theta=float(theta)))
 
     # ------------------------------------------------------------ look-around
-    def no_frontiers_left(self):
+    def no_frontiers_left(self, routes):
         if self.param("look_around") and not self.looked_since_last_goal:
             self.get_logger().info("No frontiers left; looking around before finishing")
             theta = self.state.theta
@@ -256,11 +371,21 @@ class FrontierExploration(Node):
             self.looked_since_last_goal = True
             self.continue_look_around()
             return
-        if not self.reported_complete:
+        if self.reported_complete:
+            return
+        now = self.get_clock().now().nanoseconds * 1e-9
+        if self.no_frontiers_since is None:
+            self.no_frontiers_since = now
+        elif now - self.no_frontiers_since >= self.param("frontier_settle_time"):
+            regions, enclosed = self.publish_exploration_markers(routes)
+            other_unknown = np.count_nonzero(self.occupancy.probs < 0) - enclosed
             self.get_logger().info(
-                "Exploration complete: no reachable frontiers. Will resume if the map grows."
+                "Exploration complete. No reachable frontiers remain. "
+                f"{regions} enclosed unknown regions ({enclosed} cells), "
+                f"{other_unknown} other unknown cells remain."
             )
             self.reported_complete = True
+            self.exploration_pub.publish(Bool(data=True))
 
     def continue_look_around(self):
         # The navigator turns in place for a goal at the robot's own position,

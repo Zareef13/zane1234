@@ -1,0 +1,25 @@
+diff --git a/asl_tb3_sim/models/asl_tb3.sdf b/asl_tb3_sim/models/asl_tb3.sdf
+index 5894684ce82bb79714eebe471cae6356a5d48b7d..68a8593cde799935b914a2146589e8537eb2d7cc 100644
+--- a/asl_tb3_sim/models/asl_tb3.sdf
++++ b/asl_tb3_sim/models/asl_tb3.sdf
+@@ -138,6 +138,8 @@
+         <update_rate>10</update_rate>
+         <topic>lidar</topic>
+         <ray>
++          <!-- The decorative signs use visibility bit 2. Solid course walls use the default mask. -->
++          <visibility_mask>4294967293</visibility_mask>
+           <scan>
+             <horizontal>
+               <samples>360</samples>
+diff --git a/asl_tb3_sim/worlds/project_city.sdf b/asl_tb3_sim/worlds/project_city.sdf
+index 458739ddc48a374b4cc6d320bbfc5856caafe3e7..2fa71400e4898d37948394d2eb5905278d4e162a 100644
+--- a/asl_tb3_sim/worlds/project_city.sdf
++++ b/asl_tb3_sim/worlds/project_city.sdf
+@@ -722,6 +722,7 @@
+     </model>
+ 
+     <model name='Stop Sign'>
++      <static>true</static>
+       <link name='link'>
+         <collision name='stopsign_collision'>
+           <geometry>

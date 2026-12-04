@@ -1,16 +1,23 @@
 #!/usr/bin/env python3
+from heapq import heappop, heappush
+
 import rclpy # ROS2 client library
 import numpy as np
-from asl_tb3_lib.navigation import BaseNavigator, TrajectoryPlan 
+from asl_tb3_lib.navigation import BaseNavigator, NavMode, TrajectoryPlan
 from asl_tb3_lib.math_utils import wrap_angle
 from asl_tb3_msgs.msg import TurtleBotState, TurtleBotControl
-from scipy.interpolate import splev
-from nav_msgs.msg import OccupancyGrid, Path
-from asl_tb3_lib.grids import snap_to_grid, StochOccupancyGrid2D
 from scipy.interpolate import splrep
+from rclpy.qos import DurabilityPolicy, QoSProfile, qos_profile_sensor_data
+from rclpy.time import Time
+from sensor_msgs.msg import LaserScan
+from tf2_ros import Buffer, TransformException, TransformListener
 import typing as T
-from std_msgs.msg import Bool
+from std_msgs.msg import Bool, String
 
+from mission_rules import CELEBRATING
+from asl_tb3_lib.tf_utils import quaternion_to_yaw
+from navigation_grid import GRID_STEPS, NavigationGrid
+from scan_guard import limit_motion
 
 
 
@@ -23,22 +30,12 @@ class AStar(object):
         self.statespace_hi = statespace_hi         # state space upper bound (e.g., [5, 5])
         self.occupancy = occupancy                 # occupancy grid (a DetOccupancyGrid2D object)
         self.resolution = resolution               # resolution of the discretization of state space (cell/m)
-        self.x_offset = x_init                     
+        self.x_offset = statespace_lo
         self.x_init = self.snap_to_grid(x_init)    # initial state
         self.x_goal = self.snap_to_grid(x_goal)    # goal state
 
-        self.closed_set = set()    # the set containing the states that have been visited
-        self.open_set = set()      # the set containing the states that are condidate for future expension
-
-        self.est_cost_through = {}  # dictionary of the estimated cost from start to goal passing through state (often called f score)
-        self.cost_to_arrive = {}    # dictionary of the cost-to-arrive at state from start (often called g score)
-        self.came_from = {}         # dictionary keeping track of each state's parent to reconstruct the path
-
-        self.open_set.add(self.x_init)
-        self.cost_to_arrive[self.x_init] = 0
-        self.est_cost_through[self.x_init] = self.distance(self.x_init,self.x_goal)
-
-        self.path = None        # the final path as a list of states
+        self.came_from = {}
+        self.path = None
 
     def is_free(self, x):
         """
@@ -113,30 +110,19 @@ class AStar(object):
                is computed.
         """
         neighbors = []
-        directions = [(-self.resolution, 0),
-                     (self.resolution, 0),
-                     (0, - self.resolution),
-                     (0, self.resolution),
-                     (-self.resolution, self.resolution),
-                     (self.resolution, self.resolution),
-                     (- self.resolution, -self.resolution),
-                     (self.resolution, - self.resolution)
-        ]
         xVal, yVal = x
-        for dx, dy in directions:
-            nx = xVal + dx
-            ny = yVal + dy
+        for dx, dy, _ in GRID_STEPS:
+            nx = xVal + dx * self.resolution
+            ny = yVal + dy * self.resolution
             point = self.snap_to_grid((nx, ny))
+            if dx and dy and not (
+                self.is_free(self.snap_to_grid((nx, yVal)))
+                and self.is_free(self.snap_to_grid((xVal, ny)))
+            ):
+                continue
             if self.is_free(point):
                 neighbors.append(point)
         return neighbors
-
-    def find_best_est_cost_through(self):
-        """
-        Gets the state in open_set that has the lowest est_cost_through
-        Output: A tuple, the state found in open_set that has the lowest est_cost_through
-        """
-        return min(self.open_set, key=lambda x: self.est_cost_through[x])
 
     def reconstruct_path(self):
         """
@@ -154,215 +140,252 @@ class AStar(object):
 
 
     def solve(self):
-        """
-        Solves the planning problem using the A* search algorithm. It places
-        the solution as a list of tuples (each representing a state) that go
-        from self.x_init to self.x_goal inside the variable self.path
-        Input:
-            None
-        Output:
-            Boolean, True if a solution from x_init to x_goal was found
-
-        HINTS:  We're representing the open and closed sets using python's built-in
-                set() class. This allows easily adding and removing items using
-                .add(item) and .remove(item) respectively, as well as checking for
-                set membership efficiently using the syntax "if item in set".
-        """
-        ########## Code starts here ##########
-        while self.open_set:
-            x_curr = self.find_best_est_cost_through()
+        """Store the A* path and return whether a route was found."""
+        if not self.is_free(self.x_goal):
+            return False
+        closed = set()
+        cost_to_arrive = {self.x_init: 0.0}
+        queue = [(self.distance(self.x_init, self.x_goal), self.x_init)]
+        while queue:
+            _, x_curr = heappop(queue)
+            if x_curr in closed:
+                continue
             if x_curr == self.x_goal:
                 self.path = self.reconstruct_path()
                 return True
-            else:
-                self.open_set.remove(x_curr)
-                self.closed_set.add(x_curr)
-                neighbors = self.get_neighbors(x_curr)
-                for neighbor in neighbors:
-                    if neighbor in self.closed_set:
-                        continue 
-                    tentative_cost_to_arrive = self.cost_to_arrive[x_curr] + self.distance(x_curr, neighbor)
-
-                    if neighbor not in self.open_set:
-                        self.open_set.add(neighbor)
-                    elif tentative_cost_to_arrive >= self.cost_to_arrive[neighbor]:
-                        continue
-                    self.came_from[neighbor] = x_curr
-                    self.cost_to_arrive[neighbor] = tentative_cost_to_arrive
-                    self.est_cost_through[neighbor] = tentative_cost_to_arrive + self.distance(neighbor, self.x_goal)
-
+            closed.add(x_curr)
+            for neighbor in self.get_neighbors(x_curr):
+                if neighbor in closed:
+                    continue
+                cost = cost_to_arrive[x_curr] + self.distance(x_curr, neighbor)
+                if cost >= cost_to_arrive.get(neighbor, float("inf")):
+                    continue
+                self.came_from[neighbor] = x_curr
+                cost_to_arrive[neighbor] = cost
+                heappush(queue, (cost + self.distance(neighbor, self.x_goal), neighbor))
         return False
-
-
-        ########## Code ends here ##########
-
 
 
 class Navigator(BaseNavigator):
     def __init__(self) -> None:
         super().__init__("Navigator")
-        # heading controller 
-        self.kp = 2.0 
-        self.V_PREV_THRES = 0.0001
-
-        # Trajectory Tracking controllers
-        self.kpx = 2.0
-        self.kpy = 2.0
-        self.kdx = 2.0
-        self.kdy = 2.0
-
-        self.V_prev = 0.0
-        self.om_prev = 0.0
-        self.t_prev = 0.0
+        self.kp = 2.0
+        self.track_index = 0
+        self.recovering_path = False
+        self.declare_parameter("lookahead_distance", 0.23)
         self.paused = False
         self.resume_goal = None
+        self.declare_parameter("clearance_window", 7)
+        self.declare_parameter("celebration_duration", 0.0)
+        self.celebration_started = None
+        self.lidar_guard = self.declare_parameter("lidar_guard", False).value
+        self.declare_parameter("lidar_clearance", 0.125)
+        self.scan_time = None
+        self.scan_points = None
+        self.guard_blocked_since = None
+        if self.lidar_guard:
+            self.scan_tf = Buffer()
+            self.scan_tf_listener = TransformListener(self.scan_tf, self)
+            self.create_subscription(LaserScan, "/scan", self.scan_callback, qos_profile_sensor_data)
 
+        mission_qos = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL)
         self.pause_sub = self.create_subscription(
             Bool,
             "/pause_navigation",
             self.pause_callback,
-            10,
+            mission_qos,
         )
 
-        # Rudolph found (published by mission_manager.py): celebrate, then stay put.
-        self.declare_parameter("celebrate_time", 6.0)
-        self.declare_parameter("celebrate_omega", 0.4)
+        self.create_subscription(String, "/mission_state", self.mission_state_callback, mission_qos)
         self.mission_complete = False
-        self.celebrate_start = None
         self.create_subscription(
             Bool,
             "/mission_complete",
             self.mission_complete_callback,
-            10,
+            mission_qos,
         )
+
+    def mission_state_callback(self, msg):
+        if msg.data == CELEBRATING:
+            if self.celebration_started is None:
+                self.celebration_started = self.get_clock().now()
+        elif self.celebration_started is not None:
+            self.celebration_started = None
+            self.stop()
 
     def mission_complete_callback(self, msg):
         if msg.data and not self.mission_complete:
             self.mission_complete = True
-            self.celebrate_start = self.get_clock().now()
-            self.get_logger().info("Rudolph found. Celebrating!")
+            self.resume_goal = None
+            self.stop()
 
     def replan(self, goal):
-        # After the mission ends, ignore new goals and map-triggered replans.
         if self.mission_complete:
             return
+        if self.paused or self.state is None or self.occupancy is None:
+            self.resume_goal = goal
+            return
+        self.resume_goal = None
+        self.plan = None
+        self.track_index = 0
+        self.guard_blocked_since = None
         super().replan(goal)
+        if self.mode == NavMode.PARK and self.is_planned:
+            self.nav_success_pub.publish(Bool(data=True))
+        if not self.is_planned:
+            self.switch_mode(NavMode.IDLE)
 
     def map_callback(self, msg):
-        # A goal at the robot's own position (turn in place) makes BaseNavigator
-        # park without ever creating a plan; its map_callback would then crash
-        # reading self.plan.path. Skip the path check in that case.
-        if self.is_planned and getattr(self, "plan", None) is None:
-            self.is_planned = False
-            super().map_callback(msg)
-            self.is_planned = True
-        else:
-            super().map_callback(msg)
+        self.occupancy = NavigationGrid(msg, self.get_parameter("clearance_window").value)
+        if self.paused or self.mission_complete or not self.is_planned or self.plan is None:
+            return
+        if not all(self.occupancy.is_free(point) for point in self.plan.path[self.track_index + 1:]):
+            self.replan(self.goal)
 
-    def celebrate(self):
-        """Wiggle left and right, switching every second, then stop."""
-        elapsed = (self.get_clock().now() - self.celebrate_start).nanoseconds * 1e-9
-        control = TurtleBotControl()
-        if elapsed < self.get_parameter("celebrate_time").value:
-            omega = self.get_parameter("celebrate_omega").value
-            control.omega = omega if int(elapsed) % 2 == 0 else -omega
-        return control
+    def scan_callback(self, msg):
+        try:
+            tf = self.scan_tf.lookup_transform("base_footprint", msg.header.frame_id, Time()).transform
+        except TransformException:
+            return
+        distances = np.asarray(msg.ranges)
+        valid = np.isfinite(distances) & (distances >= msg.range_min) & (distances <= msg.range_max)
+        angles = msg.angle_min + np.flatnonzero(valid) * msg.angle_increment + quaternion_to_yaw(tf.rotation)
+        self.scan_points = np.column_stack((
+            distances[valid] * np.cos(angles) + tf.translation.x,
+            distances[valid] * np.sin(angles) + tf.translation.y,
+        ))
+        self.scan_time = self.get_clock().now()
+
+    def guard_motion(self, speed, omega):
+        """Let in-place turns proceed, and protect each moving command's stopping arc."""
+        speed = min(speed, self.v_max)
+        if not self.lidar_guard:
+            return TurtleBotControl(v=float(speed), omega=float(omega))
+        now = self.get_clock().now()
+        if self.scan_time is None or (now - self.scan_time).nanoseconds > 700_000_000:
+            self.get_logger().warn("Waiting for a fresh scan before driving", throttle_duration_sec=3.0)
+            return TurtleBotControl()
+        limited_speed, limited_omega = limit_motion(
+            self.scan_points, speed, omega, self.get_parameter("lidar_clearance").value
+        )
+        blocked = (
+            (speed >= 0.03 and limited_speed == 0.0)
+            or (speed == 0.0 and abs(omega) >= 0.05 and limited_omega == 0.0)
+        )
+        if blocked and not self.paused and self.mode in (NavMode.ALIGN, NavMode.TRACK):
+            if self.guard_blocked_since is None:
+                self.guard_blocked_since = now
+            elif (now - self.guard_blocked_since).nanoseconds >= 2_500_000_000:
+                self.get_logger().warn("Lidar blocked the route. Trying another frontier.")
+                self.is_planned = False
+                self.switch_mode(NavMode.IDLE)
+                self.nav_success_pub.publish(Bool(data=False))
+                return TurtleBotControl()
+        else:
+            self.guard_blocked_since = None
+        return TurtleBotControl(v=float(limited_speed), omega=float(limited_omega))
+
+    def state_callback(self, msg):
+        super().state_callback(msg)
+        if not self.paused and self.occupancy is not None and self.resume_goal is not None:
+            self.replan(self.resume_goal)
 
     def pause_callback(self, msg):
         if msg.data:
             if not self.paused:
-                self.resume_goal = (
-                    self.goal if self.is_planned else None
-                )
+                if self.is_planned:
+                    self.resume_goal = self.goal
                 self.paused = True
+                self.stop()
 
         elif self.paused:
             self.paused = False
 
             if self.resume_goal is not None:
-                goal = self.resume_goal
-                self.resume_goal = None
-                self.replan(goal)
+                self.replan(self.resume_goal)
 
     def can_compute_control(self):
-        if self.paused or self.mission_complete:
+        if self.paused or self.mission_complete or self.celebration_started is not None:
             return True
 
         return super().can_compute_control()
 
     def compute_control(self):
         if self.mission_complete:
-            return self.celebrate()
-
+            return TurtleBotControl()
+        if self.celebration_started is not None:
+            duration = self.get_parameter("celebration_duration").value
+            elapsed = (self.get_clock().now() - self.celebration_started).nanoseconds * 1e-9
+            if self.paused and 0.0 <= elapsed < duration:
+                phase = elapsed / duration
+                direction = -1.0 if 0.25 <= phase < 0.75 else 1.0
+                return self.guard_motion(0.0, direction * min(0.4, self.om_max))
+            return TurtleBotControl()
         if self.paused:
             return TurtleBotControl()
-
+        if self.mode == NavMode.TRACK:
+            if self.near_goal():
+                self.switch_mode(NavMode.PARK)
+                self.nav_success_pub.publish(Bool(data=True))
+            else:
+                return self.follow_path()
         return super().compute_control()
 
-    def compute_heading_control(self, state: TurtleBotState, goal: TurtleBotState) ->  TurtleBotControl:
-        wrappedError = wrap_angle( goal.theta - state.theta)
-        omega = self.kp * wrappedError
-        message = TurtleBotControl()
-        message.omega = omega
-        return message
+    def compute_trajectory_tracking_control(self, state, plan, t):
+        # BaseNavigator calls this when ALIGN switches to TRACK in the same tick.
+        return self.follow_path()
 
-    def compute_trajectory_tracking_control(self,
-        state: TurtleBotState,
-        plan: TrajectoryPlan,
-        t: float,
-    ) -> TurtleBotControl:
-        """ Compute control target using a trajectory tracking controller
+    def compute_heading_control(self, state: TurtleBotState, goal: TurtleBotState) -> TurtleBotControl:
+        error = wrap_angle(goal.theta - state.theta)
+        return self.guard_motion(0.0, float(np.clip(self.kp * error, -self.om_max, self.om_max)))
 
-        Args:
-            state (TurtleBotState): current robot state
-            plan (TrajectoryPlan): planned trajectory
-            t (float): current timestep
+    def follow_path(self):
+        """Steer toward a collision-checked waypoint ahead of the measured pose."""
+        position = np.array([self.state.x, self.state.y])
+        path = self.plan.path
+        lookahead = self.get_parameter("lookahead_distance").value
+        while (
+            self.track_index < len(path) - 1
+            and np.linalg.norm(path[self.track_index] - position) < 0.08
+            and self.occupancy.segment_is_free(position, path[self.track_index + 1])
+        ):
+            self.track_index += 1
 
-        Returns:
-            TurtleBotControl: control command
-        """
-        x ,y, th = state.x, state.y, state.theta
+        target = None
+        for point in path[self.track_index:]:
+            distance = np.linalg.norm(point - position)
+            if distance > lookahead and target is not None:
+                break
+            if not self.occupancy.segment_is_free(position, point):
+                break
+            target = point
 
-        dt = t - self.t_prev
-        x_d, xd_d, xdd_d = splev(t, plan.path_x_spline, der=0),  splev(t, plan.path_x_spline, der=1),  splev(t, plan.path_x_spline, der=2)
-        y_d, yd_d, ydd_d = splev(t, plan.path_y_spline, der=0),  splev(t, plan.path_y_spline, der=1),  splev(t, plan.path_y_spline, der=2)
+        if target is None or np.linalg.norm(target - position) < 0.015:
+            if self.recovering_path:
+                self.get_logger().warn("No reachable waypoint after replanning")
+                self.is_planned = False
+                self.switch_mode(NavMode.IDLE)
+                self.nav_success_pub.publish(Bool(data=False))
+            else:
+                self.get_logger().info("Replanning because the next waypoint is blocked")
+                self.recovering_path = True
+                self.replan(self.goal)
+            return TurtleBotControl()
 
-
-        ########## Code starts here ##########
-        vold = self.V_prev
-        if vold < self.V_PREV_THRES:
-            vold = self.V_PREV_THRES
-        vx = vold * np.cos(th)
-        vy = vold * np.sin(th)
-        u1 = xdd_d + self.kpx * (x_d - x) + self.kdx * (xd_d - vx)
-        u2 = ydd_d + self.kpy * (y_d - y) + self.kdy * (yd_d - vy)
-        om =  (u2 * np.cos(th) - u1 * np.sin(th)) / vold
-
-        a = u1 * np.cos(th) + u2 * np.sin(th)
-        V= a * dt + vold
-        if V <  self.V_PREV_THRES:
-            V = self.V_PREV_THRES
-
-        ########## Code ends here ##########
-
-        # save the commands that were applied and the time
-        self.t_prev = t
-        self.V_prev = V
-        self.om_prev = om
-        control = TurtleBotControl()
-        control.v = V
-        control.omega = om
-        return control
-
+        self.recovering_path = False
+        delta = target - position
+        error = wrap_angle(np.arctan2(delta[1], delta[0]) - self.state.theta)
+        speed = min(0.15, float(np.linalg.norm(delta))) * max(0.0, 1.0 - abs(error) / 0.65)
+        return self.guard_motion(speed, float(np.clip(self.kp * error, -self.om_max, self.om_max)))
 
     def compute_trajectory_plan(self,
         state: TurtleBotState,
         goal: TurtleBotState,
-        occupancy: StochOccupancyGrid2D,
+        occupancy: NavigationGrid,
         resolution: float,
         horizon: float,
     ) -> T.Optional[TrajectoryPlan]:
-        """ Compute a trajectory plan using A* and cubic spline fitting
+        """Build an A* path and its piecewise-linear representation for RViz.
 
         Args:
             state (TurtleBotState): state
@@ -385,45 +408,50 @@ class Navigator(BaseNavigator):
             x_init,
             x_goal,
             occupancy,
-            resolution)
+            min(resolution, occupancy.resolution))
 
-        if not astar.solve() or len(astar.path) < 4:
+        if not astar.solve() or len(astar.path) < 2:
+            self.get_logger().warn(
+                f"A* found no path to ({goal.x:.2f}, {goal.y:.2f}) in known free space"
+            )
             return None
-        self.V_prev = 0.0
-        self.om_prev = 0.0
-        self.t_prev = 0.0
-
-
-        path = np.asarray(astar.path)
-        v_desired = 0.15
-        spline_alpha = 0.08
-
-        ts = [0.0]
-
-        for i in range(len(path) - 1):
-            distance = np.linalg.norm(path[i + 1] - path[i])
-            time = distance / v_desired
-            ts.append(ts[-1] + time)
-        ts = np.array(ts)
-        path_x_spline = splrep(ts, path[:, 0], s=spline_alpha, k=3)
-
-        path_y_spline = splrep(ts, path[:, 1], s=spline_alpha, k=3)
-
+        path = self.shorten_path(np.asarray(astar.path), occupancy)
+        segment_lengths = np.linalg.norm(np.diff(path, axis=0), axis=1)
+        ts = np.r_[0.0, np.cumsum(segment_lengths / 0.15)]
         return TrajectoryPlan(
             path=path,
-            path_x_spline=path_x_spline,
-            path_y_spline=path_y_spline,
+            path_x_spline=splrep(ts, path[:, 0], k=1),
+            path_y_spline=splrep(ts, path[:, 1], k=1),
             duration=ts[-1],
         )
 
-        
+    @staticmethod
+    def shorten_path(path, occupancy):
+        """Remove unnecessary turns while keeping every shortcut in known free space."""
+        sections = [path[:1]]
+        start = 0
+        while start < len(path) - 1:
+            end = start + 1
+            while end + 1 < len(path) and occupancy.segment_is_free(path[start], path[end + 1]):
+                end += 1
+            count = max(1, int(np.ceil(np.linalg.norm(path[end] - path[start]) / occupancy.resolution)))
+            sections.append(np.linspace(path[start], path[end], count + 1)[1:])
+            start = end
+        return np.concatenate(sections)
 
-        
+
+def main():
+    rclpy.init()
+    node = Navigator()
+    try:
+        rclpy.spin(node)
+    except KeyboardInterrupt:
+        pass
+    finally:
+        node.destroy_node()
+        rclpy.try_shutdown()
 
 
 if __name__ == "__main__":
-    rclpy.init()                # initialize ROS2 Client library
-    node = Navigator()          # create the node instance 
-    rclpy.spin(node)            # call ROS2 default scheduler
-    rclpy.shutdown()            # clean up after node exits
+    main()
 

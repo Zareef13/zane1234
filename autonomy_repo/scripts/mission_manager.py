@@ -2,17 +2,18 @@
 """Mission manager for the Saving Christmas demo.
 
 Turns detector output into robot behaviour:
-    stop sign   -> stop for 5.5 s, then ignore signs until the robot moved 1 m
+    stop sign   -> stop for 5.5 s, then drive on even if the sign stays visible
     person      -> stop until no person has been seen for 3 s
-    teddy bear  -> Rudolph found: stop for good and celebrate
+    teddy bear  -> record Rudolph and apply the configured celebration and finish rule
 
 The rules themselves live in mission_rules.py (plain Python, unit tested).
 This node only wires them to ROS:
 
     in:   /detector_class (String)       one message per frame with a target
           /state (TurtleBotState)        robot position, for the stop-sign re-arm
+          /exploration_complete (Bool)  reachable frontiers have been exhausted
     out:  /pause_navigation (Bool)       read by navigator.py and frontier_exploration.py
-          /mission_complete (Bool)       read by navigator.py (spin) and the explorer
+          /mission_complete (Bool)       read by navigator.py and the explorer
           /mission_state (String)        for debugging: ros2 topic echo /mission_state
           /mission_markers (MarkerArray) where each object was seen, for RViz
 
@@ -71,14 +72,16 @@ class MissionManager(Node):
         self.xy = None
         self.theta = 0.0
         self.markers = []
-        self._last_state = None
+        self.exploration_complete = False
 
         self.create_subscription(String, "/detector_class", self._on_detection, 10)
         self.create_subscription(TurtleBotState, "/state", self._on_state, 10)
+        self.create_subscription(Bool, "/exploration_complete", self._on_exploration, LATCHED)
 
         self.pause_pub = self.create_publisher(Bool, "/pause_navigation", LATCHED)
         self.done_pub = self.create_publisher(Bool, "/mission_complete", LATCHED)
-        self.state_pub = self.create_publisher(String, "/mission_state", 10)
+        self.rudolph_pub = self.create_publisher(Bool, "/rudolph_found", LATCHED)
+        self.state_pub = self.create_publisher(String, "/mission_state", LATCHED)
         self.marker_pub = self.create_publisher(MarkerArray, "/mission_markers", LATCHED)
 
         self.create_timer(0.1, self._tick)
@@ -120,9 +123,12 @@ class MissionManager(Node):
         self.xy = (msg.x, msg.y)
         self.theta = msg.theta
 
+    def _on_exploration(self, msg: Bool):
+        self.exploration_complete = msg.data
+
     # ------------------------------------------------------------------- loop
     def _tick(self):
-        events = self.rules.update(self._now(), self.xy)
+        events = self.rules.update(self._now(), self.xy, self.exploration_complete)
         for event in events:
             self._announce(event)
             if event in MARKER_STYLE:
@@ -137,13 +143,21 @@ class MissionManager(Node):
         elif event == "pedestrian":
             log.info("PEDESTRIAN: waiting until they have left")
         elif event == "resume":
-            log.info("Clear. Resuming exploration")
+            log.info("Traffic clear")
         elif event == "rudolph":
             print(BANNER, flush=True)
-            log.info("RUDOLPH FOUND. Mission complete")
+            log.info("Rudolph found")
+        elif event == "celebrate":
+            log.info("Rudolph dance")
+        elif event == "celebration_finished" and not self.rules.done:
+            log.info("Dance finished. Continuing exploration")
+        elif event == "complete":
+            log.info("Mission complete")
 
     def _publish_status(self):
         self.pause_pub.publish(Bool(data=self.rules.paused))
+        if self.rules.rudolph_found:
+            self.rudolph_pub.publish(Bool(data=True))
         if self.rules.done:
             self.done_pub.publish(Bool(data=True))
         self.state_pub.publish(String(data=self.rules.state))

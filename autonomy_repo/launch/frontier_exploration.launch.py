@@ -11,6 +11,8 @@ Switches:
     rviz:=false             don't open RViz
     state_publisher:=false  if something else already publishes /state
     mission:=false          exploration only, no detection handling
+    explore_after_rudolph:=true  wait for exploration to finish after the find
+    celebration_duration:=4.0    enable a short in-place dance
 """
 
 from launch import LaunchDescription
@@ -18,12 +20,16 @@ from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
 from launch.conditions import IfCondition
 from launch.substitutions import LaunchConfiguration, PathJoinSubstitution
 from launch_ros.actions import Node
+from launch_ros.parameter_descriptions import ParameterValue
 from launch_ros.substitutions import FindPackageShare
 
 
 def generate_launch_description():
     use_sim_time = LaunchConfiguration("use_sim_time")
     sim_time = {"use_sim_time": use_sim_time}
+    celebration = {
+        "celebration_duration": ParameterValue(LaunchConfiguration("celebration_duration"), value_type=float)
+    }
 
     return LaunchDescription(
         [
@@ -31,6 +37,10 @@ def generate_launch_description():
             DeclareLaunchArgument("rviz", default_value="true"),
             DeclareLaunchArgument("state_publisher", default_value="true"),
             DeclareLaunchArgument("mission", default_value="true"),
+            DeclareLaunchArgument("explore_after_rudolph", default_value="false"),
+            DeclareLaunchArgument("celebration_duration", default_value="0.0"),
+            DeclareLaunchArgument("lidar_guard", default_value="false"),
+            DeclareLaunchArgument("search_after_mapping", default_value="false"),
 
             IncludeLaunchDescription(
                 PathJoinSubstitution(
@@ -56,21 +66,27 @@ def generate_launch_description():
             Node(
                 executable="navigator.py",
                 package="autonomy_repo",
-                parameters=[sim_time],
+                parameters=[sim_time, celebration, {
+                    "lidar_guard": LaunchConfiguration("lidar_guard"),
+                }],
                 output="screen",
             ),
 
             Node(
                 executable="frontier_exploration.py",
                 package="autonomy_repo",
-                parameters=[sim_time],
+                parameters=[sim_time, {
+                    "search_after_mapping": LaunchConfiguration("search_after_mapping"),
+                }],
                 output="screen",
             ),
 
             Node(
                 executable="mission_manager.py",
                 package="autonomy_repo",
-                parameters=[sim_time],
+                parameters=[sim_time, celebration, {
+                    "explore_after_rudolph": LaunchConfiguration("explore_after_rudolph"),
+                }],
                 output="screen",
                 condition=IfCondition(LaunchConfiguration("mission")),
             ),
