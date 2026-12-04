@@ -106,7 +106,7 @@ def generate_launch_description():
             Node(
                 executable="dashboard.py",
                 package="autonomy_repo",
-                parameters=[{
+                parameters=[sim_time, {
                     "host": LaunchConfiguration("dashboard_host"),
                     "port": ParameterValue(LaunchConfiguration("dashboard_port"), value_type=int),
                 }],

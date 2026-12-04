@@ -31,16 +31,19 @@ from mission_rules import CELEBRATING, DONE, EXPLORING, PEDESTRIAN, STOP_SIGN
 
 MAX_EVENTS = 200
 TRAIL_STEP = 0.05   # m between stored path points
+CAMERA_NAMES = ("raw", "road", "mask", "detector")
 POSE_JUMP = 0.5     # m; a larger step between poses is a relocalisation, not driving
 
 
 class DashboardState:
     """Thread-safe mission summary. ROS callbacks write, web requests read."""
 
-    def __init__(self, stop_hold: float = 5.5, clock: Callable[[], float] = time.monotonic):
+    def __init__(self, stop_hold: float = 5.5, clock: Callable[[], float] = time.monotonic,
+                 wall_clock: Optional[Callable[[], float]] = None):
         self._lock = threading.Lock()
         self._new_frame = threading.Condition(self._lock)
         self.clock = clock
+        self.wall_clock = wall_clock or clock
         self.stop_hold = stop_hold
         self.session = secrets.token_hex(4)    # lets the page notice a restart
         self.created = clock()
@@ -65,12 +68,15 @@ class DashboardState:
         self._event_id = 0
         self.detection: Optional[Tuple[str, float]] = None
 
-        self.frame: Optional[bytes] = None
-        self.frame_type = "image/jpeg"
-        self.frame_id = 0
-        self.frame_times: deque = deque(maxlen=30)
-        self.demo_frame: Optional[str] = None  # set only by the --demo script
-        self.viewers = 0                       # open /stream connections
+        self.cameras = {name: {"frame": None, "type": "image/jpeg", "id": 0,
+                              "times": deque(maxlen=30), "viewers": 0, "requested": None,
+                              "stamp": None, "topic": "", "available": False}
+                        for name in CAMERA_NAMES}
+        self.telemetry = {}
+        self.map_image = None
+        self.map_info = None
+        self.map_version = 0
+        self.demo_frame: Optional[str] = None
 
     # ------------------------------------------------------------- inputs
     def set_mission_state(self, state: str) -> None:
@@ -155,40 +161,89 @@ class DashboardState:
         with self._lock:
             self.detection = (label.strip(), self.clock())
 
-    def set_frame(self, data: bytes, image_format: str = "jpeg") -> None:
+    def set_goal(self, x, y, theta):
+        # Exploration deliberately uses NaN for an unconstrained goal heading.
+        if not math.isfinite(x) or not math.isfinite(y):
+            return
+        self.set_telemetry("goal", [x, y, theta if math.isfinite(theta) else None], frame="map")
+
+    def set_frame(self, data: bytes, image_format: str = "jpeg", camera: str = "detector",
+                  stamp=None) -> None:
         with self._new_frame:
-            self.frame = bytes(data)
-            self.frame_type = "image/png" if "png" in image_format.lower() else "image/jpeg"
-            self.frame_id += 1
-            self.frame_times.append(self.clock())
+            stream = self.cameras[camera]
+            stream["frame"] = bytes(data)
+            stream["type"] = "image/png" if "png" in image_format.lower() else "image/jpeg"
+            stream["id"] += 1
+            stream["times"].append(self.wall_clock())
+            stream["stamp"] = stamp
             self._new_frame.notify_all()
 
-    # ------------------------------------------------------------ outputs
-    def wait_frame(self, after_id: int, timeout: float) -> Optional[Tuple[int, bytes, str]]:
-        """Return the next frame newer than `after_id`, or None after `timeout` s."""
-        with self._new_frame:
-            self._new_frame.wait_for(lambda: self.frame_id != after_id, timeout)
-            if self.frame is None or self.frame_id == after_id:
+    def configure_camera(self, camera, topic, available):
+        with self._lock:
+            self.cameras[camera].update(topic=topic, available=available)
+
+    def set_telemetry(self, name, data, stamp=None, frame=None):
+        # Reject invalid JSON numbers at the boundary, before they break the UI.
+        json.dumps(data, allow_nan=False)
+        with self._lock:
+            self.telemetry[name] = {"data": data, "stamp": stamp, "frame": frame,
+                                    "received": self.wall_clock()}
+
+    def set_map(self, image, info):
+        with self._lock:
+            self.map_version += 1
+            self.map_image = bytes(image)
+            self.map_info = dict(info, version=self.map_version, received=self.wall_clock())
+
+    def latest_map(self, version=None):
+        with self._lock:
+            if version is not None and version != self.map_version:
                 return None
-            return self.frame_id, self.frame, self.frame_type
+            return self.map_image
 
-    def add_viewer(self, change: int) -> None:
+    def request_camera(self, camera):
         with self._lock:
-            self.viewers += change
+            self.cameras[camera]["requested"] = self.wall_clock()
 
-    def viewer_count(self) -> int:
-        with self._lock:
-            return self.viewers
+    # ------------------------------------------------------------ outputs
+    def wait_frame(self, after_id: int, timeout: float, camera: str = "detector"):
+        with self._new_frame:
+            stream = self.cameras[camera]
+            self._new_frame.wait_for(lambda: stream["id"] != after_id, timeout)
+            if stream["frame"] is None or stream["id"] == after_id:
+                return None
+            return stream["id"], stream["frame"], stream["type"]
 
-    def latest_frame(self) -> Optional[Tuple[bytes, str]]:
+    def add_viewer(self, change: int, camera: str = "detector") -> None:
         with self._lock:
-            return (self.frame, self.frame_type) if self.frame is not None else None
+            self.cameras[camera]["viewers"] = max(0, self.cameras[camera]["viewers"]+change)
+
+    def viewer_count(self, camera: str = "detector") -> int:
+        with self._lock:
+            return self.cameras[camera]["viewers"]
+
+    def camera_wanted(self, camera, grace=5):
+        with self._lock:
+            stream = self.cameras[camera]
+            return stream["viewers"] > 0 or (stream["requested"] is not None
+                and self.wall_clock()-stream["requested"] < grace)
+
+    def latest_frame(self, camera: str = "detector"):
+        with self._lock:
+            stream = self.cameras[camera]
+            return (stream["frame"], stream["type"]) if stream["frame"] is not None else None
+
+    def _camera_status(self, stream):
+        times = list(stream["times"])
+        age = self.wall_clock()-times[-1] if times else None
+        fps = (len(times)-1)/(times[-1]-times[0]) if len(times)>1 and times[-1]>times[0] else 0
+        return {"frames": stream["id"], "fps": round(fps if age is not None and age < 3 else 0, 1),
+                "age": None if age is None else round(age, 2), "stamp": stream["stamp"],
+                "topic": stream["topic"], "available": stream["available"]}
 
     def snapshot(self, events_after: int = 0, trail_from: int = 0) -> Dict:
         with self._lock:
             now = self.clock()
-            frames = list(self.frame_times)
-            fps = (len(frames) - 1) / (frames[-1] - frames[0]) if len(frames) > 1 and frames[-1] > frames[0] else 0.0
             trail_from = max(0, min(trail_from, len(self.trail)))
             return {
                 "session": self.session,
@@ -207,11 +262,12 @@ class DashboardState:
                 "pose": None if self.pose is None else [round(v, 3) for v in self.pose],
                 "detection": None if self.detection is None else {
                     "label": self.detection[0], "age": round(now - self.detection[1], 2)},
-                "camera": {
-                    "frames": self.frame_id,
-                    "fps": round(fps, 1),
-                    "age": round(now - frames[-1], 2) if frames else None,
-                },
+                "camera": self._camera_status(self.cameras["detector"]),
+                "cameras": {name: self._camera_status(stream) for name, stream in self.cameras.items()},
+                "telemetry": {name: dict(data=record["data"], stamp=record["stamp"], frame=record["frame"],
+                    age=round(self.wall_clock()-record["received"], 2)) for name, record in self.telemetry.items()},
+                "map": None if self.map_info is None else dict(self.map_info,
+                    age=round(self.wall_clock()-self.map_info["received"], 2)),
                 "events": [e for e in self.events if e["id"] > events_after],
                 "trail": {"from": trail_from, "points": self.trail[trail_from:]},
                 "markers": list(self.markers),
@@ -281,6 +337,11 @@ class DashboardHandler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         url = urlsplit(self.path)
+        query = parse_qs(url.query)
+        camera = query.get("camera", ["detector"])[0]
+        if url.path in ("/frame", "/stream") and camera not in CAMERA_NAMES:
+            self._send(400, b"Unknown camera", "text/plain")
+            return
         try:
             if url.path in ("/", "/index.html"):
                 self._send(200, self.server.page.read_bytes(), "text/html; charset=utf-8")
@@ -292,13 +353,17 @@ class DashboardHandler(BaseHTTPRequestHandler):
                 )
                 self._send(200, json.dumps(status).encode(), "application/json")
             elif url.path == "/frame":
-                latest = self.server.state.latest_frame()
+                self.server.state.request_camera(camera)
+                latest = self.server.state.latest_frame(camera)
                 if latest is None:
                     self._send(503, b"No camera frames yet", "text/plain")
                 else:
                     self._send(200, latest[0], latest[1])
             elif url.path == "/stream":
-                self._stream()
+                self._stream(camera)
+            elif url.path == "/map.png":
+                data = self.server.state.latest_map(_int(query, "v") if "v" in query else None)
+                self._send(200 if data else 503, data or b"No map yet", "image/png" if data else "text/plain")
             elif url.path == "/favicon.ico":
                 self._send(204, b"", "image/x-icon")
             else:
@@ -314,25 +379,30 @@ class DashboardHandler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
-    def _stream(self) -> None:
+    def _stream(self, camera="detector") -> None:
         self.send_response(200)
         self.send_header("Content-Type", "multipart/x-mixed-replace; boundary=frame")
         self.send_header("Cache-Control", "no-store")
         self.end_headers()
         state = self.server.state
-        state.add_viewer(1)
+        state.add_viewer(1, camera)
         try:
             last = 0
             while not self.server.stopping and state is self.server.state:
-                frame = state.wait_frame(last, timeout=1.0)
+                frame = state.wait_frame(last, timeout=1.0, camera=camera)
                 if frame is None:
+                    import select
+                    import socket
+                    if select.select([self.connection], [], [], 0)[0]:
+                        if not self.connection.recv(1, socket.MSG_PEEK):
+                            break
                     continue
                 last, data, content_type = frame
                 header = f"--frame\r\nContent-Type: {content_type}\r\nContent-Length: {len(data)}\r\n\r\n"
                 self.wfile.write(header.encode() + data + b"\r\n")
                 self.wfile.flush()
         finally:
-            state.add_viewer(-1)
+            state.add_viewer(-1, camera)
 
 
 def _int(query: Dict[str, List[str]], name: str) -> int:

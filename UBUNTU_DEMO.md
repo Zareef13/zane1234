@@ -151,6 +151,41 @@ ros2 run autonomy_repo road_marking_detector.py --ros-args -p use_sim_time:=fals
 
 Use `ROS_LOCALHOST_ONLY=0` when viewing from another machine and the assigned robot domain, rather than simulation domain 93. Do not start Gazebo's camera bridge alongside the real camera. Images use reliable delivery with a depth of one to recover dropped large messages observed in this VM. If the hardware camera publisher is configured best-effort, set `-p best_effort_camera:=true`. This node publishes observations only and never publishes `/cmd_vel`. Match the physical camera mounting/intrinsics and validate detections on real road images before adding lane steering.
 
+## Live website with camera and navigation data
+
+The dashboard from commit `3c96393` is merged with the updated arena and camera work. There was one conflicted file, `autonomy_repo/CMakeLists.txt`; both sets of install entries were retained.
+
+After building the merged package, start this in **Terminal 1**:
+
+```bash
+cd ~/autonomy_ws
+source /opt/ros/humble/setup.bash
+colcon build --packages-up-to autonomy_repo asl_tb3_sim --symlink-install
+source install/local_setup.bash
+export ROS_DOMAIN_ID=93 ROS_LOCALHOST_ONLY=1
+export IGN_PARTITION=saving_christmas_sim GZ_PARTITION=saving_christmas_sim
+unset DISABLE_GUI
+INSIDE_VM=1 ros2 launch autonomy_repo demo_sim.launch.py \
+  course:=demo_arena road_vision:=true traffic_course:=true \
+  dashboard:=true rviz:=true explore_after_rudolph:=false
+```
+
+Open **http://localhost:8080** in your browser. [Live Gazebo desktop screenshot](docs/dashboard_live.png) · [Mobile layout](docs/dashboard_mobile.png). No second ROS process is needed for the website. Choose Raw camera, Road highlights or Paint mask from the camera selector. The optional Object detector view expects `/detector_image/compressed` from the physical robot detector; the scripted simulation's class detections do not create camera bounding boxes.
+
+Below the camera, the page shows the SLAM map, driven trail, planned and smoothed routes, current exploration goal, enclosed-unknown overlays, lidar, commanded and odometry velocities, road detection counts and crossing candidates. Open **Sources, timestamps and full observation data** for calibration, IMU, transforms, battery if published, and message age. **Download current data** saves the current JSON snapshot. Unavailable sources remain labeled unavailable; camera images are not fabricated. White road candidates and crossings still have the perception limitations described above.
+
+For another laptop on the same network, add `dashboard_host:=0.0.0.0` and open `http://<Ubuntu-IP>:8080` there. The browser uses HTTP, so it does not need ROS or the ROS domain settings. `dashboard_port:=8081` selects a different port in both simulator and hardware launch files.
+
+In **Terminal 2**, you can verify the live website and save its camera views:
+
+```bash
+cd ~/autonomy_ws
+python3 src/zane1234/autonomy_repo/test/check_dashboard.py \
+  --url http://127.0.0.1:8080 --timeout 90
+```
+
+The check reads data only and expects the camera-enabled simulator, exploration and dashboard from Terminal 1. It waits for map/route/sensor data, checks each of the three simulated image views, and saves a JSON snapshot and camera JPEGs in `/tmp/dashboard-check`. It does not validate mission completion or physical driving safety. Use `Ctrl+C` in Terminal 1 to stop the launch. The dashboard never publishes `/cmd_vel` or navigation goals.
+
 ## Run the scripted rehearsal
 
 Use the same terminal setup as above. Start a fresh run in **Terminal 1** with scripted detections and the two windows visible.

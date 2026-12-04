@@ -132,6 +132,53 @@ def test_camera_fps(board, clock):
     assert camera["frames"] == 11 and camera["fps"] == 5.0
 
 
+def test_named_cameras_are_independent_and_stale_fps_drops(board, clock):
+    board.set_frame(b"raw image", camera="raw", stamp=1.25)
+    clock.now += .25
+    board.set_frame(b"raw next", camera="raw", stamp=1.5)
+    board.set_frame(b"road image", camera="road")
+    assert board.latest_frame("raw")[0] == b"raw next"
+    assert board.latest_frame("road")[0] == b"road image"
+    assert board.latest_frame("mask") is None
+    assert board.snapshot()["cameras"]["raw"]["fps"] == 4
+    clock.now += 4
+    assert board.snapshot()["cameras"]["raw"]["fps"] == 0
+    assert board.snapshot()["cameras"]["raw"]["stamp"] == 1.5
+
+
+def test_freshness_uses_wall_time_when_simulation_pauses(clock):
+    wall = FakeClock()
+    state = DashboardState(clock=clock, wall_clock=wall)
+    state.set_pose(0, 0, 0)
+    state.set_mission_state("stop_sign")
+    state.set_frame(b"image", camera="raw")
+    state.set_telemetry("velocity", {"linear": [0, 0, 0]})
+    wall.now += 10
+    snap = state.snapshot()
+    assert snap["stop_seconds"] == 0
+    assert snap["cameras"]["raw"]["age"] == 10
+    assert snap["telemetry"]["velocity"]["age"] == 10
+
+
+def test_camera_demand_and_json_validation(board, clock):
+    assert not board.camera_wanted("road")
+    board.request_camera("road")
+    assert board.camera_wanted("road")
+    assert not board.camera_wanted("raw")
+    clock.now += 6
+    assert not board.camera_wanted("road")
+    with pytest.raises(ValueError):
+        board.set_telemetry("scan", {"range": float("inf")})
+
+
+def test_unconstrained_goal_heading_is_valid_json(board):
+    board.set_goal(1.2, 3.4, float("nan"))
+    data = json.loads(json.dumps(board.snapshot(), allow_nan=False))
+    assert data["telemetry"]["goal"]["data"] == [1.2, 3.4, None]
+    board.set_goal(float("nan"), 2, 0)
+    assert board.snapshot()["telemetry"]["goal"]["data"] == [1.2, 3.4, None]
+
+
 # ------------------------------------------------------------------- HTTP
 @pytest.fixture
 def served(tmp_path):
@@ -170,3 +217,41 @@ def test_frame_and_stream(served):
     assert b"Content-Type: image/jpeg" in chunk
     with urllib.request.urlopen(base + "/frame") as response:
         assert response.read() == jpeg
+
+
+def test_named_frame_and_versioned_map_endpoints(served):
+    state, base = served
+    state.set_frame(b"raw", camera="raw")
+    state.set_frame(b"road", camera="road")
+    for camera in ("raw", "road"):
+        with urllib.request.urlopen(base+"/frame?camera="+camera) as response:
+            assert response.read() == camera.encode()
+    with pytest.raises(urllib.error.HTTPError) as invalid:
+        urllib.request.urlopen(base+"/stream?camera=unknown")
+    assert invalid.value.code == 400
+    state.set_map(b"png1", {"width": 2})
+    with urllib.request.urlopen(base+"/map.png?v=1") as response:
+        assert response.read() == b"png1"
+    state.set_map(b"png2", {"width": 3})
+    with pytest.raises(urllib.error.HTTPError):
+        urllib.request.urlopen(base+"/map.png?v=1")
+    with urllib.request.urlopen(base+"/map.png?v=2") as response:
+        assert response.read() == b"png2"
+
+
+def test_empty_stream_disconnect_releases_viewer(served):
+    import socket
+    import time
+    from urllib.parse import urlsplit
+    state, base = served
+    address = urlsplit(base)
+    connection = socket.create_connection((address.hostname, address.port))
+    connection.sendall(b"GET /stream?camera=mask HTTP/1.0\r\n\r\n")
+    connection.recv(4096)
+    connection.close()
+    end = time.monotonic()+3
+    while time.monotonic() < end:
+        time.sleep(.1)
+        if state.viewer_count("mask") == 0:
+            break
+    assert state.viewer_count("mask") == 0

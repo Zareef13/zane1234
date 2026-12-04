@@ -190,31 +190,28 @@ ros2 topic echo /mission_state                             # exploring / stop_si
 
 Float parameters need a decimal point (`4.0`, not `4`).
 
-### Live web dashboard (extra credit)
+### Live web dashboard
 
-`dashboard.py` serves a page with the robot's camera view (the detector's
-boxes included), the current mission state with a stop-sign countdown, stops
-obeyed, pedestrian waits, distance driven, the path with each find marked, and
-a log of events. A voice button makes the browser read each event aloud. The
-node only listens and publishes nothing, so the mission runs the same with or
-without it. It needs only Python and ROS, nothing to install.
+The dashboard is read-only: it subscribes to ROS data and never publishes driving commands. It shows mission status, event history and timings, distance, raw camera, road highlights, paint mask, optional object-detector camera, the live SLAM occupancy map, planned/smoothed routes, exploration overlays, goal, lidar, commanded/odometry motion, and road observations. Calibration, IMU, transforms, optional battery data, source timestamps and freshness are available in the expanded data panel and JSON download.
+
+For the photo arena with real rendered camera images:
 
 ```bash
-# Add dashboard:=true to the usual autonomy launch, then open http://localhost:8080
-ros2 launch autonomy_repo frontier_exploration.launch.py use_sim_time:=false rviz:=false dashboard:=true
+ros2 launch autonomy_repo demo_sim.launch.py course:=demo_arena \
+  road_vision:=true traffic_course:=true dashboard:=true rviz:=true
 ```
 
-Click the Voice button once; browsers block sound until someone clicks the page.
-Add `dashboard_host:=0.0.0.0` to let other computers on the network open it,
-and `dashboard_port:=8081` if 8080 is taken. The camera comes from
-`/detector_image/compressed`, published by the robot's camera launch, and the
-node only pulls it over Wi-Fi while a page is open.
+Open **http://localhost:8080** and use **Camera view** to switch between Raw camera, Road highlights, Paint mask and Object detector. The object-detector image and battery are normally unavailable in this simulation; they are displayed only when their real topics exist. No fake camera publisher is needed.
 
-Preview without ROS on any computer with Python 3:
-`python3 autonomy_repo/scripts/dashboard_server.py --demo`, then open
-http://localhost:8080. In Gazebo, which has no camera, add `dashboard:=true` to
-`demo_sim.launch.py` and run `python3 src/zane1234/autonomy_repo/test/fake_camera.py`
-in another sourced terminal for sample camera frames.
+For hardware, add `dashboard:=true` to `frontier_exploration.launch.py use_sim_time:=false`. The existing camera bringup supplies `/image` and `/detector_image/compressed`. Start `road_marking_detector.py` separately for the road views. Topic parameters on `dashboard.py` are `raw_image_topic`, `road_image_topic`, `mask_image_topic`, and `image_topic` (object detector). Set `best_effort_camera:=true` if the raw image publisher uses best-effort QoS.
+
+Add `dashboard_host:=0.0.0.0` to either launch to view it from another computer at `http://<Ubuntu-IP>:8080`; use `dashboard_port:=8081` if the port is occupied. Streams subscribe only when viewed and stop after the viewer leaves. The webpage works without an external font service. Voice remains optional and requires a click.
+
+Mission timers use ROS time, so Gazebo holds are measured in simulated seconds. Freshness and camera FPS use wall time. The map is the live SLAM result; the known arena model is not substituted for it. The canvas respects the map origin, resolution and orientation. The lidar panel stays in its sensor frame. Routes are the last published plans, and absent data is shown as waiting/unavailable.
+
+HTTP endpoints: `/status` (mission, telemetry and metadata), `/map.png?v=<version>` (occupancy image), and `/stream?camera=raw|road|mask|detector` or `/frame?camera=...` for camera images. The display downsamples long routes, lidar scans and large exploration overlays; it is a monitor, not a lossless ROS recorder.
+
+Preview without ROS using `python3 autonomy_repo/scripts/dashboard_server.py --demo`. This is explicitly labeled scripted replay with illustrative frames. For the live simulator and verification commands see [UBUNTU_DEMO.md](UBUNTU_DEMO.md#live-website-with-camera-and-navigation-data).
 
 ### Tests
 
