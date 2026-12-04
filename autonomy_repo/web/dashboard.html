@@ -421,7 +421,7 @@ $("camImg").addEventListener("error", () => { if (!REPLAY) setTimeout(() => $("c
 async function pollLive() {
   try {
     const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 2000);
-    const r = await fetch(`/status?events_after=${ui.lastEvent}&trail_from=${ui.trail.length}`, {cache: "no-store", signal: ctl.signal});
+    const r = await fetch(`/status?session=${encodeURIComponent(ui.session||"")}&events_after=${ui.lastEvent}&trail_from=${ui.trail.length}`, {cache: "no-store", signal: ctl.signal});
     clearTimeout(timer);
     if (!r.ok) throw new Error(r.status);
     apply(await r.json()); setLink(true, "Live");

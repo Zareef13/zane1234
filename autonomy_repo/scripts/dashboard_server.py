@@ -47,6 +47,7 @@ class DashboardState:
         self.stop_hold = stop_hold
         self.session = secrets.token_hex(4)    # lets the page notice a restart
         self.created = clock()
+        self._last_clock = self.created
         self.mission_started: Optional[float] = None
         self.mission_ended: Optional[float] = None
 
@@ -78,10 +79,49 @@ class DashboardState:
         self.map_version = 0
         self.demo_frame: Optional[str] = None
 
+    def _reset_run_locked(self, now):
+        """Discard run data without interrupting connected camera viewers."""
+        self.session = secrets.token_hex(4)
+        self.created = self._last_clock = self.state_since = now
+        self.mission_started = self.mission_ended = None
+        self.state = None
+        self.stop_started = self.pedestrian_started = None
+        self.stop_holds = []
+        self.pedestrian_waits = []
+        self.rudolph_found = self.exploration_complete = self.mission_complete = False
+        self.pose = None
+        self.distance = 0.0
+        self.trail = []
+        self.markers = []
+        self.events = []
+        self._event_id = 0
+        self.detection = None
+        self.telemetry.clear()
+        self.map_image = self.map_info = None
+        self.demo_frame = None
+        for stream in self.cameras.values():
+            stream['frame'] = stream['stamp'] = None
+            stream['times'].clear()
+
+    def _check_clock_locked(self):
+        now = self.clock()
+        if now < self._last_clock - .5:
+            self._reset_run_locked(now)
+        self._last_clock = now
+        return now
+
+    def check_clock(self):
+        with self._lock:
+            self._check_clock_locked()
+            return self.session
+
     # ------------------------------------------------------------- inputs
     def set_mission_state(self, state: str) -> None:
         state = state.strip().lower()
         with self._lock:
+            now = self._check_clock_locked()
+            if state == EXPLORING and (self.state == DONE or self.mission_complete):
+                self._reset_run_locked(now)
             if state == self.state:
                 return
             now = self.clock()
@@ -124,6 +164,7 @@ class DashboardState:
 
     def set_rudolph_found(self, found: bool) -> None:
         with self._lock:
+            self._check_clock_locked()
             if found and not self.rudolph_found:
                 self.rudolph_found = True
                 self._event(self.clock(), "rudolph", "Rudolph found.",
@@ -131,6 +172,7 @@ class DashboardState:
 
     def set_exploration_complete(self, complete: bool) -> None:
         with self._lock:
+            self._check_clock_locked()
             if complete and not self.exploration_complete:
                 self._event(self.clock(), "exploration",
                             "Exploration complete. No reachable frontiers left.",
@@ -139,13 +181,14 @@ class DashboardState:
 
     def set_mission_complete(self, complete: bool) -> None:
         with self._lock:
+            self._check_clock_locked()
             if complete and not self.mission_complete:
                 self.mission_complete = True
                 self.mission_ended = self.mission_ended or self.clock()
 
     def set_pose(self, x: float, y: float, theta: float) -> None:
         with self._lock:
-            now = self.clock()
+            now = self._check_clock_locked()
             if self.mission_started is None:
                 self.mission_started = now
             if self.pose is not None and self.mission_ended is None:
@@ -159,6 +202,7 @@ class DashboardState:
 
     def note_detection(self, label: str) -> None:
         with self._lock:
+            self._check_clock_locked()
             self.detection = (label.strip(), self.clock())
 
     def set_goal(self, x, y, theta):
@@ -186,11 +230,13 @@ class DashboardState:
         # Reject invalid JSON numbers at the boundary, before they break the UI.
         json.dumps(data, allow_nan=False)
         with self._lock:
+            self._check_clock_locked()
             self.telemetry[name] = {"data": data, "stamp": stamp, "frame": frame,
                                     "received": self.wall_clock()}
 
     def set_map(self, image, info):
         with self._lock:
+            self._check_clock_locked()
             self.map_version += 1
             self.map_image = bytes(image)
             self.map_info = dict(info, version=self.map_version, received=self.wall_clock())
@@ -241,9 +287,11 @@ class DashboardState:
                 "age": None if age is None else round(age, 2), "stamp": stream["stamp"],
                 "topic": stream["topic"], "available": stream["available"]}
 
-    def snapshot(self, events_after: int = 0, trail_from: int = 0) -> Dict:
+    def snapshot(self, events_after: int = 0, trail_from: int = 0, session=None) -> Dict:
         with self._lock:
-            now = self.clock()
+            now = self._check_clock_locked()
+            if session is not None and session != self.session:
+                events_after = trail_from = 0
             trail_from = max(0, min(trail_from, len(self.trail)))
             return {
                 "session": self.session,
@@ -350,6 +398,7 @@ class DashboardHandler(BaseHTTPRequestHandler):
                 status = self.server.state.snapshot(
                     events_after=_int(query, "events_after"),
                     trail_from=_int(query, "trail_from"),
+                    session=query.get("session", [None])[0],
                 )
                 self._send(200, json.dumps(status).encode(), "application/json")
             elif url.path == "/frame":

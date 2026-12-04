@@ -72,7 +72,7 @@ class Dashboard(Node):
         self.road_free_space = None
         self.road_map_frame = "map"
         self.road_status = "Waiting for calibrated camera observations"
-        self.last_road_clock = None
+        self.road_session = board.session
         self.road_projection_config = None
         self.camera_topics = {key: self.get_parameter(param).value for key, param in (
             ("raw", "raw_image_topic"), ("road", "road_image_topic"),
@@ -161,6 +161,7 @@ class Dashboard(Node):
                 "k": list(msg.k), "d": list(msg.d), "distortion_model": msg.distortion_model}, msg)
 
     def on_road(self, msg):
+        self.sync_run()
         try:
             observation = json.loads(msg.data)
             self.board.set_telemetry("road", observation)
@@ -189,6 +190,7 @@ class Dashboard(Node):
         self.record(key, points, msg)
 
     def on_map(self, msg):
+        self.sync_run()
         if not self.due("map", 1) or not msg.info.width or not msg.info.height:
             return
         grid = np.array(msg.data, dtype=np.int16).reshape(msg.info.height, msg.info.width)
@@ -220,6 +222,7 @@ class Dashboard(Node):
             for m in msg.markers])
 
     def on_tf(self, msg, static=False):
+        self.sync_run()
         for transform in msg.transforms:
             if static:
                 self.road_static_transforms[transform.child_frame_id] = transform
@@ -236,15 +239,26 @@ class Dashboard(Node):
         msg = self.tf_buffer.lookup_transform(target, source, at)
         return transform_matrix(vector(msg.transform.translation), quaternion(msg.transform.rotation))
 
+    def sync_run(self):
+        session = self.board.check_clock()
+        if session == self.road_session:
+            return
+        self.road_session = session
+        self.road_evidence.clear()
+        self.road_pending.clear()
+        self.road_free_space = None
+        self.last_updates.clear()
+        self.transforms.clear()
+        # Humble's Buffer does not automatically clear on a /clock rewind.
+        # Old future-dated samples otherwise reject the new run's odometry.
+        self.tf_buffer.clear()
+        for transform in self.road_static_transforms.values():
+            self.tf_buffer.set_transform_static(transform, "dashboard")
+        self.road_status = "New run; waiting for map and camera observations"
+
     def update_road_map(self):
+        self.sync_run()
         now = self.get_clock().now().nanoseconds*1e-9
-        if self.last_road_clock is not None and now < self.last_road_clock-.5:
-            self.road_evidence.clear()
-            self.road_pending.clear()
-            for transform in self.road_static_transforms.values():
-                self.tf_buffer.set_transform_static(transform, "dashboard")
-            self.road_status = "Simulation reset; starting a new road layer"
-        self.last_road_clock = now
         try:
             if self.road_calibration is None:
                 raise ProjectionUnavailable("Waiting for camera calibration")
@@ -283,8 +297,9 @@ class Dashboard(Node):
                 at = Time(nanoseconds=round(image_stamp*1e9), clock_type=ClockType.ROS_TIME)
                 try:
                     camera_to_odom = self.road_transform("odom", frame, at)
-                except TransformException:
+                except TransformException as error:
                     self.road_status = "Waiting for the camera transform at image time"
+                    self.get_logger().warning(f"Road projection: {error}", throttle_duration_sec=10)
                     break
                 self.road_pending.popleft()
                 groups = {}

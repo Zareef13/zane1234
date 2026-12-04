@@ -255,3 +255,58 @@ def test_empty_stream_disconnect_releases_viewer(served):
         if state.viewer_count("mask") == 0:
             break
     assert state.viewer_count("mask") == 0
+
+
+def test_clock_rewind_clears_previous_run_and_old_incremental_cursors(board, clock):
+    clock.now += 10
+    board.set_pose(1, 0, 0)
+    board.set_rudolph_found(True)
+    board.set_mission_state('done')
+    board.set_map(b'old map', {'width': 1})
+    board.set_telemetry('road_map', {'cells': [[1, 2]]})
+    board.set_frame(b'old frame', camera='raw')
+    board.add_viewer(1, 'raw')
+    old = board.snapshot()
+    clock.now = 1
+    board.set_pose(0, 0, 0)
+    board.set_mission_state('exploring')
+    new = board.snapshot(events_after=999, trail_from=999, session=old['session'])
+    assert new['session'] != old['session']
+    assert new['trail'] == {'from': 0, 'points': [(0, 0)]}
+    assert len(new['events']) == 1
+    assert new['distance_m'] == 0 and new['elapsed'] == 0
+    assert not new['mission_complete'] and not new['rudolph_found']
+    assert not new['markers'] and not new['telemetry'] and new['map'] is None
+    assert board.latest_frame('raw') is None
+    assert board.viewer_count('raw') == 1
+
+
+def test_new_mission_after_done_resets_without_clock_rewind(board, clock):
+    board.set_pose(1, 0, 0)
+    board.set_mission_state('done')
+    previous = board.snapshot()['session']
+    clock.now += 20
+    board.set_mission_state('exploring')
+    new = board.snapshot()
+    assert new['session'] != previous
+    assert new['trail']['points'] == []
+    assert not new['mission_complete'] and new['distance_m'] == 0
+
+
+def test_pause_resume_does_not_reset_current_run(board, clock):
+    previous = board.snapshot()['session']
+    board.set_pose(.2, 0, 0)
+    board.set_mission_state('pedestrian')
+    clock.now += 5
+    board.set_mission_state('exploring')
+    new = board.snapshot()
+    assert new['session'] == previous
+    assert new['distance_m'] == .2
+    assert new['pedestrian_waits'] == [5]
+
+
+def test_snapshot_detects_rewind_before_new_sensor_messages(board, clock):
+    previous = board.snapshot()['session']
+    clock.now = 0
+    assert board.snapshot()['session'] != previous
+    assert board.snapshot()['trail']['points'] == []
