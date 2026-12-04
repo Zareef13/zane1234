@@ -1,0 +1,1377 @@
+{
+  "torch": "2.5.1",
+  "torchvision": "0.20.1",
+  "weights": "https://download.pytorch.org/models/ssdlite320_mobilenet_v3_large_coco-a79551df.pth",
+  "threshold": 0.5,
+  "matching_iou": 0.3,
+  "limits": "Synthetic perturbations of two images; not real-world recall, metric distance, or physical viewpoint calibration. Cleaned sample uses inpainting. Occlusion fraction is bounding-box width. Gray warp borders are artificial.",
+  "cases": [
+    {
+      "source": "sample_cleaned",
+      "variant": "baseline",
+      "positive": true,
+      "expected_box": [
+        411,
+        144,
+        531,
+        260
+      ],
+      "sign_width_pixels": 120,
+      "score": 0.99907386302948,
+      "any_stop_score": 0.99907386302948,
+      "accepted": true,
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.705
+    },
+    {
+      "source": "sample_cleaned",
+      "variant": "scale_0.75",
+      "positive": true,
+      "expected_box": [
+        388.25,
+        168.0,
+        478.25,
+        255.0
+      ],
+      "sign_width_pixels": 90.0,
+      "score": 0.9884204864501953,
+      "any_stop_score": 0.9884204864501953,
+      "accepted": true,
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.442
+    },
+    {
+      "source": "sample_cleaned",
+      "variant": "scale_0.5",
+      "positive": true,
+      "expected_box": [
+        365.5,
+        192.0,
+        425.5,
+        250.0
+      ],
+      "sign_width_pixels": 60.0,
+      "score": 0.1332198977470398,
+      "any_stop_score": 0.1332198977470398,
+      "accepted": false,
+      "threshold_sweep": {
+        "0.3": false,
+        "0.5": false,
+        "0.7": false
+      },
+      "seconds": 1.764
+    },
+    {
+      "source": "sample_cleaned",
+      "variant": "scale_0.35",
+      "positive": true,
+      "expected_box": [
+        351.8500061035156,
+        206.39999389648438,
+        393.8500061035156,
+        247.0
+      ],
+      "sign_width_pixels": 42.0,
+      "score": 0.044442035257816315,
+      "any_stop_score": 0.07205112278461456,
+      "accepted": false,
+      "threshold_sweep": {
+        "0.3": false,
+        "0.5": false,
+        "0.7": false
+      },
+      "seconds": 1.213
+    },
+    {
+      "source": "sample_cleaned",
+      "variant": "scale_0.25",
+      "positive": true,
+      "expected_box": [
+        342.75,
+        216.0,
+        372.75,
+        245.0
+      ],
+      "sign_width_pixels": 30.0,
+      "score": 0.0,
+      "any_stop_score": 0.012289006263017654,
+      "accepted": false,
+      "threshold_sweep": {
+        "0.3": false,
+        "0.5": false,
+        "0.7": false
+      },
+      "seconds": 1.606
+    },
+    {
+      "source": "sample_cleaned",
+      "variant": "scale_0.15",
+      "positive": true,
+      "expected_box": [
+        333.6499938964844,
+        225.60000610351562,
+        351.6499938964844,
+        243.0
+      ],
+      "sign_width_pixels": 18.0,
+      "score": 0.0,
+      "any_stop_score": 0.0,
+      "accepted": false,
+      "threshold_sweep": {
+        "0.3": false,
+        "0.5": false,
+        "0.7": false
+      },
+      "seconds": 1.391
+    },
+    {
+      "source": "sample_cleaned",
+      "variant": "tilt_-30",
+      "positive": true,
+      "expected_box": [
+        388.8083190917969,
+        202.36155700683594,
+        550.7313842773438,
+        362.82049560546875
+      ],
+      "sign_width_pixels": 161.9,
+      "score": 0.9974285960197449,
+      "any_stop_score": 0.9974285960197449,
+      "accepted": true,
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.335
+    },
+    {
+      "source": "sample_cleaned",
+      "variant": "tilt_-15",
+      "positive": true,
+      "expected_box": [
+        402.7228698730469,
+        170.8236541748047,
+        548.656982421875,
+        313.9293212890625
+      ],
+      "sign_width_pixels": 145.9,
+      "score": 0.9983774423599243,
+      "any_stop_score": 0.9983774423599243,
+      "accepted": true,
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.729
+    },
+    {
+      "source": "sample_cleaned",
+      "variant": "tilt_+15",
+      "positive": true,
+      "expected_box": [
+        383.0526123046875,
+        92.6603012084961,
+        528.9867553710938,
+        235.76597595214844
+      ],
+      "sign_width_pixels": 145.9,
+      "score": 0.9989401698112488,
+      "any_stop_score": 0.9989401698112488,
+      "accepted": true,
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.664
+    },
+    {
+      "source": "sample_cleaned",
+      "variant": "tilt_+30",
+      "positive": true,
+      "expected_box": [
+        350.8083190917969,
+        51.3615608215332,
+        512.7313842773438,
+        211.8205108642578
+      ],
+      "sign_width_pixels": 161.9,
+      "score": 0.9942481517791748,
+      "any_stop_score": 0.9942481517791748,
+      "accepted": true,
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.602
+    },
+    {
+      "source": "sample_cleaned",
+      "variant": "perspective_0.15",
+      "positive": true,
+      "expected_box": [
+        369.1636962890625,
+        153.77198791503906,
+        463.182861328125,
+        257.96417236328125
+      ],
+      "sign_width_pixels": 94.0,
+      "score": 0.9971634745597839,
+      "any_stop_score": 0.9971634745597839,
+      "accepted": true,
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.599
+    },
+    {
+      "source": "sample_cleaned",
+      "variant": "perspective_0.3",
+      "positive": true,
+      "expected_box": [
+        322.2965087890625,
+        164.71905517578125,
+        391.7141418457031,
+        255.68353271484375
+      ],
+      "sign_width_pixels": 69.4,
+      "score": 0.611321747303009,
+      "any_stop_score": 0.611321747303009,
+      "accepted": true,
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": false
+      },
+      "seconds": 1.644
+    },
+    {
+      "source": "sample_cleaned",
+      "variant": "perspective_0.45",
+      "positive": true,
+      "expected_box": [
+        269.43292236328125,
+        177.0667724609375,
+        316.29071044921875,
+        253.111083984375
+      ],
+      "sign_width_pixels": 46.9,
+      "score": 0.09523766487836838,
+      "any_stop_score": 0.09523766487836838,
+      "accepted": false,
+      "threshold_sweep": {
+        "0.3": false,
+        "0.5": false,
+        "0.7": false
+      },
+      "seconds": 1.354
+    },
+    {
+      "source": "sample_cleaned",
+      "variant": "occlude_left_0.1",
+      "positive": true,
+      "expected_box": [
+        411,
+        144,
+        531,
+        260
+      ],
+      "sign_width_pixels": 120,
+      "score": 0.9993409514427185,
+      "any_stop_score": 0.9993409514427185,
+      "accepted": true,
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.305
+    },
+    {
+      "source": "sample_cleaned",
+      "variant": "occlude_left_0.25",
+      "positive": true,
+      "expected_box": [
+        411,
+        144,
+        531,
+        260
+      ],
+      "sign_width_pixels": 120,
+      "score": 0.9747263193130493,
+      "any_stop_score": 0.9747263193130493,
+      "accepted": true,
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.578
+    },
+    {
+      "source": "sample_cleaned",
+      "variant": "occlude_left_0.4",
+      "positive": true,
+      "expected_box": [
+        411,
+        144,
+        531,
+        260
+      ],
+      "sign_width_pixels": 120,
+      "score": 0.9235289096832275,
+      "any_stop_score": 0.9235289096832275,
+      "accepted": true,
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.325
+    },
+    {
+      "source": "sample_cleaned",
+      "variant": "occlude_right_0.1",
+      "positive": true,
+      "expected_box": [
+        411,
+        144,
+        531,
+        260
+      ],
+      "sign_width_pixels": 120,
+      "score": 0.9987817406654358,
+      "any_stop_score": 0.9987817406654358,
+      "accepted": true,
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.832
+    },
+    {
+      "source": "sample_cleaned",
+      "variant": "occlude_right_0.25",
+      "positive": true,
+      "expected_box": [
+        411,
+        144,
+        531,
+        260
+      ],
+      "sign_width_pixels": 120,
+      "score": 0.9940322041511536,
+      "any_stop_score": 0.9940322041511536,
+      "accepted": true,
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.814
+    },
+    {
+      "source": "sample_cleaned",
+      "variant": "occlude_right_0.4",
+      "positive": true,
+      "expected_box": [
+        411,
+        144,
+        531,
+        260
+      ],
+      "sign_width_pixels": 120,
+      "score": 0.9060854315757751,
+      "any_stop_score": 0.9060854315757751,
+      "accepted": true,
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.82
+    },
+    {
+      "source": "sample_cleaned",
+      "variant": "blur_0.8",
+      "positive": true,
+      "expected_box": [
+        411,
+        144,
+        531,
+        260
+      ],
+      "sign_width_pixels": 120,
+      "score": 0.9990547299385071,
+      "any_stop_score": 0.9990547299385071,
+      "accepted": true,
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.262
+    },
+    {
+      "source": "sample_cleaned",
+      "variant": "blur_1.5",
+      "positive": true,
+      "expected_box": [
+        411,
+        144,
+        531,
+        260
+      ],
+      "sign_width_pixels": 120,
+      "score": 0.999022364616394,
+      "any_stop_score": 0.999022364616394,
+      "accepted": true,
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.388
+    },
+    {
+      "source": "sample_cleaned",
+      "variant": "blur_2.5",
+      "positive": true,
+      "expected_box": [
+        411,
+        144,
+        531,
+        260
+      ],
+      "sign_width_pixels": 120,
+      "score": 0.9982876181602478,
+      "any_stop_score": 0.9982876181602478,
+      "accepted": true,
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.384
+    },
+    {
+      "source": "sample_cleaned",
+      "variant": "brightness_0.5",
+      "positive": true,
+      "expected_box": [
+        411,
+        144,
+        531,
+        260
+      ],
+      "sign_width_pixels": 120,
+      "score": 0.9990280866622925,
+      "any_stop_score": 0.9990280866622925,
+      "accepted": true,
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.451
+    },
+    {
+      "source": "sample_cleaned",
+      "variant": "brightness_0.25",
+      "positive": true,
+      "expected_box": [
+        411,
+        144,
+        531,
+        260
+      ],
+      "sign_width_pixels": 120,
+      "score": 0.9985515475273132,
+      "any_stop_score": 0.9985515475273132,
+      "accepted": true,
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.624
+    },
+    {
+      "source": "sample_cleaned",
+      "variant": "combined_scale_0.75",
+      "positive": true,
+      "expected_box": [
+        338.8782958984375,
+        151.54171752929688,
+        427.1144714355469,
+        243.4706573486328
+      ],
+      "sign_width_pixels": 88.2,
+      "score": 0.5117264986038208,
+      "any_stop_score": 0.5117264986038208,
+      "accepted": true,
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": false
+      },
+      "seconds": 1.715
+    },
+    {
+      "source": "sample_cleaned",
+      "variant": "combined_scale_0.5",
+      "positive": true,
+      "expected_box": [
+        332.58551025390625,
+        181.02780151367188,
+        391.40966796875,
+        242.31378173828125
+      ],
+      "sign_width_pixels": 58.8,
+      "score": 0.010773475281894207,
+      "any_stop_score": 0.04287208244204521,
+      "accepted": false,
+      "threshold_sweep": {
+        "0.3": false,
+        "0.5": false,
+        "0.7": false
+      },
+      "seconds": 1.637
+    },
+    {
+      "source": "sample_cleaned",
+      "variant": "negative_removed_sign",
+      "positive": false,
+      "expected_box": null,
+      "sign_width_pixels": null,
+      "score": 0.0,
+      "any_stop_score": 0.0,
+      "accepted": false,
+      "threshold_sweep": {
+        "0.3": false,
+        "0.5": false,
+        "0.7": false
+      },
+      "seconds": 1.577
+    },
+    {
+      "source": "sample_cleaned",
+      "variant": "negative_gray",
+      "positive": false,
+      "expected_box": null,
+      "sign_width_pixels": null,
+      "score": 0.0,
+      "any_stop_score": 0.0,
+      "accepted": false,
+      "threshold_sweep": {
+        "0.3": false,
+        "0.5": false,
+        "0.7": false
+      },
+      "seconds": 1.422
+    },
+    {
+      "source": "gazebo_camera",
+      "variant": "baseline",
+      "positive": true,
+      "expected_box": [
+        287,
+        8,
+        353,
+        79
+      ],
+      "sign_width_pixels": 66,
+      "score": 0.34017881751060486,
+      "any_stop_score": 0.34017881751060486,
+      "accepted": false,
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": false,
+        "0.7": false
+      },
+      "seconds": 1.201
+    },
+    {
+      "source": "gazebo_camera",
+      "variant": "scale_0.75",
+      "positive": true,
+      "expected_box": [
+        295.25,
+        66.0,
+        344.75,
+        119.25
+      ],
+      "sign_width_pixels": 49.5,
+      "score": 0.15792083740234375,
+      "any_stop_score": 0.15792083740234375,
+      "accepted": false,
+      "threshold_sweep": {
+        "0.3": false,
+        "0.5": false,
+        "0.7": false
+      },
+      "seconds": 1.224
+    },
+    {
+      "source": "gazebo_camera",
+      "variant": "scale_0.5",
+      "positive": true,
+      "expected_box": [
+        303.5,
+        124.0,
+        336.5,
+        159.5
+      ],
+      "sign_width_pixels": 33.0,
+      "score": 0.039574041962623596,
+      "any_stop_score": 0.22474928200244904,
+      "accepted": false,
+      "threshold_sweep": {
+        "0.3": false,
+        "0.5": false,
+        "0.7": false
+      },
+      "seconds": 1.469
+    },
+    {
+      "source": "gazebo_camera",
+      "variant": "scale_0.35",
+      "positive": true,
+      "expected_box": [
+        308.45001220703125,
+        158.8000030517578,
+        331.54998779296875,
+        183.64999389648438
+      ],
+      "sign_width_pixels": 23.1,
+      "score": 0.0,
+      "any_stop_score": 0.016968192532658577,
+      "accepted": false,
+      "threshold_sweep": {
+        "0.3": false,
+        "0.5": false,
+        "0.7": false
+      },
+      "seconds": 1.655
+    },
+    {
+      "source": "gazebo_camera",
+      "variant": "scale_0.25",
+      "positive": true,
+      "expected_box": [
+        311.75,
+        182.0,
+        328.25,
+        199.75
+      ],
+      "sign_width_pixels": 16.5,
+      "score": 0.0,
+      "any_stop_score": 0.04424811154603958,
+      "accepted": false,
+      "threshold_sweep": {
+        "0.3": false,
+        "0.5": false,
+        "0.7": false
+      },
+      "seconds": 1.348
+    },
+    {
+      "source": "gazebo_camera",
+      "variant": "scale_0.15",
+      "positive": true,
+      "expected_box": [
+        315.04998779296875,
+        205.1999969482422,
+        324.95001220703125,
+        215.85000610351562
+      ],
+      "sign_width_pixels": 9.9,
+      "score": 0.0,
+      "any_stop_score": 0.0,
+      "accepted": false,
+      "threshold_sweep": {
+        "0.3": false,
+        "0.5": false,
+        "0.7": false
+      },
+      "seconds": 1.596
+    },
+    {
+      "source": "gazebo_camera",
+      "variant": "tilt_-30",
+      "positive": true,
+      "expected_box": [
+        371.9211730957031,
+        22.58210563659668,
+        464.5788269042969,
+        117.06990814208984
+      ],
+      "sign_width_pixels": 92.7,
+      "score": 0.11110007762908936,
+      "any_stop_score": 0.3885919451713562,
+      "accepted": false,
+      "threshold_sweep": {
+        "0.3": false,
+        "0.5": false,
+        "0.7": false
+      },
+      "seconds": 1.186
+    },
+    {
+      "source": "gazebo_camera",
+      "variant": "tilt_-15",
+      "positive": true,
+      "expected_box": [
+        329.7943115234375,
+        7.364179611206055,
+        411.92156982421875,
+        93.02696990966797
+      ],
+      "sign_width_pixels": 82.1,
+      "score": 0.13525430858135223,
+      "any_stop_score": 0.13525430858135223,
+      "accepted": false,
+      "threshold_sweep": {
+        "0.3": false,
+        "0.5": false,
+        "0.7": false
+      },
+      "seconds": 1.294
+    },
+    {
+      "source": "gazebo_camera",
+      "variant": "tilt_+15",
+      "positive": true,
+      "expected_box": [
+        228.07843017578125,
+        7.364179611206055,
+        310.2056884765625,
+        93.02696990966797
+      ],
+      "sign_width_pixels": 82.1,
+      "score": 0.13999272882938385,
+      "any_stop_score": 0.13999272882938385,
+      "accepted": false,
+      "threshold_sweep": {
+        "0.3": false,
+        "0.5": false,
+        "0.7": false
+      },
+      "seconds": 1.717
+    },
+    {
+      "source": "gazebo_camera",
+      "variant": "tilt_+30",
+      "positive": true,
+      "expected_box": [
+        175.42115783691406,
+        22.58210563659668,
+        268.0788269042969,
+        117.06990814208984
+      ],
+      "sign_width_pixels": 92.7,
+      "score": 0.09889046102762222,
+      "any_stop_score": 0.152883380651474,
+      "accepted": false,
+      "threshold_sweep": {
+        "0.3": false,
+        "0.5": false,
+        "0.7": false
+      },
+      "seconds": 1.756
+    },
+    {
+      "source": "gazebo_camera",
+      "variant": "perspective_0.15",
+      "positive": true,
+      "expected_box": [
+        265.9534912109375,
+        25.013200759887695,
+        321.6885986328125,
+        93.28084564208984
+      ],
+      "sign_width_pixels": 55.7,
+      "score": 0.17097480595111847,
+      "any_stop_score": 0.17097480595111847,
+      "accepted": false,
+      "threshold_sweep": {
+        "0.3": false,
+        "0.5": false,
+        "0.7": false
+      },
+      "seconds": 1.291
+    },
+    {
+      "source": "gazebo_camera",
+      "variant": "perspective_0.3",
+      "positive": true,
+      "expected_box": [
+        240.73394775390625,
+        45.39973831176758,
+        285.510009765625,
+        109.78154754638672
+      ],
+      "sign_width_pixels": 44.8,
+      "score": 0.06682030856609344,
+      "any_stop_score": 0.08456350862979889,
+      "accepted": false,
+      "threshold_sweep": {
+        "0.3": false,
+        "0.5": false,
+        "0.7": false
+      },
+      "seconds": 1.803
+    },
+    {
+      "source": "gazebo_camera",
+      "variant": "perspective_0.45",
+      "positive": true,
+      "expected_box": [
+        209.963623046875,
+        70.27330017089844,
+        243.23382568359375,
+        129.06332397460938
+      ],
+      "sign_width_pixels": 33.3,
+      "score": 0.05930906534194946,
+      "any_stop_score": 0.1365707814693451,
+      "accepted": false,
+      "threshold_sweep": {
+        "0.3": false,
+        "0.5": false,
+        "0.7": false
+      },
+      "seconds": 1.668
+    },
+    {
+      "source": "gazebo_camera",
+      "variant": "occlude_left_0.1",
+      "positive": true,
+      "expected_box": [
+        287,
+        8,
+        353,
+        79
+      ],
+      "sign_width_pixels": 66,
+      "score": 0.5071054100990295,
+      "any_stop_score": 0.5071054100990295,
+      "accepted": true,
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": false
+      },
+      "seconds": 1.488
+    },
+    {
+      "source": "gazebo_camera",
+      "variant": "occlude_left_0.25",
+      "positive": true,
+      "expected_box": [
+        287,
+        8,
+        353,
+        79
+      ],
+      "sign_width_pixels": 66,
+      "score": 0.2405603528022766,
+      "any_stop_score": 0.2405603528022766,
+      "accepted": false,
+      "threshold_sweep": {
+        "0.3": false,
+        "0.5": false,
+        "0.7": false
+      },
+      "seconds": 1.421
+    },
+    {
+      "source": "gazebo_camera",
+      "variant": "occlude_left_0.4",
+      "positive": true,
+      "expected_box": [
+        287,
+        8,
+        353,
+        79
+      ],
+      "sign_width_pixels": 66,
+      "score": 0.17025789618492126,
+      "any_stop_score": 0.17025789618492126,
+      "accepted": false,
+      "threshold_sweep": {
+        "0.3": false,
+        "0.5": false,
+        "0.7": false
+      },
+      "seconds": 1.181
+    },
+    {
+      "source": "gazebo_camera",
+      "variant": "occlude_right_0.1",
+      "positive": true,
+      "expected_box": [
+        287,
+        8,
+        353,
+        79
+      ],
+      "sign_width_pixels": 66,
+      "score": 0.36320021748542786,
+      "any_stop_score": 0.36320021748542786,
+      "accepted": false,
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": false,
+        "0.7": false
+      },
+      "seconds": 1.732
+    },
+    {
+      "source": "gazebo_camera",
+      "variant": "occlude_right_0.25",
+      "positive": true,
+      "expected_box": [
+        287,
+        8,
+        353,
+        79
+      ],
+      "sign_width_pixels": 66,
+      "score": 0.3942488431930542,
+      "any_stop_score": 0.3942488431930542,
+      "accepted": false,
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": false,
+        "0.7": false
+      },
+      "seconds": 1.611
+    },
+    {
+      "source": "gazebo_camera",
+      "variant": "occlude_right_0.4",
+      "positive": true,
+      "expected_box": [
+        287,
+        8,
+        353,
+        79
+      ],
+      "sign_width_pixels": 66,
+      "score": 0.23037438094615936,
+      "any_stop_score": 0.23037438094615936,
+      "accepted": false,
+      "threshold_sweep": {
+        "0.3": false,
+        "0.5": false,
+        "0.7": false
+      },
+      "seconds": 1.386
+    },
+    {
+      "source": "gazebo_camera",
+      "variant": "blur_0.8",
+      "positive": true,
+      "expected_box": [
+        287,
+        8,
+        353,
+        79
+      ],
+      "sign_width_pixels": 66,
+      "score": 0.33933210372924805,
+      "any_stop_score": 0.33933210372924805,
+      "accepted": false,
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": false,
+        "0.7": false
+      },
+      "seconds": 1.362
+    },
+    {
+      "source": "gazebo_camera",
+      "variant": "blur_1.5",
+      "positive": true,
+      "expected_box": [
+        287,
+        8,
+        353,
+        79
+      ],
+      "sign_width_pixels": 66,
+      "score": 0.2911435067653656,
+      "any_stop_score": 0.2911435067653656,
+      "accepted": false,
+      "threshold_sweep": {
+        "0.3": false,
+        "0.5": false,
+        "0.7": false
+      },
+      "seconds": 1.196
+    },
+    {
+      "source": "gazebo_camera",
+      "variant": "blur_2.5",
+      "positive": true,
+      "expected_box": [
+        287,
+        8,
+        353,
+        79
+      ],
+      "sign_width_pixels": 66,
+      "score": 0.1966376006603241,
+      "any_stop_score": 0.1966376006603241,
+      "accepted": false,
+      "threshold_sweep": {
+        "0.3": false,
+        "0.5": false,
+        "0.7": false
+      },
+      "seconds": 1.326
+    },
+    {
+      "source": "gazebo_camera",
+      "variant": "brightness_0.5",
+      "positive": true,
+      "expected_box": [
+        287,
+        8,
+        353,
+        79
+      ],
+      "sign_width_pixels": 66,
+      "score": 0.27043417096138,
+      "any_stop_score": 0.27043417096138,
+      "accepted": false,
+      "threshold_sweep": {
+        "0.3": false,
+        "0.5": false,
+        "0.7": false
+      },
+      "seconds": 1.0
+    },
+    {
+      "source": "gazebo_camera",
+      "variant": "brightness_0.25",
+      "positive": true,
+      "expected_box": [
+        287,
+        8,
+        353,
+        79
+      ],
+      "sign_width_pixels": 66,
+      "score": 0.4073076844215393,
+      "any_stop_score": 0.4073076844215393,
+      "accepted": false,
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": false,
+        "0.7": false
+      },
+      "seconds": 0.97
+    },
+    {
+      "source": "gazebo_camera",
+      "variant": "combined_scale_0.75",
+      "positive": true,
+      "expected_box": [
+        239.1143035888672,
+        86.50918579101562,
+        292.7430114746094,
+        142.4088592529297
+      ],
+      "sign_width_pixels": 53.6,
+      "score": 0.028454555198550224,
+      "any_stop_score": 0.19649629294872284,
+      "accepted": false,
+      "threshold_sweep": {
+        "0.3": false,
+        "0.5": false,
+        "0.7": false
+      },
+      "seconds": 1.042
+    },
+    {
+      "source": "gazebo_camera",
+      "variant": "combined_scale_0.5",
+      "positive": true,
+      "expected_box": [
+        266.0762023925781,
+        137.67279052734375,
+        301.82867431640625,
+        174.93923950195312
+      ],
+      "sign_width_pixels": 35.8,
+      "score": 0.0,
+      "any_stop_score": 0.13191047310829163,
+      "accepted": false,
+      "threshold_sweep": {
+        "0.3": false,
+        "0.5": false,
+        "0.7": false
+      },
+      "seconds": 1.084
+    },
+    {
+      "source": "gazebo_camera",
+      "variant": "negative_removed_sign",
+      "positive": false,
+      "expected_box": null,
+      "sign_width_pixels": null,
+      "score": 0.0,
+      "any_stop_score": 0.0,
+      "accepted": false,
+      "threshold_sweep": {
+        "0.3": false,
+        "0.5": false,
+        "0.7": false
+      },
+      "seconds": 1.403
+    },
+    {
+      "source": "gazebo_camera",
+      "variant": "negative_gray",
+      "positive": false,
+      "expected_box": null,
+      "sign_width_pixels": null,
+      "score": 0.0,
+      "any_stop_score": 0.0,
+      "accepted": false,
+      "threshold_sweep": {
+        "0.3": false,
+        "0.5": false,
+        "0.7": false
+      },
+      "seconds": 1.445
+    },
+    {
+      "source": "sample_original",
+      "variant": "annotated_control",
+      "positive": true,
+      "expected_box": [
+        411,
+        144,
+        531,
+        260
+      ],
+      "sign_width_pixels": 120,
+      "score": 0.9947382807731628,
+      "any_stop_score": 0.9947382807731628,
+      "accepted": true,
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.219
+    },
+    {
+      "source": "arena_photo",
+      "variant": "unmodified_context",
+      "positive": true,
+      "expected_box": null,
+      "sign_width_pixels": null,
+      "score": 0.0,
+      "any_stop_score": 0.0,
+      "accepted": false,
+      "threshold_sweep": {
+        "0.3": false,
+        "0.5": false,
+        "0.7": false
+      },
+      "seconds": 4.641
+    },
+    {
+      "source": "sample_cleaned",
+      "variant": "face_only_scale_0.75",
+      "positive": true,
+      "expected_box": [
+        426,
+        173,
+        516,
+        260
+      ],
+      "sign_width_pixels": 90,
+      "score": 0.9303387999534607,
+      "any_stop_score": 0.9303387999534607,
+      "accepted": true,
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.154
+    },
+    {
+      "source": "sample_cleaned",
+      "variant": "face_only_scale_0.5",
+      "positive": true,
+      "expected_box": [
+        441,
+        202,
+        501,
+        260
+      ],
+      "sign_width_pixels": 60,
+      "score": 0.3412218689918518,
+      "any_stop_score": 0.3412218689918518,
+      "accepted": false,
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": false,
+        "0.7": false
+      },
+      "seconds": 1.061
+    },
+    {
+      "source": "sample_cleaned",
+      "variant": "face_only_scale_0.35",
+      "positive": true,
+      "expected_box": [
+        450,
+        219,
+        492,
+        260
+      ],
+      "sign_width_pixels": 42,
+      "score": 0.049424100667238235,
+      "any_stop_score": 0.049424100667238235,
+      "accepted": false,
+      "threshold_sweep": {
+        "0.3": false,
+        "0.5": false,
+        "0.7": false
+      },
+      "seconds": 1.155
+    },
+    {
+      "source": "sample_cleaned",
+      "variant": "face_only_scale_0.25",
+      "positive": true,
+      "expected_box": [
+        456,
+        231,
+        486,
+        260
+      ],
+      "sign_width_pixels": 30,
+      "score": 0.0,
+      "any_stop_score": 0.0,
+      "accepted": false,
+      "threshold_sweep": {
+        "0.3": false,
+        "0.5": false,
+        "0.7": false
+      },
+      "seconds": 1.236
+    },
+    {
+      "source": "gazebo_camera",
+      "variant": "face_only_scale_0.75",
+      "positive": true,
+      "expected_box": [
+        295,
+        26,
+        345,
+        79
+      ],
+      "sign_width_pixels": 50,
+      "score": 0.1255856305360794,
+      "any_stop_score": 0.1255856305360794,
+      "accepted": false,
+      "threshold_sweep": {
+        "0.3": false,
+        "0.5": false,
+        "0.7": false
+      },
+      "seconds": 1.275
+    },
+    {
+      "source": "gazebo_camera",
+      "variant": "face_only_scale_0.5",
+      "positive": true,
+      "expected_box": [
+        304,
+        43,
+        337,
+        79
+      ],
+      "sign_width_pixels": 33,
+      "score": 0.0,
+      "any_stop_score": 0.0,
+      "accepted": false,
+      "threshold_sweep": {
+        "0.3": false,
+        "0.5": false,
+        "0.7": false
+      },
+      "seconds": 1.23
+    },
+    {
+      "source": "gazebo_camera",
+      "variant": "face_only_scale_0.35",
+      "positive": true,
+      "expected_box": [
+        308,
+        54,
+        331,
+        79
+      ],
+      "sign_width_pixels": 23,
+      "score": 0.0,
+      "any_stop_score": 0.0,
+      "accepted": false,
+      "threshold_sweep": {
+        "0.3": false,
+        "0.5": false,
+        "0.7": false
+      },
+      "seconds": 1.315
+    },
+    {
+      "source": "gazebo_camera",
+      "variant": "face_only_scale_0.25",
+      "positive": true,
+      "expected_box": [
+        312,
+        61,
+        328,
+        79
+      ],
+      "sign_width_pixels": 16,
+      "score": 0.0,
+      "any_stop_score": 0.0,
+      "accepted": false,
+      "threshold_sweep": {
+        "0.3": false,
+        "0.5": false,
+        "0.7": false
+      },
+      "seconds": 1.408
+    }
+  ],
+  "total_cases": 66,
+  "inference_seconds": {
+    "min": 0.97,
+    "median": 1.4055,
+    "max": 4.641
+  }
+}

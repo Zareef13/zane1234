@@ -18,6 +18,7 @@ install(PROGRAMS
     scripts/mission_manager.py
     scripts/mission_rules.py
     scripts/sim_detector.py
+    scripts/mobilenet_camera.py
     scripts/road_marking_detector.py
     scripts/dashboard.py
     scripts/dashboard_server.py
@@ -30,7 +31,7 @@ install(FILES scripts/navigation_grid.py scripts/scan_guard.py scripts/explorati
         web/dashboard.html
         DESTINATION lib/${PROJECT_NAME})
 
-install(DIRECTORY launch rviz worlds
+install(DIRECTORY launch rviz worlds configs
         DESTINATION share/${PROJECT_NAME})
 
 if(BUILD_TESTING)

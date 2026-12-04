@@ -32,11 +32,29 @@ def run(rules, start, end, xy=(0.0, 0.0), step=0.1):
     return events
 
 
-def test_single_frame_does_not_stop():
-    r = MissionRules()
+def test_optional_multi_report_filter_still_requires_confirmation():
+    r = MissionRules(RulesConfig(confirm_count=3))
     r.add_detection(STOP, 0.0)
     assert r.update(0.0) == []
     assert r.state == EXPLORING
+
+
+def test_slow_sign_reports_stop_on_first_report_and_do_not_extend_hold():
+    r = MissionRules()
+    # Inference reports are spaced beyond the old 1-second confirmation window.
+    r.add_detection(STOP, 2.0)
+    assert r.update(2.0, (0, 0)) == ["stop_sign"]
+    assert r.paused
+    for t in (3.5, 5.0, 6.5):
+        r.add_detection(STOP, t)
+        assert r.update(t, (0, 0)) == []
+        assert r.state == STOP_SIGN
+    assert r.update(7.49, (0, 0)) == []
+    assert r.update(7.5, (0, 0)) == ["resume"]
+    r.add_detection(STOP, 8.0)
+    assert r.update(8.0, (0.2, 0)) == []
+    assert r.state == EXPLORING
+    assert not r.stop_sign_armed()
 
 
 def test_stop_sign_holds_at_least_five_seconds():
@@ -120,12 +138,35 @@ def test_pedestrian_during_stop_sign_extends_hold():
 
 
 def test_rudolph_needs_stronger_evidence():
-    r = MissionRules()
+    r = MissionRules(RulesConfig(rudolph_confirm_count=5, rudolph_confirm_window=1.5))
     t = see(r, RUDOLPH, 0.0, 4)
     assert r.update(t) == []
     t = see(r, RUDOLPH, t, 1)
     assert r.update(t) == ["rudolph", "complete"]
     assert r.done and r.paused
+
+
+def test_rudolph_confirms_with_slow_cpu_reports():
+    r = MissionRules()
+    r.add_detection(RUDOLPH, 1.88)
+    assert r.update(1.88) == []
+    assert not r.rudolph_found
+    # One intervening inference misses the plush entirely.
+    assert r.update(3.76) == []
+    r.add_detection(RUDOLPH, 5.64)
+    assert r.update(5.64) == ["rudolph", "complete"]
+    assert r.done and r.paused
+
+
+def test_rudolph_does_not_accumulate_reports_beyond_window():
+    r = MissionRules()
+    r.add_detection(RUDOLPH, 0.)
+    assert r.update(0.) == []
+    r.add_detection(RUDOLPH, 5.01)
+    assert r.update(5.01) == []
+    assert not r.rudolph_found
+    r.add_detection(RUDOLPH, 6.89)
+    assert r.update(6.89) == ["rudolph", "complete"]
 
 
 def test_stop_sign_seen_while_waiting_for_person_still_gets_full_hold():
@@ -211,3 +252,54 @@ def test_first_confident_person_detection_pauses_immediately():
     assert rules.state == PEDESTRIAN
     rules.update(4.1, (0,0))
     assert rules.state == EXPLORING
+
+
+def test_finish_on_find_cancels_dance_for_person_and_never_restarts():
+    r = MissionRules(RulesConfig(explore_after_rudolph=False, celebration_duration=4.0))
+    t = see(r, RUDOLPH, 0.0, 5)
+    assert r.update(t) == ['rudolph', 'celebrate']
+    r.add_detection(PERSON, t + .5)
+    events = r.update(t + .5)
+    assert events[-2:] == ['celebration_cancelled', 'complete']
+    assert r.done and r.paused
+    for dt, label in ((1., PERSON), (2., 'bird'), (3., RUDOLPH), (10., PERSON)):
+        r.add_detection(label, t + dt)
+        assert r.update(t + dt) == []
+        assert r.done and r.paused
+
+
+def test_finish_on_find_during_existing_pedestrian_hold_skips_dance():
+    r = MissionRules(RulesConfig(explore_after_rudolph=False, celebration_duration=4.0))
+    r.add_detection(PERSON, 0.)
+    assert r.update(0.) == ['pedestrian']
+    t = see(r, RUDOLPH, .1, 5)
+    assert r.update(t) == ['rudolph', 'celebration_cancelled', 'complete']
+    assert r.done and r.paused
+
+
+def test_finish_on_find_completes_after_uninterrupted_dance():
+    r = MissionRules(RulesConfig(explore_after_rudolph=False, celebration_duration=4.0))
+    t = see(r, RUDOLPH, 0.0, 5)
+    assert r.update(t) == ['rudolph', 'celebrate']
+    assert r.update(t + 4.1) == ['celebration_finished', 'complete']
+    r.add_detection(PERSON, t + 5.)
+    assert r.update(t + 5.) == []
+    assert r.done and r.paused
+
+
+def test_finish_on_find_cancels_dance_for_stop_sign_without_resuming():
+    r = MissionRules(RulesConfig(explore_after_rudolph=False, celebration_duration=4.0))
+    t = see(r, RUDOLPH, 0.0, 5)
+    r.update(t)
+    r.add_detection(STOP, t + .5)
+    assert r.update(t + .5)[-2:] == ['celebration_cancelled', 'complete']
+    assert r.done and r.paused
+
+
+def test_keep_exploring_mode_still_obeys_person_after_find():
+    r = MissionRules(RulesConfig(explore_after_rudolph=True, celebration_duration=0.0))
+    t = see(r, RUDOLPH, 0.0, 5)
+    r.update(t)
+    r.add_detection(PERSON, t + .5)
+    assert r.update(t + .5) == ['pedestrian']
+    assert r.state == PEDESTRIAN and r.paused and not r.done

@@ -1,0 +1,64 @@
+{
+  "unit_tests_passed": 240,
+  "kinematic_rollouts": {
+    "cases": 108,
+    "passed": 108,
+    "min_sampled_gap_m": 0.04437501258806157,
+    "max_no_5cm_progress_seconds": 6.8999999999999915
+  },
+  "gazebo": {
+    "west_before": {
+      "sim_seconds": 180.0,
+      "distance_m": 18.85,
+      "min_sampled_body_wall_gap_m": 0.0594,
+      "penetration_samples": 0,
+      "max_no_10cm_progress_seconds": 13.57,
+      "goals": 16,
+      "reached": 5,
+      "failed": 11,
+      "known_cells": 4761,
+      "exploration_complete": false,
+      "end_reason": "duration",
+      "wall_seconds": 284.3,
+      "passed": true
+    },
+    "northwest_before_lateral_fix": {
+      "sim_seconds": 150.0,
+      "distance_m": 3.862,
+      "min_sampled_body_wall_gap_m": 0.0768,
+      "penetration_samples": 0,
+      "max_no_10cm_progress_seconds": 113.52,
+      "goals": 39,
+      "reached": 4,
+      "failed": 35,
+      "known_cells": 3882,
+      "exploration_complete": false,
+      "end_reason": "duration",
+      "wall_seconds": 212.94,
+      "passed": false
+    },
+    "west_after": {
+      "sim_seconds": 143.58,
+      "distance_m": 13.924,
+      "min_sampled_body_wall_gap_m": 0.0455,
+      "penetration_samples": 0,
+      "max_no_10cm_progress_seconds": 17.16,
+      "goals": 17,
+      "reached": 4,
+      "failed": 13,
+      "known_cells": 4728,
+      "exploration_complete": true,
+      "end_reason": "exploration_complete",
+      "wall_seconds": 219.03,
+      "passed": true
+    }
+  },
+  "limitations": [
+    "Navigation-only accelerated 4 ms physics world; no MobileNet or traffic props.",
+    "Sampled 2D body gap, not contact-sensor detection.",
+    "Retreat cancellation tested in software; final Gazebo run did not trigger retreat.",
+    "Rear-scan validity tightened after final Gazebo process started; covered by the 240-test suite.",
+    "Northwest follow-up reached exploration completion but recorder interrupted; excluded from quantitative passes.",
+    "No hardware validation performed."
+  ]
+}

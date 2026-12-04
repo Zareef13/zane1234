@@ -181,10 +181,14 @@ class Navigator(BaseNavigator):
         self.declare_parameter("celebration_duration", 0.0)
         self.celebration_started = None
         self.lidar_guard = self.declare_parameter("lidar_guard", False).value
-        self.declare_parameter("lidar_clearance", 0.145)
+        self.declare_parameter("lidar_clearance", 0.17)
         self.scan_time = None
         self.scan_points = None
         self.guard_blocked_since = None
+        self.backoff_started = None
+        self.backoff_position = None
+        self.last_backoff = None
+        self.scan_can_reverse = False
         if self.lidar_guard:
             self.scan_tf = Buffer()
             self.scan_tf_listener = TransformListener(self.scan_tf, self)
@@ -222,6 +226,7 @@ class Navigator(BaseNavigator):
             self.stop()
 
     def replan(self, goal, *, recovering=False):
+        self.backoff_started = None
         if self.mission_complete:
             return
         if self.paused or self.state is None or self.occupancy is None:
@@ -262,7 +267,8 @@ class Navigator(BaseNavigator):
 
     def map_callback(self, msg):
         self.occupancy = NavigationGrid(msg, self.get_parameter("clearance_window").value)
-        if self.paused or self.mission_complete or not self.is_planned or self.plan is None:
+        if (self.paused or self.mission_complete or self.backoff_started is not None
+                or not self.is_planned or self.plan is None):
             return
         if not all(self.occupancy.is_free(point) for point in self.plan.path[self.track_index + 1:]):
             self.replan(self.goal)
@@ -280,6 +286,38 @@ class Navigator(BaseNavigator):
             distances[valid] * np.sin(angles) + tf.translation.y,
         ))
         self.scan_time = self.get_clock().now()
+        scan_angles = (msg.angle_min + np.arange(len(distances)) * msg.angle_increment
+                       + quaternion_to_yaw(tf.rotation))
+        rear = np.cos(scan_angles) < -0.7
+        usable = valid | np.isposinf(distances)
+        self.scan_can_reverse = (
+            abs(msg.angle_increment) * len(msg.ranges) >= 5.5 and np.count_nonzero(valid) >= 8
+            and np.count_nonzero(rear) >= 8 and np.all(usable[rear])
+        )
+
+    def finish_blocked_route(self):
+        self.backoff_started = None
+        self.guard_blocked_since = None
+        self.is_planned = False
+        self.switch_mode(NavMode.IDLE)
+        self.nav_success_pub.publish(Bool(data=False))
+
+    def backoff_control(self):
+        """One bounded, scan-checked retreat; never reverse during a mission hold."""
+        now = self.get_clock().now()
+        elapsed = (now - self.backoff_started).nanoseconds * 1e-9
+        distance = np.linalg.norm(np.array([self.state.x, self.state.y]) - self.backoff_position)
+        if (self.paused or self.mission_complete or not self.scan_can_reverse
+                or self.scan_time is None or (now-self.scan_time).nanoseconds > 700_000_000
+                or elapsed < 0 or elapsed >= 1.5 or distance >= .06):
+            self.finish_blocked_route()
+            return TurtleBotControl()
+        speed, _ = limit_motion(self.scan_points, -.04, 0.,
+                                self.get_parameter("lidar_clearance").value)
+        if speed >= -.015:
+            self.finish_blocked_route()
+            return TurtleBotControl()
+        return TurtleBotControl(v=float(speed), omega=0.)
 
     def guard_motion(self, speed, omega):
         """Check the stopping arc against the latest scan."""
@@ -301,10 +339,14 @@ class Navigator(BaseNavigator):
             if self.guard_blocked_since is None:
                 self.guard_blocked_since = now
             elif (now - self.guard_blocked_since).nanoseconds >= 2_500_000_000:
-                self.get_logger().warn("Lidar blocked the route. Trying another frontier.")
-                self.is_planned = False
-                self.switch_mode(NavMode.IDLE)
-                self.nav_success_pub.publish(Bool(data=False))
+                cooldown_done = (self.last_backoff is None or
+                                 (now-self.last_backoff).nanoseconds >= 30_000_000_000)
+                if self.scan_can_reverse and cooldown_done:
+                    self.get_logger().warn("Route blocked. Checking a short retreat before replanning.")
+                    self.backoff_started = self.last_backoff = now
+                    self.backoff_position = np.array([self.state.x, self.state.y])
+                else:
+                    self.finish_blocked_route()
                 return TurtleBotControl()
         else:
             self.guard_blocked_since = None
@@ -317,6 +359,7 @@ class Navigator(BaseNavigator):
 
     def pause_callback(self, msg):
         if msg.data:
+            self.backoff_started = None
             if not self.paused:
                 if self.is_planned:
                     self.resume_goal = self.goal
@@ -337,6 +380,7 @@ class Navigator(BaseNavigator):
 
     def compute_control(self):
         if self.mission_complete:
+            self.backoff_started = None
             return TurtleBotControl()
         if self.celebration_started is not None:
             duration = self.get_parameter("celebration_duration").value
@@ -348,6 +392,8 @@ class Navigator(BaseNavigator):
             return TurtleBotControl()
         if self.paused:
             return TurtleBotControl()
+        if self.backoff_started is not None:
+            return self.backoff_control()
         if self.mode == NavMode.TRACK:
             if self.near_goal():
                 self.arrive()
@@ -380,6 +426,10 @@ class Navigator(BaseNavigator):
         for index in range(self.track_index, len(path)):
             if distances[index] > lookahead and target is not None:
                 break
+            # A* can escape an inflated start cell. Do not steer back into its
+            # snapped center: the scan guard may correctly refuse that motion.
+            if not self.occupancy.is_free(path[index]):
+                continue
             if not self.occupancy.segment_is_free(position, path[index]):
                 break
             target = path[index]
@@ -461,6 +511,10 @@ class Navigator(BaseNavigator):
             end = start + 1
             while (
                 end + 1 < len(path)
+                # Preserve the first cardinal escape step from an inflated
+                # start. Smoothing it diagonally can block the real (unsnapped)
+                # pose's connection to every later waypoint.
+                and occupancy.is_free(path[start])
                 and occupancy.segment_is_free(path[start], path[end + 1])
                 and occupancy.shortcut_cost(path[start], path[end + 1])
                 <= costs[end + 1] - costs[start] + 0.15 * occupancy.resolution

@@ -19,9 +19,13 @@ def setup_arena(context):
     worlds = Path(get_package_share_directory("autonomy_repo")) / "worlds"
     with (worlds / "demo_arena.traffic.json").open() as layout_file:
         x, y = json.load(layout_file)["spawn"]
+    if LaunchConfiguration('spawn_x').perform(context):
+        x = float(LaunchConfiguration('spawn_x').perform(context))
+    if LaunchConfiguration('spawn_y').perform(context):
+        y = float(LaunchConfiguration('spawn_y').perform(context))
     robot_sdf = Path(get_package_share_directory("asl_tb3_sim")) / "models" / "asl_tb3.sdf"
     actions = []
-    if LaunchConfiguration("road_vision").perform(context).lower() == "true":
+    if LaunchConfiguration("camera_enabled").perform(context).lower() == "true":
         pitch = float(LaunchConfiguration("camera_pitch").perform(context))
         height = float(LaunchConfiguration("camera_height").perform(context))
         if not (0 < height < 1 and 0 <= pitch < 1.2):
@@ -56,6 +60,8 @@ def setup_arena(context):
             Node(package="ros_gz_bridge", executable="parameter_bridge", name="road_camera_bridge",
                  arguments=["/sim_camera/image@sensor_msgs/msg/Image[gz.msgs.Image",
                             "/sim_camera/camera_info@sensor_msgs/msg/CameraInfo[gz.msgs.CameraInfo"],
+                 parameters=[{"qos_overrides./image.publisher.reliability": "best_effort",
+                              "qos_overrides./image.publisher.depth": 1}],
                  remappings=[("/sim_camera/image", "/image"), ("/sim_camera/camera_info", "/camera_info")]),
             Node(package="tf2_ros", executable="static_transform_publisher", name="road_camera_mount",
                  arguments=["0.08", "0", str(height), "0", str(pitch), "0", "base_link", "road_camera_link"]),
@@ -80,7 +86,10 @@ def setup_arena(context):
 
 def generate_launch_description():
     return LaunchDescription([
+        DeclareLaunchArgument('spawn_x', default_value=''),
+        DeclareLaunchArgument('spawn_y', default_value=''),
         DeclareLaunchArgument("road_vision", default_value="false"),
+        DeclareLaunchArgument("camera_enabled", default_value=LaunchConfiguration("road_vision")),
         DeclareLaunchArgument("camera_height", default_value="0.16"),
         DeclareLaunchArgument("camera_pitch", default_value="0.35"),
         OpaqueFunction(function=setup_arena),

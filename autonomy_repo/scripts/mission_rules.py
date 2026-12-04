@@ -33,14 +33,17 @@ Point = Optional[Tuple[float, float]]
 
 @dataclass
 class RulesConfig:
-    # A class counts as seen after this many detections within the window.
-    confirm_count: int = 3
+    # Stop on the first accepted sign report: hardware inference may be slower
+    # than the confirmation window. Confidence filtering happens in the detector.
+    # Keep the count configurable; hold/rearm logic prevents immediate repeats.
+    confirm_count: int = 1
     confirm_window: float = 1.0
     # A confident person report pauses immediately; release still requires 3 s clear.
     person_confirm_count: int = 1
-    # Require stronger evidence before recording the find.
-    rudolph_confirm_count: int = 5
-    rudolph_confirm_window: float = 1.5
+    # Require repeated evidence, allowing slow CPU inference (~2 s/report).
+    # This is temporal filtering of the teddy-bear proxy, not object identity.
+    rudolph_confirm_count: int = 2
+    rudolph_confirm_window: float = 5.0
     explore_after_rudolph: bool = False
     celebration_duration: float = 0.0
     # Stop signs: hold once, then wait for the sign to leave view before rearming.
@@ -127,6 +130,15 @@ class MissionRules:
         self._maybe_rearm(now, xy)
         self._update_traffic(now, xy, events)
         self.state = self._traffic_state
+        if (self.rudolph_found and not self.cfg.explore_after_rudolph
+                and self._traffic_state != EXPLORING):
+            # A confirmed find ends this mission. A conflicting person/sign
+            # report cancels the optional dance; never drive through the hold
+            # or wait indefinitely for a stationary plush to disappear.
+            self._celebration_started = None
+            self._celebration_finished = True
+            self.state = DONE
+            return events + ["celebration_cancelled", "complete"]
         if self._traffic_state != EXPLORING:
             self._celebration_started = None
         elif self.rudolph_found and not self._celebration_finished:

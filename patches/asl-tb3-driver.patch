@@ -1,5 +1,5 @@
 diff --git a/launch/bringup.launch.py b/launch/bringup.launch.py
-index 633d8f380df4f1965a80175e91ad5ea52225d270..d3d8c71a3280e88c8229f05f087772e4daf11b11 100644
+index 633d8f3..d3d8c71 100644
 --- a/launch/bringup.launch.py
 +++ b/launch/bringup.launch.py
 @@ -59,6 +59,7 @@ def generate_launch_description():
@@ -20,7 +20,7 @@ index 633d8f380df4f1965a80175e91ad5ea52225d270..d3d8c71a3280e88c8229f05f087772e4
              arguments=["-i", usb_port],
          ),
 diff --git a/launch/bringup_with_cam.launch.py b/launch/bringup_with_cam.launch.py
-index ab98157dd507b01ffb15e64da344072f7a5eb8e5..778397a6d3fca448be29593753dcdd27fe79b52e 100644
+index ab98157..778397a 100644
 --- a/launch/bringup_with_cam.launch.py
 +++ b/launch/bringup_with_cam.launch.py
 @@ -21,11 +21,9 @@
@@ -70,7 +70,7 @@ index ab98157dd507b01ffb15e64da344072f7a5eb8e5..778397a6d3fca448be29593753dcdd27
          ),
      ])
 diff --git a/scripts/detector.py b/scripts/detector.py
-index aaa93f850bcf5bbabaefa3d138032fa686c0e25f..537b4aaadcb523236a81b1a3d8c3a1768d9341f7 100755
+index aaa93f8..229d628 100755
 --- a/scripts/detector.py
 +++ b/scripts/detector.py
 @@ -1,13 +1,13 @@
@@ -112,7 +112,7 @@ index aaa93f850bcf5bbabaefa3d138032fa686c0e25f..537b4aaadcb523236a81b1a3d8c3a176
  
          if self.republish_img:
              self.highlight_pub = self.create_publisher(Image, "/detector_image", 10)
-@@ -99,24 +102,28 @@ class MobileNetDetector(Node):
+@@ -99,25 +102,30 @@ class MobileNetDetector(Node):
          colors = []
          viz_texts = []
          detection_bool = Bool()
@@ -142,10 +142,19 @@ index aaa93f850bcf5bbabaefa3d138032fa686c0e25f..537b4aaadcb523236a81b1a3d8c3a176
 +            self.detection_class_pub.publish(String(data=label))
  
          if self.republish_img:
+-            img_viz = img_viz.cpu().numpy().transpose(1, 2, 0)
 +            img_viz = draw_bounding_boxes(
 +                torch.from_numpy(img_cv.transpose(2, 0, 1).copy()),
 +                boxes.cpu(), viz_texts, colors,
 +            )
-             img_viz = img_viz.cpu().numpy().transpose(1, 2, 0)
++            # OpenCV drawing needs contiguous HWC storage, not a transposed view.
++            img_viz = img_viz.cpu().numpy().transpose(1, 2, 0).copy()
              color = [0, 255, 0]
              font = cv2.FONT_HERSHEY_SIMPLEX
+             hl_text = f"[{int(1e3 * inference_time)} ms]"
+@@ -125,4 +133,5 @@ class MobileNetDetector(Node):
+             highlight_msg = self.bridge.cv2_to_imgmsg(
+                 img_viz, encoding="rgb8"
+             )
++            highlight_msg.header = img_msg.header
+             self.highlight_pub.publish(highlight_msg)

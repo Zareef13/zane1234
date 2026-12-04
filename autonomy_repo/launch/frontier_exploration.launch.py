@@ -15,6 +15,7 @@ Switches:
     celebration_duration:=4.0    enable a short in-place dance
     dashboard:=true         serve the live web dashboard on http://localhost:8080
                             (dashboard_host:=0.0.0.0 lets other computers open it)
+    road_vision:=true       process the physical camera's /image for road paint
 """
 
 from launch import LaunchDescription
@@ -42,6 +43,8 @@ def generate_launch_description():
             DeclareLaunchArgument("rviz", default_value="true"),
             DeclareLaunchArgument("state_publisher", default_value="true"),
             DeclareLaunchArgument("mission", default_value="true"),
+            DeclareLaunchArgument("detector_node", default_value="/mobilenet_detector"),
+            DeclareLaunchArgument("detector_class_topic", default_value="/detector_class"),
             DeclareLaunchArgument("explore_after_rudolph", default_value="false"),
             DeclareLaunchArgument("celebration_duration", default_value="0.0"),
             DeclareLaunchArgument("lidar_guard", default_value="false"),
@@ -51,6 +54,9 @@ def generate_launch_description():
             DeclareLaunchArgument("dashboard", default_value="false"),
             DeclareLaunchArgument("dashboard_host", default_value="127.0.0.1"),
             DeclareLaunchArgument("dashboard_port", default_value="8080"),
+            DeclareLaunchArgument("dashboard_best_effort_camera", default_value="false"),
+            DeclareLaunchArgument("road_vision", default_value="false"),
+            DeclareLaunchArgument("road_vision_best_effort_camera", default_value="true"),
 
             IncludeLaunchDescription(
                 PathJoinSubstitution(
@@ -96,10 +102,23 @@ def generate_launch_description():
                 executable="mission_manager.py",
                 package="autonomy_repo",
                 parameters=[sim_time, celebration, {
+                    "detector_node": LaunchConfiguration("detector_node"),
                     "explore_after_rudolph": LaunchConfiguration("explore_after_rudolph"),
                 }],
+                remappings=[("/detector_class", LaunchConfiguration("detector_class_topic"))],
                 output="screen",
                 condition=IfCondition(LaunchConfiguration("mission")),
+            ),
+
+            Node(
+                executable="road_marking_detector.py",
+                package="autonomy_repo",
+                parameters=[sim_time, {
+                    "best_effort_camera": ParameterValue(
+                        LaunchConfiguration("road_vision_best_effort_camera"), value_type=bool),
+                }],
+                output="screen",
+                condition=IfCondition(LaunchConfiguration("road_vision")),
             ),
 
             # Listen-only web dashboard; it publishes nothing.
@@ -109,6 +128,7 @@ def generate_launch_description():
                 parameters=[sim_time, {
                     "host": LaunchConfiguration("dashboard_host"),
                     "port": ParameterValue(LaunchConfiguration("dashboard_port"), value_type=int),
+                    "best_effort_camera": ParameterValue(LaunchConfiguration("dashboard_best_effort_camera"), value_type=bool),
                 }],
                 output="screen",
                 condition=IfCondition(LaunchConfiguration("dashboard")),

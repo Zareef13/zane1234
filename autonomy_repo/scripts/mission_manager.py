@@ -151,6 +151,8 @@ class MissionManager(Node):
             log.info("Rudolph dance")
         elif event == "celebration_finished" and not self.rules.done:
             log.info("Dance finished. Continuing exploration")
+        elif event == "celebration_cancelled":
+            log.info("Confirmed find: skipping the remaining dance because traffic requires a stop")
         elif event == "complete":
             log.info("Mission complete")
 

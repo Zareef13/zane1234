@@ -1,0 +1,710 @@
+<sdf version="1.8">
+  <model name="demo_rudolph">
+    <static>true</static>
+    <link name="plush">
+      <visual name="long_body">
+        <pose>0.0250000 0.0000000 0.1080000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.118 0.062 0.065</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <specular>.015 .015 .015 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://rudolph/fur.png</albedo_map>
+              <roughness>1</roughness>
+              <metalness>0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <collision name="long_body_collision">
+        <pose>0.0250000 0.0000000 0.1080000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <box>
+            <size>0.236 0.124 0.13</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="white_belly">
+        <pose>0.0240000 0.0000000 0.0600000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.098 0.049 0.025</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.88 .84 .71 1</ambient>
+          <diffuse>.88 .84 .71 1</diffuse>
+          <specular>.015 .015 .015 1</specular>
+        </material>
+      </visual>
+      <visual name="chest">
+        <pose>-0.0650000 0.0000000 0.1300000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.05 0.053 0.065</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <specular>.015 .015 .015 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://rudolph/fur.png</albedo_map>
+              <roughness>1</roughness>
+              <metalness>0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="white_chest">
+        <pose>-0.1050000 0.0000000 0.1250000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.011 0.03 0.044</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.88 .84 .71 1</ambient>
+          <diffuse>.88 .84 .71 1</diffuse>
+          <specular>.015 .015 .015 1</specular>
+        </material>
+      </visual>
+      <visual name="head">
+        <pose>-0.1070000 0.0000000 0.1950000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.054 0.053 0.06</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <specular>.015 .015 .015 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://rudolph/fur.png</albedo_map>
+              <roughness>1</roughness>
+              <metalness>0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <collision name="head_collision">
+        <pose>-0.1070000 0.0000000 0.1950000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <box>
+            <size>0.108 0.106 0.12</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="muzzle">
+        <pose>-0.1510000 0.0000000 0.1760000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.029 0.037 0.028</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <specular>.015 .015 .015 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://rudolph/fur.png</albedo_map>
+              <roughness>1</roughness>
+              <metalness>0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="white_chin">
+        <pose>-0.1530000 0.0000000 0.1560000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.023 0.03 0.01</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.88 .84 .71 1</ambient>
+          <diffuse>.88 .84 .71 1</diffuse>
+          <specular>.015 .015 .015 1</specular>
+        </material>
+      </visual>
+      <visual name="red_nose">
+        <pose>-0.1780000 0.0000000 0.1820000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.012 0.016 0.011</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.67 .015 .035 1</ambient>
+          <diffuse>.67 .015 .035 1</diffuse>
+          <specular>.015 .015 .015 1</specular>
+        </material>
+      </visual>
+      <visual name="tail">
+        <pose>0.1470000 0.0000000 0.1500000 0.0000000 0.5000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.025 0.025 0.038</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <specular>.015 .015 .015 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://rudolph/fur.png</albedo_map>
+              <roughness>1</roughness>
+              <metalness>0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="white_tail_tip">
+        <pose>0.1660000 0.0000000 0.1560000 0.0000000 0.5000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.012 0.021 0.026</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.88 .84 .71 1</ambient>
+          <diffuse>.88 .84 .71 1</diffuse>
+          <specular>.015 .015 .015 1</specular>
+        </material>
+      </visual>
+      <visual name="collar">
+        <pose>-0.0800000 0.0000000 0.1500000 0.0000000 -0.3500000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.032 0.056 0.008</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.67 .015 .035 1</ambient>
+          <diffuse>.67 .015 .035 1</diffuse>
+          <specular>.015 .015 .015 1</specular>
+        </material>
+      </visual>
+      <visual name="bow_knot">
+        <pose>-0.1120000 0.0000000 0.1400000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.01 0.01 0.01</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.67 .015 .035 1</ambient>
+          <diffuse>.67 .015 .035 1</diffuse>
+          <specular>.015 .015 .015 1</specular>
+        </material>
+      </visual>
+      <visual name="right_bow_loop">
+        <pose>-0.1130000 -0.0220000 0.1430000 -0.3500000 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.006 0.025 0.011</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.67 .015 .035 1</ambient>
+          <diffuse>.67 .015 .035 1</diffuse>
+          <specular>.015 .015 .015 1</specular>
+        </material>
+      </visual>
+      <visual name="right_ribbon_end">
+        <pose>-0.1160000 -0.0140000 0.1170000 -0.2500000 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.005 0.01 0.027</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.67 .015 .035 1</ambient>
+          <diffuse>.67 .015 .035 1</diffuse>
+          <specular>.015 .015 .015 1</specular>
+        </material>
+      </visual>
+      <visual name="right_eye_rim">
+        <pose>-0.1460000 -0.0340000 0.2090000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.008 0.01 0.012</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.88 .84 .71 1</ambient>
+          <diffuse>.88 .84 .71 1</diffuse>
+          <specular>.015 .015 .015 1</specular>
+        </material>
+      </visual>
+      <visual name="right_eye">
+        <pose>-0.1510000 -0.0350000 0.2090000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.007 0.007 0.009</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.012 .009 .006 1</ambient>
+          <diffuse>.012 .009 .006 1</diffuse>
+          <specular>.015 .015 .015 1</specular>
+        </material>
+      </visual>
+      <visual name="right_eye_glint">
+        <pose>-0.1570000 -0.0340000 0.2120000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.0015 0.002 0.0025</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.92 .92 .88 1</ambient>
+          <diffuse>.92 .92 .88 1</diffuse>
+          <specular>.015 .015 .015 1</specular>
+        </material>
+      </visual>
+      <visual name="right_ear">
+        <pose>-0.0920000 -0.0640000 0.2310000 -0.4000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.018 0.039 0.014</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <specular>.015 .015 .015 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://rudolph/fur.png</albedo_map>
+              <roughness>1</roughness>
+              <metalness>0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="right_ear_inner">
+        <pose>-0.1050000 -0.0670000 0.2330000 -0.4000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.006 0.029 0.009</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.88 .84 .71 1</ambient>
+          <diffuse>.88 .84 .71 1</diffuse>
+          <specular>.015 .015 .015 1</specular>
+        </material>
+      </visual>
+      <visual name="right_front_leg">
+        <pose>-0.1030000 -0.0635000 0.0630000 0.0000000 2.2575827 -2.7672590</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.025 0.024 0.07085451996203894</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <specular>.015 .015 .015 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://rudolph/fur.png</albedo_map>
+              <roughness>1</roughness>
+              <metalness>0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <collision name="right_front_leg_collision">
+        <pose>-0.1030000 -0.0635000 0.0630000 0.0000000 2.2575827 -2.7672590</pose>
+        <geometry>
+          <box>
+            <size>0.05 0.048 0.14170903992407788</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="right_front_hoof">
+        <pose>-0.1560000 -0.0840000 0.0180000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.027 0.024 0.018</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.055 .035 .025 1</ambient>
+          <diffuse>.055 .035 .025 1</diffuse>
+          <specular>.015 .015 .015 1</specular>
+        </material>
+      </visual>
+      <collision name="right_front_hoof_collision">
+        <pose>-0.1560000 -0.0840000 0.0180000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <box>
+            <size>0.054 0.048 0.036</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="right_hind_leg">
+        <pose>0.1205000 -0.0650000 0.0615000 0.0000000 2.5640242 -1.0338856</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.028 0.026 0.058760473634670136</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <specular>.015 .015 .015 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://rudolph/fur.png</albedo_map>
+              <roughness>1</roughness>
+              <metalness>0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <collision name="right_hind_leg_collision">
+        <pose>0.1205000 -0.0650000 0.0615000 0.0000000 2.5640242 -1.0338856</pose>
+        <geometry>
+          <box>
+            <size>0.056 0.052 0.11752094726934027</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="right_hind_hoof">
+        <pose>0.1390000 -0.0870000 0.0180000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.026 0.025 0.018</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.055 .035 .025 1</ambient>
+          <diffuse>.055 .035 .025 1</diffuse>
+          <specular>.015 .015 .015 1</specular>
+        </material>
+      </visual>
+      <collision name="right_hind_hoof_collision">
+        <pose>0.1390000 -0.0870000 0.0180000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <box>
+            <size>0.052 0.05 0.036</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="right_antler_palm">
+        <pose>-0.1030000 -0.0460000 0.2630000 0.3500000 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.01 0.027 0.025</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.67 .015 .035 1</ambient>
+          <diffuse>.67 .015 .035 1</diffuse>
+          <specular>.015 .015 .015 1</specular>
+        </material>
+      </visual>
+      <visual name="right_antler_outer">
+        <pose>-0.1030000 -0.0770000 0.2895000 0.0000000 0.7963867 -1.5707963</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.009 0.011 0.03667530108639233</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.67 .015 .035 1</ambient>
+          <diffuse>.67 .015 .035 1</diffuse>
+          <specular>.015 .015 .015 1</specular>
+        </material>
+      </visual>
+      <visual name="right_antler_middle">
+        <pose>-0.1030000 -0.0540000 0.2880000 0.0000000 0.4266275 -1.5707963</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.008 0.009 0.028166091947189137</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.67 .015 .035 1</ambient>
+          <diffuse>.67 .015 .035 1</diffuse>
+          <specular>.015 .015 .015 1</specular>
+        </material>
+      </visual>
+      <visual name="right_antler_lower">
+        <pose>-0.1030000 -0.0745000 0.2665000 0.0000000 1.1547318 -1.5707963</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.007 0.009 0.02700531854708632</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.67 .015 .035 1</ambient>
+          <diffuse>.67 .015 .035 1</diffuse>
+          <specular>.015 .015 .015 1</specular>
+        </material>
+      </visual>
+      <visual name="left_bow_loop">
+        <pose>-0.1130000 0.0220000 0.1430000 0.3500000 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.006 0.025 0.011</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.67 .015 .035 1</ambient>
+          <diffuse>.67 .015 .035 1</diffuse>
+          <specular>.015 .015 .015 1</specular>
+        </material>
+      </visual>
+      <visual name="left_ribbon_end">
+        <pose>-0.1160000 0.0140000 0.1170000 0.2500000 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.005 0.01 0.027</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.67 .015 .035 1</ambient>
+          <diffuse>.67 .015 .035 1</diffuse>
+          <specular>.015 .015 .015 1</specular>
+        </material>
+      </visual>
+      <visual name="left_eye_rim">
+        <pose>-0.1460000 0.0340000 0.2090000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.008 0.01 0.012</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.88 .84 .71 1</ambient>
+          <diffuse>.88 .84 .71 1</diffuse>
+          <specular>.015 .015 .015 1</specular>
+        </material>
+      </visual>
+      <visual name="left_eye">
+        <pose>-0.1510000 0.0350000 0.2090000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.007 0.007 0.009</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.012 .009 .006 1</ambient>
+          <diffuse>.012 .009 .006 1</diffuse>
+          <specular>.015 .015 .015 1</specular>
+        </material>
+      </visual>
+      <visual name="left_eye_glint">
+        <pose>-0.1570000 0.0340000 0.2120000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.0015 0.002 0.0025</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.92 .92 .88 1</ambient>
+          <diffuse>.92 .92 .88 1</diffuse>
+          <specular>.015 .015 .015 1</specular>
+        </material>
+      </visual>
+      <visual name="left_ear">
+        <pose>-0.0920000 0.0640000 0.2310000 0.4000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.018 0.039 0.014</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <specular>.015 .015 .015 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://rudolph/fur.png</albedo_map>
+              <roughness>1</roughness>
+              <metalness>0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="left_ear_inner">
+        <pose>-0.1050000 0.0670000 0.2330000 0.4000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.006 0.029 0.009</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.88 .84 .71 1</ambient>
+          <diffuse>.88 .84 .71 1</diffuse>
+          <specular>.015 .015 .015 1</specular>
+        </material>
+      </visual>
+      <visual name="left_front_leg">
+        <pose>-0.1030000 0.0635000 0.0630000 0.0000000 2.2575827 2.7672590</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.025 0.024 0.07085451996203894</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <specular>.015 .015 .015 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://rudolph/fur.png</albedo_map>
+              <roughness>1</roughness>
+              <metalness>0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <collision name="left_front_leg_collision">
+        <pose>-0.1030000 0.0635000 0.0630000 0.0000000 2.2575827 2.7672590</pose>
+        <geometry>
+          <box>
+            <size>0.05 0.048 0.14170903992407788</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="left_front_hoof">
+        <pose>-0.1560000 0.0840000 0.0180000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.027 0.024 0.018</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.055 .035 .025 1</ambient>
+          <diffuse>.055 .035 .025 1</diffuse>
+          <specular>.015 .015 .015 1</specular>
+        </material>
+      </visual>
+      <collision name="left_front_hoof_collision">
+        <pose>-0.1560000 0.0840000 0.0180000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <box>
+            <size>0.054 0.048 0.036</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="left_hind_leg">
+        <pose>0.1205000 0.0650000 0.0615000 0.0000000 2.5640242 1.0338856</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.028 0.026 0.058760473634670136</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <specular>.015 .015 .015 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://rudolph/fur.png</albedo_map>
+              <roughness>1</roughness>
+              <metalness>0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <collision name="left_hind_leg_collision">
+        <pose>0.1205000 0.0650000 0.0615000 0.0000000 2.5640242 1.0338856</pose>
+        <geometry>
+          <box>
+            <size>0.056 0.052 0.11752094726934027</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="left_hind_hoof">
+        <pose>0.1390000 0.0870000 0.0180000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.026 0.025 0.018</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.055 .035 .025 1</ambient>
+          <diffuse>.055 .035 .025 1</diffuse>
+          <specular>.015 .015 .015 1</specular>
+        </material>
+      </visual>
+      <collision name="left_hind_hoof_collision">
+        <pose>0.1390000 0.0870000 0.0180000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <box>
+            <size>0.052 0.05 0.036</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="left_antler_palm">
+        <pose>-0.1030000 0.0460000 0.2630000 -0.3500000 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.01 0.027 0.025</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.67 .015 .035 1</ambient>
+          <diffuse>.67 .015 .035 1</diffuse>
+          <specular>.015 .015 .015 1</specular>
+        </material>
+      </visual>
+      <visual name="left_antler_outer">
+        <pose>-0.1030000 0.0770000 0.2895000 0.0000000 0.7963867 1.5707963</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.009 0.011 0.03667530108639233</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.67 .015 .035 1</ambient>
+          <diffuse>.67 .015 .035 1</diffuse>
+          <specular>.015 .015 .015 1</specular>
+        </material>
+      </visual>
+      <visual name="left_antler_middle">
+        <pose>-0.1030000 0.0540000 0.2880000 0.0000000 0.4266275 1.5707963</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.008 0.009 0.028166091947189137</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.67 .015 .035 1</ambient>
+          <diffuse>.67 .015 .035 1</diffuse>
+          <specular>.015 .015 .015 1</specular>
+        </material>
+      </visual>
+      <visual name="left_antler_lower">
+        <pose>-0.1030000 0.0745000 0.2665000 0.0000000 1.1547318 1.5707963</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.007 0.009 0.02700531854708632</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.67 .015 .035 1</ambient>
+          <diffuse>.67 .015 .035 1</diffuse>
+          <specular>.015 .015 .015 1</specular>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

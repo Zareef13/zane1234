@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "detector_publishers": [
+    "mobilenet_detector"
+  ],
+  "metrics_count": 22,
+  "compressed_frames": 22,
+  "pose_count": 753,
+  "command_count": 76,
+  "net_displacement_m": 0.6534373893290955,
+  "mission_states": [
+    "exploring"
+  ],
+  "limits": "55 wall-second startup/movement smoke test; not a complete arena mission or collision validation.",
+  "dashboard_camera_http_checks": {
+    "raw": {
+      "status": 200,
+      "bytes": 25643
+    },
+    "road": {
+      "status": 200,
+      "bytes": 31655
+    },
+    "detector": {
+      "status": 200,
+      "bytes": 53392
+    }
+  }
+}

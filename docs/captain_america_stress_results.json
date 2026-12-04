@@ -1,0 +1,2280 @@
+{
+  "torch": "2.5.1",
+  "torchvision": "0.20.1",
+  "weights": "https://download.pytorch.org/models/ssdlite320_mobilenet_v3_large_coco-a79551df.pth",
+  "threshold": 0.5,
+  "matching_iou": 0.3,
+  "sources": [
+    {
+      "name": "figure_marble",
+      "image_url": "https://di2ponv0v5otw.cloudfront.net/posts/2023/07/06/64a6d0ecd90959cb44d3893d/m_64a6d0ef5d686b7d3a20cf75.jpeg",
+      "page_url": "https://poshmark.com/listing/Captain-America-Titan-Hero-Avengers-Marvel-Comics-12-Action-Figure-Hasbro-2013-64a6d0ecd90959cb44d3893d",
+      "file": "figure_marble.jpg",
+      "box": [
+        184,
+        13,
+        382,
+        535
+      ]
+    },
+    {
+      "name": "figure_classic",
+      "image_url": "https://di2ponv0v5otw.cloudfront.net/posts/2025/11/15/6918fafa450b42d9d14a17bf/m_6918fafa9f19e28a87bbcfea.jpg",
+      "page_url": "https://poshmark.com/listing/Hasbro-Marvel-Titan-Hero-Series-Captain-America-12-Action-Figure-Classic-Suit-6918fafa450b42d9d14a17bf",
+      "file": "figure_classic.jpg",
+      "box": [
+        195,
+        21,
+        378,
+        551
+      ]
+    },
+    {
+      "name": "figure_only",
+      "image_url": "https://di2ponv0v5otw.cloudfront.net/posts/2022/10/23/6355fe747687ee4a30307095/m_6355feec8634cb3921314b83.jpeg",
+      "page_url": "https://poshmark.com/listing/2013-Captain-America-Figure-Only-12-Hasbro-Titan-Hero-Series-Avengers-Marvel-6355fe747687ee4a30307095",
+      "file": "figure_only.jpg",
+      "box": [
+        151,
+        31,
+        354,
+        580
+      ]
+    }
+  ],
+  "limits": "Public substitute photos, not the user attachment or actual demo prop. Synthetic 2D transformations and simple negatives; not metric-distance or real-world recall validation.",
+  "cases": [
+    {
+      "source": "figure_marble",
+      "variant": "baseline",
+      "positive": true,
+      "expected_box": [
+        184,
+        13,
+        382,
+        535
+      ],
+      "figure_height_pixels": 522,
+      "score": 0.9970581531524658,
+      "any_person_score": 0.9970581531524658,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.9970581531524658,
+        "stop sign": 0.016417499631643295,
+        "teddy bear": 0.0
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.601
+    },
+    {
+      "source": "figure_marble",
+      "variant": "scale_0.75",
+      "positive": true,
+      "expected_box": [
+        210.5,
+        82.25,
+        359.0,
+        473.75
+      ],
+      "figure_height_pixels": 391.5,
+      "score": 0.9960190653800964,
+      "any_person_score": 0.9960190653800964,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.9960190653800964,
+        "stop sign": 0.0,
+        "teddy bear": 0.009144540876150131
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.435
+    },
+    {
+      "source": "figure_marble",
+      "variant": "scale_0.5",
+      "positive": true,
+      "expected_box": [
+        237.0,
+        151.5,
+        336.0,
+        412.5
+      ],
+      "figure_height_pixels": 261.0,
+      "score": 0.9432871341705322,
+      "any_person_score": 0.9432871341705322,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.9432871341705322,
+        "stop sign": 0.0,
+        "teddy bear": 0.0
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.18
+    },
+    {
+      "source": "figure_marble",
+      "variant": "scale_0.35",
+      "positive": true,
+      "expected_box": [
+        252.89999389648438,
+        193.0500030517578,
+        322.20001220703125,
+        375.75
+      ],
+      "figure_height_pixels": 182.7,
+      "score": 0.9932697415351868,
+      "any_person_score": 0.9932697415351868,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.9932697415351868,
+        "stop sign": 0.0,
+        "teddy bear": 0.0
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.301
+    },
+    {
+      "source": "figure_marble",
+      "variant": "scale_0.25",
+      "positive": true,
+      "expected_box": [
+        263.5,
+        220.75,
+        313.0,
+        351.25
+      ],
+      "figure_height_pixels": 130.5,
+      "score": 0.5141944885253906,
+      "any_person_score": 0.5141944885253906,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.5141944885253906,
+        "stop sign": 0.0,
+        "teddy bear": 0.0
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": false
+      },
+      "seconds": 1.266
+    },
+    {
+      "source": "figure_marble",
+      "variant": "scale_0.15",
+      "positive": true,
+      "expected_box": [
+        274.1000061035156,
+        248.4499969482422,
+        303.79998779296875,
+        326.75
+      ],
+      "figure_height_pixels": 78.3,
+      "score": 0.05498379096388817,
+      "any_person_score": 0.05498379096388817,
+      "accepted": false,
+      "target_scores": {
+        "person": 0.05498379096388817,
+        "stop sign": 0.0,
+        "teddy bear": 0.0
+      },
+      "threshold_sweep": {
+        "0.3": false,
+        "0.5": false,
+        "0.7": false
+      },
+      "seconds": 1.176
+    },
+    {
+      "source": "figure_marble",
+      "variant": "tilt_-30",
+      "positive": true,
+      "expected_box": [
+        75.70130920410156,
+        -2.8890368938446045,
+        508.1743469238281,
+        548.1762084960938
+      ],
+      "figure_height_pixels": 551.1,
+      "score": 0.859216570854187,
+      "any_person_score": 0.859216570854187,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.859216570854187,
+        "stop sign": 0.0,
+        "teddy bear": 0.00842971820384264
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.197
+    },
+    {
+      "source": "figure_marble",
+      "variant": "tilt_-15",
+      "positive": true,
+      "expected_box": [
+        124.2011947631836,
+        -4.996272563934326,
+        450.55804443359375,
+        550.4631958007812
+      ],
+      "figure_height_pixels": 555.5,
+      "score": 0.9961835741996765,
+      "any_person_score": 0.9961835741996765,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.9961835741996765,
+        "stop sign": 0.0,
+        "teddy bear": 0.009069575928151608
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.196
+    },
+    {
+      "source": "figure_marble",
+      "variant": "tilt_+15",
+      "positive": true,
+      "expected_box": [
+        115.91898345947266,
+        -1.3728060722351074,
+        442.2758483886719,
+        554.086669921875
+      ],
+      "figure_height_pixels": 555.5,
+      "score": 0.9968724846839905,
+      "any_person_score": 0.9968724846839905,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.9968724846839905,
+        "stop sign": 0.0,
+        "teddy bear": 0.0
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.185
+    },
+    {
+      "source": "figure_marble",
+      "variant": "tilt_+30",
+      "positive": true,
+      "expected_box": [
+        59.7013053894043,
+        4.110963344573975,
+        492.1743469238281,
+        555.1762084960938
+      ],
+      "figure_height_pixels": 551.1,
+      "score": 0.6137973070144653,
+      "any_person_score": 0.6137973070144653,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.6137973070144653,
+        "stop sign": 0.005519704893231392,
+        "teddy bear": 0.010005793534219265
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": false
+      },
+      "seconds": 1.228
+    },
+    {
+      "source": "figure_marble",
+      "variant": "perspective_0.2",
+      "positive": true,
+      "expected_box": [
+        170.47923278808594,
+        33.35463333129883,
+        327.99407958984375,
+        516.996826171875
+      ],
+      "figure_height_pixels": 483.6,
+      "score": 0.9270099997520447,
+      "any_person_score": 0.9270099997520447,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.9270099997520447,
+        "stop sign": 0.0,
+        "teddy bear": 0.0
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.665
+    },
+    {
+      "source": "figure_marble",
+      "variant": "perspective_0.4",
+      "positive": true,
+      "expected_box": [
+        151.87855529785156,
+        61.35673522949219,
+        265.4472961425781,
+        492.2296142578125
+      ],
+      "figure_height_pixels": 430.9,
+      "score": 0.9978563189506531,
+      "any_person_score": 0.9978563189506531,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.9978563189506531,
+        "stop sign": 0.0,
+        "teddy bear": 0.0
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.355
+    },
+    {
+      "source": "figure_marble",
+      "variant": "occlude_left_0.15",
+      "positive": true,
+      "expected_box": [
+        184,
+        13,
+        382,
+        535
+      ],
+      "figure_height_pixels": 522,
+      "score": 0.9948539137840271,
+      "any_person_score": 0.9948539137840271,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.9948539137840271,
+        "stop sign": 0.020363733172416687,
+        "teddy bear": 0.0
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.395
+    },
+    {
+      "source": "figure_marble",
+      "variant": "occlude_left_0.3",
+      "positive": true,
+      "expected_box": [
+        184,
+        13,
+        382,
+        535
+      ],
+      "figure_height_pixels": 522,
+      "score": 0.9966291785240173,
+      "any_person_score": 0.9966291785240173,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.9966291785240173,
+        "stop sign": 0.02698533423244953,
+        "teddy bear": 0.0
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.269
+    },
+    {
+      "source": "figure_marble",
+      "variant": "occlude_right_0.15",
+      "positive": true,
+      "expected_box": [
+        184,
+        13,
+        382,
+        535
+      ],
+      "figure_height_pixels": 522,
+      "score": 0.9955456256866455,
+      "any_person_score": 0.9955456256866455,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.9955456256866455,
+        "stop sign": 0.02035026252269745,
+        "teddy bear": 0.0
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.365
+    },
+    {
+      "source": "figure_marble",
+      "variant": "occlude_right_0.3",
+      "positive": true,
+      "expected_box": [
+        184,
+        13,
+        382,
+        535
+      ],
+      "figure_height_pixels": 522,
+      "score": 0.9723353981971741,
+      "any_person_score": 0.9723353981971741,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.9723353981971741,
+        "stop sign": 0.017563698813319206,
+        "teddy bear": 0.0
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.344
+    },
+    {
+      "source": "figure_marble",
+      "variant": "head_covered",
+      "positive": true,
+      "expected_box": [
+        184,
+        13,
+        382,
+        535
+      ],
+      "figure_height_pixels": 522,
+      "score": 0.9879946112632751,
+      "any_person_score": 0.9879946112632751,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.9879946112632751,
+        "stop sign": 0.025189826264977455,
+        "teddy bear": 0.024445146322250366
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.545
+    },
+    {
+      "source": "figure_marble",
+      "variant": "legs_covered",
+      "positive": true,
+      "expected_box": [
+        184,
+        13,
+        382,
+        535
+      ],
+      "figure_height_pixels": 522,
+      "score": 0.9932742118835449,
+      "any_person_score": 0.9932742118835449,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.9932742118835449,
+        "stop sign": 0.010045582428574562,
+        "teddy bear": 0.006864210590720177
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.236
+    },
+    {
+      "source": "figure_marble",
+      "variant": "torso_covered",
+      "positive": true,
+      "expected_box": [
+        184,
+        13,
+        382,
+        535
+      ],
+      "figure_height_pixels": 522,
+      "score": 0.9870135188102722,
+      "any_person_score": 0.9870135188102722,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.9870135188102722,
+        "stop sign": 0.0200640968978405,
+        "teddy bear": 0.005227339919656515
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.572
+    },
+    {
+      "source": "figure_marble",
+      "variant": "blur_1.5",
+      "positive": true,
+      "expected_box": [
+        184,
+        13,
+        382,
+        535
+      ],
+      "figure_height_pixels": 522,
+      "score": 0.9982062578201294,
+      "any_person_score": 0.9982062578201294,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.9982062578201294,
+        "stop sign": 0.017527878284454346,
+        "teddy bear": 0.0
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.261
+    },
+    {
+      "source": "figure_marble",
+      "variant": "blur_3",
+      "positive": true,
+      "expected_box": [
+        184,
+        13,
+        382,
+        535
+      ],
+      "figure_height_pixels": 522,
+      "score": 0.9987674951553345,
+      "any_person_score": 0.9987674951553345,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.9987674951553345,
+        "stop sign": 0.0,
+        "teddy bear": 0.0
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.225
+    },
+    {
+      "source": "figure_marble",
+      "variant": "brightness_0.5",
+      "positive": true,
+      "expected_box": [
+        184,
+        13,
+        382,
+        535
+      ],
+      "figure_height_pixels": 522,
+      "score": 0.92995285987854,
+      "any_person_score": 0.92995285987854,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.92995285987854,
+        "stop sign": 0.0,
+        "teddy bear": 0.04937342554330826
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.562
+    },
+    {
+      "source": "figure_marble",
+      "variant": "brightness_0.25",
+      "positive": true,
+      "expected_box": [
+        184,
+        13,
+        382,
+        535
+      ],
+      "figure_height_pixels": 522,
+      "score": 0.9373248219490051,
+      "any_person_score": 0.9373248219490051,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.9373248219490051,
+        "stop sign": 0.0,
+        "teddy bear": 0.05719735473394394
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.251
+    },
+    {
+      "source": "figure_marble",
+      "variant": "combined_scale_0.5",
+      "positive": true,
+      "expected_box": [
+        200.14866638183594,
+        163.39088439941406,
+        343.6263732910156,
+        417.0325622558594
+      ],
+      "figure_height_pixels": 253.6,
+      "score": 0.960026204586029,
+      "any_person_score": 0.960026204586029,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.960026204586029,
+        "stop sign": 0.02707785740494728,
+        "teddy bear": 0.0
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.104
+    },
+    {
+      "source": "figure_marble",
+      "variant": "combined_scale_0.25",
+      "positive": true,
+      "expected_box": [
+        245.07432556152344,
+        226.6954345703125,
+        316.8132019042969,
+        353.51629638671875
+      ],
+      "figure_height_pixels": 126.8,
+      "score": 0.18048742413520813,
+      "any_person_score": 0.18048742413520813,
+      "accepted": false,
+      "target_scores": {
+        "person": 0.18048742413520813,
+        "stop sign": 0.0,
+        "teddy bear": 0.0
+      },
+      "threshold_sweep": {
+        "0.3": false,
+        "0.5": false,
+        "0.7": false
+      },
+      "seconds": 1.228
+    },
+    {
+      "source": "figure_marble",
+      "variant": "upper_body_only",
+      "positive": true,
+      "expected_box": [
+        184,
+        133,
+        382,
+        446
+      ],
+      "figure_height_pixels": 313,
+      "score": 0.9983177185058594,
+      "any_person_score": 0.9983177185058594,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.9983177185058594,
+        "stop sign": 0.0,
+        "teddy bear": 0.030816536396741867
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.519
+    },
+    {
+      "source": "figure_marble",
+      "variant": "legs_only",
+      "positive": true,
+      "expected_box": [
+        184,
+        172,
+        382,
+        407
+      ],
+      "figure_height_pixels": 235,
+      "score": 0.7468286752700806,
+      "any_person_score": 0.7468286752700806,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.7468286752700806,
+        "stop sign": 0.0,
+        "teddy bear": 0.010684039443731308
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.039
+    },
+    {
+      "source": "figure_marble",
+      "variant": "negative_gray",
+      "positive": false,
+      "expected_box": null,
+      "figure_height_pixels": null,
+      "score": 0.019965190440416336,
+      "any_person_score": 0.019965190440416336,
+      "accepted": false,
+      "target_scores": {
+        "person": 0.019965190440416336,
+        "stop sign": 0.0,
+        "teddy bear": 0.0
+      },
+      "threshold_sweep": {
+        "0.3": false,
+        "0.5": false,
+        "0.7": false
+      },
+      "seconds": 1.355
+    },
+    {
+      "source": "figure_marble",
+      "variant": "negative_background_strip",
+      "positive": false,
+      "expected_box": null,
+      "figure_height_pixels": null,
+      "score": 0.055682942271232605,
+      "any_person_score": 0.055682942271232605,
+      "accepted": false,
+      "target_scores": {
+        "person": 0.055682942271232605,
+        "stop sign": 0.0,
+        "teddy bear": 0.0
+      },
+      "threshold_sweep": {
+        "0.3": false,
+        "0.5": false,
+        "0.7": false
+      },
+      "seconds": 1.133
+    },
+    {
+      "source": "figure_classic",
+      "variant": "baseline",
+      "positive": true,
+      "expected_box": [
+        195,
+        21,
+        378,
+        551
+      ],
+      "figure_height_pixels": 530,
+      "score": 0.998515784740448,
+      "any_person_score": 0.998515784740448,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.998515784740448,
+        "stop sign": 0.0,
+        "teddy bear": 0.010227818973362446
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.271
+    },
+    {
+      "source": "figure_classic",
+      "variant": "scale_0.75",
+      "positive": true,
+      "expected_box": [
+        218.75,
+        88.25,
+        356.0,
+        485.75
+      ],
+      "figure_height_pixels": 397.5,
+      "score": 0.9976663589477539,
+      "any_person_score": 0.9976663589477539,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.9976663589477539,
+        "stop sign": 0.0,
+        "teddy bear": 0.007524642627686262
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.339
+    },
+    {
+      "source": "figure_classic",
+      "variant": "scale_0.5",
+      "positive": true,
+      "expected_box": [
+        242.5,
+        155.5,
+        334.0,
+        420.5
+      ],
+      "figure_height_pixels": 265.0,
+      "score": 0.540343165397644,
+      "any_person_score": 0.540343165397644,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.540343165397644,
+        "stop sign": 0.0,
+        "teddy bear": 0.0
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": false
+      },
+      "seconds": 1.363
+    },
+    {
+      "source": "figure_classic",
+      "variant": "scale_0.35",
+      "positive": true,
+      "expected_box": [
+        256.75,
+        195.85000610351562,
+        320.79998779296875,
+        381.3500061035156
+      ],
+      "figure_height_pixels": 185.5,
+      "score": 0.9443582892417908,
+      "any_person_score": 0.9443582892417908,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.9443582892417908,
+        "stop sign": 0.0,
+        "teddy bear": 0.0
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 0.873
+    },
+    {
+      "source": "figure_classic",
+      "variant": "scale_0.25",
+      "positive": true,
+      "expected_box": [
+        266.25,
+        222.75,
+        312.0,
+        355.25
+      ],
+      "figure_height_pixels": 132.5,
+      "score": 0.49941179156303406,
+      "any_person_score": 0.49941179156303406,
+      "accepted": false,
+      "target_scores": {
+        "person": 0.49941179156303406,
+        "stop sign": 0.0,
+        "teddy bear": 0.0
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": false,
+        "0.7": false
+      },
+      "seconds": 1.283
+    },
+    {
+      "source": "figure_classic",
+      "variant": "scale_0.15",
+      "positive": true,
+      "expected_box": [
+        275.75,
+        249.64999389648438,
+        303.20001220703125,
+        329.1499938964844
+      ],
+      "figure_height_pixels": 79.5,
+      "score": 0.05776376277208328,
+      "any_person_score": 0.05776376277208328,
+      "accepted": false,
+      "target_scores": {
+        "person": 0.05776376277208328,
+        "stop sign": 0.0,
+        "teddy bear": 0.0
+      },
+      "threshold_sweep": {
+        "0.3": false,
+        "0.5": false,
+        "0.7": false
+      },
+      "seconds": 1.593
+    },
+    {
+      "source": "figure_classic",
+      "variant": "tilt_-30",
+      "positive": true,
+      "expected_box": [
+        77.22758483886719,
+        9.539166450500488,
+        500.7102355957031,
+        560.0326538085938
+      ],
+      "figure_height_pixels": 550.5,
+      "score": 0.9975683093070984,
+      "any_person_score": 0.9975683093070984,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.9975683093070984,
+        "stop sign": 0.0,
+        "teddy bear": 0.0
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.442
+    },
+    {
+      "source": "figure_classic",
+      "variant": "tilt_-15",
+      "positive": true,
+      "expected_box": [
+        130.68527221679688,
+        5.57814359664917,
+        444.6238098144531,
+        564.8826904296875
+      ],
+      "figure_height_pixels": 559.3,
+      "score": 0.9980645775794983,
+      "any_person_score": 0.9980645775794983,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.9980645775794983,
+        "stop sign": 0.0,
+        "teddy bear": 0.010648531839251518
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.162
+    },
+    {
+      "source": "figure_classic",
+      "variant": "tilt_+15",
+      "positive": true,
+      "expected_box": [
+        128.61473083496094,
+        7.389876842498779,
+        442.5532531738281,
+        566.6944580078125
+      ],
+      "figure_height_pixels": 559.3,
+      "score": 0.9975574016571045,
+      "any_person_score": 0.9975574016571045,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.9975574016571045,
+        "stop sign": 0.0,
+        "teddy bear": 0.0
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.4
+    },
+    {
+      "source": "figure_classic",
+      "variant": "tilt_+30",
+      "positive": true,
+      "expected_box": [
+        73.22758483886719,
+        13.039166450500488,
+        496.7102355957031,
+        563.5326538085938
+      ],
+      "figure_height_pixels": 550.5,
+      "score": 0.9975869655609131,
+      "any_person_score": 0.9975869655609131,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.9975869655609131,
+        "stop sign": 0.0,
+        "teddy bear": 0.012832388281822205
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.456
+    },
+    {
+      "source": "figure_classic",
+      "variant": "perspective_0.2",
+      "positive": true,
+      "expected_box": [
+        179.88072204589844,
+        41.85685729980469,
+        325.040771484375,
+        530.763427734375
+      ],
+      "figure_height_pixels": 488.9,
+      "score": 0.9946221113204956,
+      "any_person_score": 0.9946221113204956,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.9946221113204956,
+        "stop sign": 0.0,
+        "teddy bear": 0.00846348237246275
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.297
+    },
+    {
+      "source": "figure_classic",
+      "variant": "perspective_0.4",
+      "positive": true,
+      "expected_box": [
+        159.2957763671875,
+        70.25352478027344,
+        263.5096130371094,
+        503.2112731933594
+      ],
+      "figure_height_pixels": 433.0,
+      "score": 0.9980818033218384,
+      "any_person_score": 0.9980818033218384,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.9980818033218384,
+        "stop sign": 0.0,
+        "teddy bear": 0.0
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.195
+    },
+    {
+      "source": "figure_classic",
+      "variant": "occlude_left_0.15",
+      "positive": true,
+      "expected_box": [
+        195,
+        21,
+        378,
+        551
+      ],
+      "figure_height_pixels": 530,
+      "score": 0.9996883869171143,
+      "any_person_score": 0.9996883869171143,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.9996883869171143,
+        "stop sign": 0.0,
+        "teddy bear": 0.0
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.104
+    },
+    {
+      "source": "figure_classic",
+      "variant": "occlude_left_0.3",
+      "positive": true,
+      "expected_box": [
+        195,
+        21,
+        378,
+        551
+      ],
+      "figure_height_pixels": 530,
+      "score": 0.9991104006767273,
+      "any_person_score": 0.9991104006767273,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.9991104006767273,
+        "stop sign": 0.0,
+        "teddy bear": 0.013849212788045406
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.395
+    },
+    {
+      "source": "figure_classic",
+      "variant": "occlude_right_0.15",
+      "positive": true,
+      "expected_box": [
+        195,
+        21,
+        378,
+        551
+      ],
+      "figure_height_pixels": 530,
+      "score": 0.9987009763717651,
+      "any_person_score": 0.9987009763717651,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.9987009763717651,
+        "stop sign": 0.0,
+        "teddy bear": 0.014395411126315594
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.26
+    },
+    {
+      "source": "figure_classic",
+      "variant": "occlude_right_0.3",
+      "positive": true,
+      "expected_box": [
+        195,
+        21,
+        378,
+        551
+      ],
+      "figure_height_pixels": 530,
+      "score": 0.9968019723892212,
+      "any_person_score": 0.9968019723892212,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.9968019723892212,
+        "stop sign": 0.0,
+        "teddy bear": 0.0
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.373
+    },
+    {
+      "source": "figure_classic",
+      "variant": "head_covered",
+      "positive": true,
+      "expected_box": [
+        195,
+        21,
+        378,
+        551
+      ],
+      "figure_height_pixels": 530,
+      "score": 0.9828344583511353,
+      "any_person_score": 0.9828344583511353,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.9828344583511353,
+        "stop sign": 0.0,
+        "teddy bear": 0.034176599234342575
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.283
+    },
+    {
+      "source": "figure_classic",
+      "variant": "legs_covered",
+      "positive": true,
+      "expected_box": [
+        195,
+        21,
+        378,
+        551
+      ],
+      "figure_height_pixels": 530,
+      "score": 0.9953482747077942,
+      "any_person_score": 0.9953482747077942,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.9953482747077942,
+        "stop sign": 0.0,
+        "teddy bear": 0.0
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.251
+    },
+    {
+      "source": "figure_classic",
+      "variant": "torso_covered",
+      "positive": true,
+      "expected_box": [
+        195,
+        21,
+        378,
+        551
+      ],
+      "figure_height_pixels": 530,
+      "score": 0.9994688630104065,
+      "any_person_score": 0.9994688630104065,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.9994688630104065,
+        "stop sign": 0.0,
+        "teddy bear": 0.038488224148750305
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.381
+    },
+    {
+      "source": "figure_classic",
+      "variant": "blur_1.5",
+      "positive": true,
+      "expected_box": [
+        195,
+        21,
+        378,
+        551
+      ],
+      "figure_height_pixels": 530,
+      "score": 0.9989186525344849,
+      "any_person_score": 0.9989186525344849,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.9989186525344849,
+        "stop sign": 0.0,
+        "teddy bear": 0.0
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.264
+    },
+    {
+      "source": "figure_classic",
+      "variant": "blur_3",
+      "positive": true,
+      "expected_box": [
+        195,
+        21,
+        378,
+        551
+      ],
+      "figure_height_pixels": 530,
+      "score": 0.9986151456832886,
+      "any_person_score": 0.9986151456832886,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.9986151456832886,
+        "stop sign": 0.0,
+        "teddy bear": 0.0
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.243
+    },
+    {
+      "source": "figure_classic",
+      "variant": "brightness_0.5",
+      "positive": true,
+      "expected_box": [
+        195,
+        21,
+        378,
+        551
+      ],
+      "figure_height_pixels": 530,
+      "score": 0.9986147880554199,
+      "any_person_score": 0.9986147880554199,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.9986147880554199,
+        "stop sign": 0.0,
+        "teddy bear": 0.00829372275620699
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.227
+    },
+    {
+      "source": "figure_classic",
+      "variant": "brightness_0.25",
+      "positive": true,
+      "expected_box": [
+        195,
+        21,
+        378,
+        551
+      ],
+      "figure_height_pixels": 530,
+      "score": 0.9992468357086182,
+      "any_person_score": 0.9992468357086182,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.9992468357086182,
+        "stop sign": 0.0,
+        "teddy bear": 0.0
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 0.936
+    },
+    {
+      "source": "figure_classic",
+      "variant": "combined_scale_0.5",
+      "positive": true,
+      "expected_box": [
+        205.9823760986328,
+        167.14114379882812,
+        343.9621887207031,
+        422.70062255859375
+      ],
+      "figure_height_pixels": 255.6,
+      "score": 0.9322327971458435,
+      "any_person_score": 0.9322327971458435,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.9322327971458435,
+        "stop sign": 0.0,
+        "teddy bear": 0.0
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.083
+    },
+    {
+      "source": "figure_classic",
+      "variant": "combined_scale_0.25",
+      "positive": true,
+      "expected_box": [
+        247.99119567871094,
+        228.57057189941406,
+        316.9811096191406,
+        356.3503112792969
+      ],
+      "figure_height_pixels": 127.8,
+      "score": 0.6387455463409424,
+      "any_person_score": 0.6387455463409424,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.6387455463409424,
+        "stop sign": 0.0,
+        "teddy bear": 0.0
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": false
+      },
+      "seconds": 1.36
+    },
+    {
+      "source": "figure_classic",
+      "variant": "upper_body_only",
+      "positive": true,
+      "expected_box": [
+        195,
+        131,
+        378,
+        449
+      ],
+      "figure_height_pixels": 318,
+      "score": 0.9976518750190735,
+      "any_person_score": 0.9976518750190735,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.9976518750190735,
+        "stop sign": 0.0,
+        "teddy bear": 0.0
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.397
+    },
+    {
+      "source": "figure_classic",
+      "variant": "legs_only",
+      "positive": true,
+      "expected_box": [
+        195,
+        170,
+        378,
+        409
+      ],
+      "figure_height_pixels": 239,
+      "score": 0.8758456707000732,
+      "any_person_score": 0.8758456707000732,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.8758456707000732,
+        "stop sign": 0.0,
+        "teddy bear": 0.023128105327486992
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.416
+    },
+    {
+      "source": "figure_classic",
+      "variant": "negative_gray",
+      "positive": false,
+      "expected_box": null,
+      "figure_height_pixels": null,
+      "score": 0.019965190440416336,
+      "any_person_score": 0.019965190440416336,
+      "accepted": false,
+      "target_scores": {
+        "person": 0.019965190440416336,
+        "stop sign": 0.0,
+        "teddy bear": 0.0
+      },
+      "threshold_sweep": {
+        "0.3": false,
+        "0.5": false,
+        "0.7": false
+      },
+      "seconds": 1.117
+    },
+    {
+      "source": "figure_classic",
+      "variant": "negative_background_strip",
+      "positive": false,
+      "expected_box": null,
+      "figure_height_pixels": null,
+      "score": 0.05283583700656891,
+      "any_person_score": 0.05283583700656891,
+      "accepted": false,
+      "target_scores": {
+        "person": 0.05283583700656891,
+        "stop sign": 0.0,
+        "teddy bear": 0.0
+      },
+      "threshold_sweep": {
+        "0.3": false,
+        "0.5": false,
+        "0.7": false
+      },
+      "seconds": 1.246
+    },
+    {
+      "source": "figure_only",
+      "variant": "baseline",
+      "positive": true,
+      "expected_box": [
+        151,
+        31,
+        354,
+        580
+      ],
+      "figure_height_pixels": 549,
+      "score": 0.9972662925720215,
+      "any_person_score": 0.9972662925720215,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.9972662925720215,
+        "stop sign": 0.0,
+        "teddy bear": 0.01730789989233017
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.139
+    },
+    {
+      "source": "figure_only",
+      "variant": "scale_0.75",
+      "positive": true,
+      "expected_box": [
+        185.75,
+        95.75,
+        338.0,
+        507.5
+      ],
+      "figure_height_pixels": 411.8,
+      "score": 0.9991425275802612,
+      "any_person_score": 0.9991425275802612,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.9991425275802612,
+        "stop sign": 0.0,
+        "teddy bear": 0.014302050694823265
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.154
+    },
+    {
+      "source": "figure_only",
+      "variant": "scale_0.5",
+      "positive": true,
+      "expected_box": [
+        220.5,
+        160.5,
+        322.0,
+        435.0
+      ],
+      "figure_height_pixels": 274.5,
+      "score": 0.9784544706344604,
+      "any_person_score": 0.9784544706344604,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.9784544706344604,
+        "stop sign": 0.0,
+        "teddy bear": 0.0
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.067
+    },
+    {
+      "source": "figure_only",
+      "variant": "scale_0.35",
+      "positive": true,
+      "expected_box": [
+        241.35000610351562,
+        199.35000610351562,
+        312.3999938964844,
+        391.5
+      ],
+      "figure_height_pixels": 192.1,
+      "score": 0.9981473684310913,
+      "any_person_score": 0.9981473684310913,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.9981473684310913,
+        "stop sign": 0.0,
+        "teddy bear": 0.0
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.244
+    },
+    {
+      "source": "figure_only",
+      "variant": "scale_0.25",
+      "positive": true,
+      "expected_box": [
+        255.25,
+        225.25,
+        306.0,
+        362.5
+      ],
+      "figure_height_pixels": 137.2,
+      "score": 0.7599560022354126,
+      "any_person_score": 0.7599560022354126,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.7599560022354126,
+        "stop sign": 0.0,
+        "teddy bear": 0.0
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.45
+    },
+    {
+      "source": "figure_only",
+      "variant": "scale_0.15",
+      "positive": true,
+      "expected_box": [
+        269.1499938964844,
+        251.14999389648438,
+        299.6000061035156,
+        333.5
+      ],
+      "figure_height_pixels": 82.4,
+      "score": 0.07384331524372101,
+      "any_person_score": 0.07384331524372101,
+      "accepted": false,
+      "target_scores": {
+        "person": 0.07384331524372101,
+        "stop sign": 0.0,
+        "teddy bear": 0.0
+      },
+      "threshold_sweep": {
+        "0.3": false,
+        "0.5": false,
+        "0.7": false
+      },
+      "seconds": 1.32
+    },
+    {
+      "source": "figure_only",
+      "variant": "tilt_-30",
+      "positive": true,
+      "expected_box": [
+        24.622468948364258,
+        -3.80057954788208,
+        474.9256286621094,
+        573.1473388671875
+      ],
+      "figure_height_pixels": 576.9,
+      "score": 0.9914854168891907,
+      "any_person_score": 0.9914854168891907,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.9914854168891907,
+        "stop sign": 0.0,
+        "teddy bear": 0.0
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.142
+    },
+    {
+      "source": "figure_only",
+      "variant": "tilt_-15",
+      "positive": true,
+      "expected_box": [
+        80.67878723144531,
+        3.8493638038635254,
+        418.8533935546875,
+        586.6829223632812
+      ],
+      "figure_height_pixels": 582.8,
+      "score": 0.997387707233429,
+      "any_person_score": 0.997387707233429,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.997387707233429,
+        "stop sign": 0.0,
+        "teddy bear": 0.0
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.432
+    },
+    {
+      "source": "figure_only",
+      "variant": "tilt_+15",
+      "positive": true,
+      "expected_box": [
+        88.70217895507812,
+        23.260791778564453,
+        426.87677001953125,
+        606.0943603515625
+      ],
+      "figure_height_pixels": 582.8,
+      "score": 0.9987244009971619,
+      "any_person_score": 0.9987244009971619,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.9987244009971619,
+        "stop sign": 0.0,
+        "teddy bear": 0.01265228446573019
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.44
+    },
+    {
+      "source": "figure_only",
+      "variant": "tilt_+30",
+      "positive": true,
+      "expected_box": [
+        40.122467041015625,
+        33.69942092895508,
+        490.4256286621094,
+        610.6473388671875
+      ],
+      "figure_height_pixels": 576.9,
+      "score": 0.9925388693809509,
+      "any_person_score": 0.9925388693809509,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.9925388693809509,
+        "stop sign": 0.0,
+        "teddy bear": 0.0
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.075
+    },
+    {
+      "source": "figure_only",
+      "variant": "perspective_0.2",
+      "positive": true,
+      "expected_box": [
+        141.77256774902344,
+        46.82719421386719,
+        307.1353759765625,
+        562.2784423828125
+      ],
+      "figure_height_pixels": 515.5,
+      "score": 0.3220106363296509,
+      "any_person_score": 0.3220106363296509,
+      "accepted": false,
+      "target_scores": {
+        "person": 0.3220106363296509,
+        "stop sign": 0.0,
+        "teddy bear": 0.015026022680103779
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": false,
+        "0.7": false
+      },
+      "seconds": 1.159
+    },
+    {
+      "source": "figure_only",
+      "variant": "perspective_0.4",
+      "positive": true,
+      "expected_box": [
+        128.66796875,
+        69.30460357666016,
+        251.61764526367188,
+        537.1106567382812
+      ],
+      "figure_height_pixels": 467.8,
+      "score": 0.9983217120170593,
+      "any_person_score": 0.9983217120170593,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.9983217120170593,
+        "stop sign": 0.0,
+        "teddy bear": 0.0
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.475
+    },
+    {
+      "source": "figure_only",
+      "variant": "occlude_left_0.15",
+      "positive": true,
+      "expected_box": [
+        151,
+        31,
+        354,
+        580
+      ],
+      "figure_height_pixels": 549,
+      "score": 0.9983193278312683,
+      "any_person_score": 0.9983193278312683,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.9983193278312683,
+        "stop sign": 0.0,
+        "teddy bear": 0.010933986864984035
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.31
+    },
+    {
+      "source": "figure_only",
+      "variant": "occlude_left_0.3",
+      "positive": true,
+      "expected_box": [
+        151,
+        31,
+        354,
+        580
+      ],
+      "figure_height_pixels": 549,
+      "score": 0.9992250204086304,
+      "any_person_score": 0.9992250204086304,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.9992250204086304,
+        "stop sign": 0.0,
+        "teddy bear": 0.02284744568169117
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.369
+    },
+    {
+      "source": "figure_only",
+      "variant": "occlude_right_0.15",
+      "positive": true,
+      "expected_box": [
+        151,
+        31,
+        354,
+        580
+      ],
+      "figure_height_pixels": 549,
+      "score": 0.9807471632957458,
+      "any_person_score": 0.9807471632957458,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.9807471632957458,
+        "stop sign": 0.0,
+        "teddy bear": 0.01544137392193079
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.374
+    },
+    {
+      "source": "figure_only",
+      "variant": "occlude_right_0.3",
+      "positive": true,
+      "expected_box": [
+        151,
+        31,
+        354,
+        580
+      ],
+      "figure_height_pixels": 549,
+      "score": 0.4457406997680664,
+      "any_person_score": 0.4457406997680664,
+      "accepted": false,
+      "target_scores": {
+        "person": 0.4457406997680664,
+        "stop sign": 0.0,
+        "teddy bear": 0.0
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": false,
+        "0.7": false
+      },
+      "seconds": 1.221
+    },
+    {
+      "source": "figure_only",
+      "variant": "head_covered",
+      "positive": true,
+      "expected_box": [
+        151,
+        31,
+        354,
+        580
+      ],
+      "figure_height_pixels": 549,
+      "score": 0.6685183048248291,
+      "any_person_score": 0.6685183048248291,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.6685183048248291,
+        "stop sign": 0.0,
+        "teddy bear": 0.05929797887802124
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": false
+      },
+      "seconds": 1.386
+    },
+    {
+      "source": "figure_only",
+      "variant": "legs_covered",
+      "positive": true,
+      "expected_box": [
+        151,
+        31,
+        354,
+        580
+      ],
+      "figure_height_pixels": 549,
+      "score": 0.9655723571777344,
+      "any_person_score": 0.9655723571777344,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.9655723571777344,
+        "stop sign": 0.0,
+        "teddy bear": 0.0
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.254
+    },
+    {
+      "source": "figure_only",
+      "variant": "torso_covered",
+      "positive": true,
+      "expected_box": [
+        151,
+        31,
+        354,
+        580
+      ],
+      "figure_height_pixels": 549,
+      "score": 0.9848437905311584,
+      "any_person_score": 0.9848437905311584,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.9848437905311584,
+        "stop sign": 0.013444621115922928,
+        "teddy bear": 0.021433968096971512
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.269
+    },
+    {
+      "source": "figure_only",
+      "variant": "blur_1.5",
+      "positive": true,
+      "expected_box": [
+        151,
+        31,
+        354,
+        580
+      ],
+      "figure_height_pixels": 549,
+      "score": 0.9970141649246216,
+      "any_person_score": 0.9970141649246216,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.9970141649246216,
+        "stop sign": 0.0,
+        "teddy bear": 0.011846546083688736
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.178
+    },
+    {
+      "source": "figure_only",
+      "variant": "blur_3",
+      "positive": true,
+      "expected_box": [
+        151,
+        31,
+        354,
+        580
+      ],
+      "figure_height_pixels": 549,
+      "score": 0.9964110255241394,
+      "any_person_score": 0.9964110255241394,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.9964110255241394,
+        "stop sign": 0.0,
+        "teddy bear": 0.0
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.495
+    },
+    {
+      "source": "figure_only",
+      "variant": "brightness_0.5",
+      "positive": true,
+      "expected_box": [
+        151,
+        31,
+        354,
+        580
+      ],
+      "figure_height_pixels": 549,
+      "score": 0.997730553150177,
+      "any_person_score": 0.997730553150177,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.997730553150177,
+        "stop sign": 0.0,
+        "teddy bear": 0.021320147439837456
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.199
+    },
+    {
+      "source": "figure_only",
+      "variant": "brightness_0.25",
+      "positive": true,
+      "expected_box": [
+        151,
+        31,
+        354,
+        580
+      ],
+      "figure_height_pixels": 549,
+      "score": 0.9980403780937195,
+      "any_person_score": 0.9980403780937195,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.9980403780937195,
+        "stop sign": 0.0,
+        "teddy bear": 0.00833312701433897
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.242
+    },
+    {
+      "source": "figure_only",
+      "variant": "combined_scale_0.5",
+      "positive": true,
+      "expected_box": [
+        187.61997985839844,
+        173.2476806640625,
+        338.1651306152344,
+        442.7533874511719
+      ],
+      "figure_height_pixels": 269.5,
+      "score": 0.9908571839332581,
+      "any_person_score": 0.9908571839332581,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.9908571839332581,
+        "stop sign": 0.0,
+        "teddy bear": 0.0
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.102
+    },
+    {
+      "source": "figure_only",
+      "variant": "combined_scale_0.25",
+      "positive": true,
+      "expected_box": [
+        238.80999755859375,
+        231.62384033203125,
+        314.08258056640625,
+        366.3766784667969
+      ],
+      "figure_height_pixels": 134.8,
+      "score": 0.8203219175338745,
+      "any_person_score": 0.8203219175338745,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.8203219175338745,
+        "stop sign": 0.0,
+        "teddy bear": 0.0
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.448
+    },
+    {
+      "source": "figure_only",
+      "variant": "upper_body_only",
+      "positive": true,
+      "expected_box": [
+        151,
+        125,
+        354,
+        454
+      ],
+      "figure_height_pixels": 329,
+      "score": 0.99700528383255,
+      "any_person_score": 0.99700528383255,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.99700528383255,
+        "stop sign": 0.0,
+        "teddy bear": 0.0
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.445
+    },
+    {
+      "source": "figure_only",
+      "variant": "legs_only",
+      "positive": true,
+      "expected_box": [
+        151,
+        166,
+        354,
+        414
+      ],
+      "figure_height_pixels": 248,
+      "score": 0.9103863835334778,
+      "any_person_score": 0.9103863835334778,
+      "accepted": true,
+      "target_scores": {
+        "person": 0.9103863835334778,
+        "stop sign": 0.0,
+        "teddy bear": 0.08495256304740906
+      },
+      "threshold_sweep": {
+        "0.3": true,
+        "0.5": true,
+        "0.7": true
+      },
+      "seconds": 1.363
+    },
+    {
+      "source": "figure_only",
+      "variant": "negative_gray",
+      "positive": false,
+      "expected_box": null,
+      "figure_height_pixels": null,
+      "score": 0.019965190440416336,
+      "any_person_score": 0.019965190440416336,
+      "accepted": false,
+      "target_scores": {
+        "person": 0.019965190440416336,
+        "stop sign": 0.0,
+        "teddy bear": 0.0
+      },
+      "threshold_sweep": {
+        "0.3": false,
+        "0.5": false,
+        "0.7": false
+      },
+      "seconds": 1.008
+    },
+    {
+      "source": "figure_only",
+      "variant": "negative_background_strip",
+      "positive": false,
+      "expected_box": null,
+      "figure_height_pixels": null,
+      "score": 0.054974641650915146,
+      "any_person_score": 0.054974641650915146,
+      "accepted": false,
+      "target_scores": {
+        "person": 0.054974641650915146,
+        "stop sign": 0.0,
+        "teddy bear": 0.0
+      },
+      "threshold_sweep": {
+        "0.3": false,
+        "0.5": false,
+        "0.7": false
+      },
+      "seconds": 1.074
+    }
+  ]
+}

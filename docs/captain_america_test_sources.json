@@ -1,0 +1,38 @@
+[
+  {
+    "name": "figure_marble",
+    "image_url": "https://di2ponv0v5otw.cloudfront.net/posts/2023/07/06/64a6d0ecd90959cb44d3893d/m_64a6d0ef5d686b7d3a20cf75.jpeg",
+    "page_url": "https://poshmark.com/listing/Captain-America-Titan-Hero-Avengers-Marvel-Comics-12-Action-Figure-Hasbro-2013-64a6d0ecd90959cb44d3893d",
+    "file": "figure_marble.jpg",
+    "box": [
+      184,
+      13,
+      382,
+      535
+    ]
+  },
+  {
+    "name": "figure_classic",
+    "image_url": "https://di2ponv0v5otw.cloudfront.net/posts/2025/11/15/6918fafa450b42d9d14a17bf/m_6918fafa9f19e28a87bbcfea.jpg",
+    "page_url": "https://poshmark.com/listing/Hasbro-Marvel-Titan-Hero-Series-Captain-America-12-Action-Figure-Classic-Suit-6918fafa450b42d9d14a17bf",
+    "file": "figure_classic.jpg",
+    "box": [
+      195,
+      21,
+      378,
+      551
+    ]
+  },
+  {
+    "name": "figure_only",
+    "image_url": "https://di2ponv0v5otw.cloudfront.net/posts/2022/10/23/6355fe747687ee4a30307095/m_6355feec8634cb3921314b83.jpeg",
+    "page_url": "https://poshmark.com/listing/2013-Captain-America-Figure-Only-12-Hasbro-Titan-Hero-Series-Avengers-Marvel-6355fe747687ee4a30307095",
+    "file": "figure_only.jpg",
+    "box": [
+      151,
+      31,
+      354,
+      580
+    ]
+  }
+]

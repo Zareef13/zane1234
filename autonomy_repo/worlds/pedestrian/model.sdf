@@ -1,0 +1,884 @@
+<sdf version="1.8">
+  <model name="demo_pedestrian">
+    <static>true</static>
+    <link name="figure">
+      <visual name="pelvis">
+        <pose>0.0000000 0.0000000 0.1580000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.0240000 0.0360000 0.0200000</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.035 .10 .23 1</ambient>
+          <diffuse>.035 .10 .23 1</diffuse>
+          <specular>.12 .12 .12 1</specular>
+        </material>
+      </visual>
+      <collision name="pelvis_collision">
+        <pose>0.0000000 0.0000000 0.1580000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <box>
+            <size>0.0480000 0.0720000 0.0400000</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="waist">
+        <pose>0.0000000 0.0000000 0.1830000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.0230000 0.0300000 0.0270000</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.88 .89 .85 1</ambient>
+          <diffuse>.88 .89 .85 1</diffuse>
+          <specular>.12 .12 .12 1</specular>
+        </material>
+      </visual>
+      <visual name="chest">
+        <pose>0.0000000 0.0000000 0.2150000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.0300000 0.0430000 0.0350000</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.035 .10 .23 1</ambient>
+          <diffuse>.035 .10 .23 1</diffuse>
+          <specular>.12 .12 .12 1</specular>
+        </material>
+      </visual>
+      <collision name="chest_collision">
+        <pose>0.0000000 0.0000000 0.2150000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <box>
+            <size>0.0600000 0.0860000 0.0700000</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="neck">
+        <pose>0.0000000 0.0000000 0.2530000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.0130000 0.0150000 0.0140000</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.67 .43 .28 1</ambient>
+          <diffuse>.67 .43 .28 1</diffuse>
+          <specular>.12 .12 .12 1</specular>
+        </material>
+      </visual>
+      <visual name="helmet">
+        <pose>0.0000000 0.0000000 0.2780000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.0210000 0.0210000 0.0220000</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.035 .10 .23 1</ambient>
+          <diffuse>.035 .10 .23 1</diffuse>
+          <specular>.12 .12 .12 1</specular>
+        </material>
+      </visual>
+      <collision name="helmet_collision">
+        <pose>0.0000000 0.0000000 0.2780000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <box>
+            <size>0.0420000 0.0420000 0.0440000</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="jaw">
+        <pose>-0.0140000 0.0000000 0.2650000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.0130000 0.0150000 0.0110000</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.67 .43 .28 1</ambient>
+          <diffuse>.67 .43 .28 1</diffuse>
+          <specular>.12 .12 .12 1</specular>
+        </material>
+      </visual>
+      <visual name="nose">
+        <pose>-0.0240000 0.0000000 0.2760000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.0060000 0.0040000 0.0060000</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.67 .43 .28 1</ambient>
+          <diffuse>.67 .43 .28 1</diffuse>
+          <specular>.12 .12 .12 1</specular>
+        </material>
+      </visual>
+      <visual name="chin">
+        <pose>-0.0200000 0.0000000 0.2590000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.0060000 0.0090000 0.0040000</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.67 .43 .28 1</ambient>
+          <diffuse>.67 .43 .28 1</diffuse>
+          <specular>.12 .12 .12 1</specular>
+        </material>
+      </visual>
+      <visual name="mouth">
+        <pose>-0.0260000 0.0000000 0.2640000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.0010000 0.0070000 0.0010000</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.018 .022 .025 1</ambient>
+          <diffuse>.018 .022 .025 1</diffuse>
+          <specular>.12 .12 .12 1</specular>
+        </material>
+      </visual>
+      <visual name="right_ear">
+        <pose>0.0000000 -0.0210000 0.2770000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.0070000 0.0040000 0.0090000</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.67 .43 .28 1</ambient>
+          <diffuse>.67 .43 .28 1</diffuse>
+          <specular>.12 .12 .12 1</specular>
+        </material>
+      </visual>
+      <visual name="right_eye_socket">
+        <pose>-0.0200000 -0.0090000 0.2810000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.0030000 0.0060000 0.0040000</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.67 .43 .28 1</ambient>
+          <diffuse>.67 .43 .28 1</diffuse>
+          <specular>.12 .12 .12 1</specular>
+        </material>
+      </visual>
+      <visual name="right_eye">
+        <pose>-0.0230000 -0.0090000 0.2820000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.0015000 0.0035000 0.0017000</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.88 .89 .85 1</ambient>
+          <diffuse>.88 .89 .85 1</diffuse>
+          <specular>.12 .12 .12 1</specular>
+        </material>
+      </visual>
+      <visual name="right_pupil">
+        <pose>-0.0245000 -0.0090000 0.2820000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.0010000 0.0012000 0.0013000</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.018 .022 .025 1</ambient>
+          <diffuse>.018 .022 .025 1</diffuse>
+          <specular>.12 .12 .12 1</specular>
+        </material>
+      </visual>
+      <visual name="right_shoulder">
+        <pose>0.0000000 -0.0440000 0.2310000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.0220000 0.0190000 0.0210000</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.035 .10 .23 1</ambient>
+          <diffuse>.035 .10 .23 1</diffuse>
+          <specular>.12 .12 .12 1</specular>
+        </material>
+      </visual>
+      <collision name="right_shoulder_collision">
+        <pose>0.0000000 -0.0440000 0.2310000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <box>
+            <size>0.0440000 0.0380000 0.0420000</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="right_upper_arm">
+        <pose>0.0000000 -0.0550000 0.2070000 -0.1500000 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.0150000 0.0150000 0.0270000</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.035 .10 .23 1</ambient>
+          <diffuse>.035 .10 .23 1</diffuse>
+          <specular>.12 .12 .12 1</specular>
+        </material>
+      </visual>
+      <collision name="right_upper_arm_collision">
+        <pose>0.0000000 -0.0550000 0.2070000 -0.1500000 0.0000000 0.0000000</pose>
+        <geometry>
+          <box>
+            <size>0.0300000 0.0300000 0.0540000</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="right_elbow">
+        <pose>-0.0020000 -0.0590000 0.1830000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.0140000 0.0140000 0.0140000</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.035 .10 .23 1</ambient>
+          <diffuse>.035 .10 .23 1</diffuse>
+          <specular>.12 .12 .12 1</specular>
+        </material>
+      </visual>
+      <visual name="right_glove">
+        <pose>-0.0050000 -0.0620000 0.1650000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.0150000 0.0150000 0.0220000</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.64 .025 .035 1</ambient>
+          <diffuse>.64 .025 .035 1</diffuse>
+          <specular>.12 .12 .12 1</specular>
+        </material>
+      </visual>
+      <collision name="right_glove_collision">
+        <pose>-0.0050000 -0.0620000 0.1650000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <box>
+            <size>0.0300000 0.0300000 0.0440000</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="right_fist">
+        <pose>-0.0090000 -0.0640000 0.1450000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.0140000 0.0140000 0.0120000</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.64 .025 .035 1</ambient>
+          <diffuse>.64 .025 .035 1</diffuse>
+          <specular>.12 .12 .12 1</specular>
+        </material>
+      </visual>
+      <visual name="right_thumb">
+        <pose>-0.0200000 -0.0570000 0.1480000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.0060000 0.0060000 0.0090000</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.64 .025 .035 1</ambient>
+          <diffuse>.64 .025 .035 1</diffuse>
+          <specular>.12 .12 .12 1</specular>
+        </material>
+      </visual>
+      <visual name="right_thigh">
+        <pose>0.0000000 -0.0230000 0.1320000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.0200000 0.0180000 0.0300000</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.035 .10 .23 1</ambient>
+          <diffuse>.035 .10 .23 1</diffuse>
+          <specular>.12 .12 .12 1</specular>
+        </material>
+      </visual>
+      <collision name="right_thigh_collision">
+        <pose>0.0000000 -0.0230000 0.1320000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <box>
+            <size>0.0400000 0.0360000 0.0600000</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="right_knee">
+        <pose>-0.0020000 -0.0250000 0.1030000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.0170000 0.0170000 0.0170000</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.035 .10 .23 1</ambient>
+          <diffuse>.035 .10 .23 1</diffuse>
+          <specular>.12 .12 .12 1</specular>
+        </material>
+      </visual>
+      <visual name="right_shin">
+        <pose>0.0000000 -0.0260000 0.0740000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.0150000 0.0160000 0.0280000</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.035 .10 .23 1</ambient>
+          <diffuse>.035 .10 .23 1</diffuse>
+          <specular>.12 .12 .12 1</specular>
+        </material>
+      </visual>
+      <collision name="right_shin_collision">
+        <pose>0.0000000 -0.0260000 0.0740000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <box>
+            <size>0.0300000 0.0320000 0.0560000</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="right_boot_cuff">
+        <pose>-0.0010000 -0.0270000 0.0600000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.0180000 0.0190000 0.0120000</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.64 .025 .035 1</ambient>
+          <diffuse>.64 .025 .035 1</diffuse>
+          <specular>.12 .12 .12 1</specular>
+        </material>
+      </visual>
+      <visual name="right_boot">
+        <pose>-0.0030000 -0.0270000 0.0330000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.0170000 0.0180000 0.0280000</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.64 .025 .035 1</ambient>
+          <diffuse>.64 .025 .035 1</diffuse>
+          <specular>.12 .12 .12 1</specular>
+        </material>
+      </visual>
+      <collision name="right_boot_collision">
+        <pose>-0.0030000 -0.0270000 0.0330000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <box>
+            <size>0.0340000 0.0360000 0.0560000</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="right_foot">
+        <pose>-0.0130000 -0.0270000 0.0100000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <box>
+            <size>0.0480000 0.0350000 0.0200000</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>.64 .025 .035 1</ambient>
+          <diffuse>.64 .025 .035 1</diffuse>
+          <specular>.12 .12 .12 1</specular>
+        </material>
+      </visual>
+      <collision name="right_foot_collision">
+        <pose>-0.0130000 -0.0270000 0.0100000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <box>
+            <size>0.0480000 0.0350000 0.0200000</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="right_helmet_A">
+        <pose>-0.0200000 -0.0020000 0.2930000 -0.3500000 0.0000000 0.0000000</pose>
+        <geometry>
+          <box>
+            <size>0.0020000 0.0015000 0.0090000</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>.88 .89 .85 1</ambient>
+          <diffuse>.88 .89 .85 1</diffuse>
+          <specular>.12 .12 .12 1</specular>
+        </material>
+      </visual>
+      <visual name="left_ear">
+        <pose>0.0000000 0.0210000 0.2770000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.0070000 0.0040000 0.0090000</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.67 .43 .28 1</ambient>
+          <diffuse>.67 .43 .28 1</diffuse>
+          <specular>.12 .12 .12 1</specular>
+        </material>
+      </visual>
+      <visual name="left_eye_socket">
+        <pose>-0.0200000 0.0090000 0.2810000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.0030000 0.0060000 0.0040000</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.67 .43 .28 1</ambient>
+          <diffuse>.67 .43 .28 1</diffuse>
+          <specular>.12 .12 .12 1</specular>
+        </material>
+      </visual>
+      <visual name="left_eye">
+        <pose>-0.0230000 0.0090000 0.2820000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.0015000 0.0035000 0.0017000</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.88 .89 .85 1</ambient>
+          <diffuse>.88 .89 .85 1</diffuse>
+          <specular>.12 .12 .12 1</specular>
+        </material>
+      </visual>
+      <visual name="left_pupil">
+        <pose>-0.0245000 0.0090000 0.2820000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.0010000 0.0012000 0.0013000</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.018 .022 .025 1</ambient>
+          <diffuse>.018 .022 .025 1</diffuse>
+          <specular>.12 .12 .12 1</specular>
+        </material>
+      </visual>
+      <visual name="left_shoulder">
+        <pose>0.0000000 0.0440000 0.2310000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.0220000 0.0190000 0.0210000</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.035 .10 .23 1</ambient>
+          <diffuse>.035 .10 .23 1</diffuse>
+          <specular>.12 .12 .12 1</specular>
+        </material>
+      </visual>
+      <collision name="left_shoulder_collision">
+        <pose>0.0000000 0.0440000 0.2310000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <box>
+            <size>0.0440000 0.0380000 0.0420000</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="left_upper_arm">
+        <pose>0.0000000 0.0550000 0.2070000 0.1500000 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.0150000 0.0150000 0.0270000</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.035 .10 .23 1</ambient>
+          <diffuse>.035 .10 .23 1</diffuse>
+          <specular>.12 .12 .12 1</specular>
+        </material>
+      </visual>
+      <collision name="left_upper_arm_collision">
+        <pose>0.0000000 0.0550000 0.2070000 0.1500000 0.0000000 0.0000000</pose>
+        <geometry>
+          <box>
+            <size>0.0300000 0.0300000 0.0540000</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="left_elbow">
+        <pose>-0.0020000 0.0590000 0.1830000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.0140000 0.0140000 0.0140000</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.035 .10 .23 1</ambient>
+          <diffuse>.035 .10 .23 1</diffuse>
+          <specular>.12 .12 .12 1</specular>
+        </material>
+      </visual>
+      <visual name="left_glove">
+        <pose>-0.0050000 0.0620000 0.1650000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.0150000 0.0150000 0.0220000</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.64 .025 .035 1</ambient>
+          <diffuse>.64 .025 .035 1</diffuse>
+          <specular>.12 .12 .12 1</specular>
+        </material>
+      </visual>
+      <collision name="left_glove_collision">
+        <pose>-0.0050000 0.0620000 0.1650000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <box>
+            <size>0.0300000 0.0300000 0.0440000</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="left_fist">
+        <pose>-0.0090000 0.0640000 0.1450000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.0140000 0.0140000 0.0120000</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.64 .025 .035 1</ambient>
+          <diffuse>.64 .025 .035 1</diffuse>
+          <specular>.12 .12 .12 1</specular>
+        </material>
+      </visual>
+      <visual name="left_thumb">
+        <pose>-0.0200000 0.0570000 0.1480000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.0060000 0.0060000 0.0090000</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.64 .025 .035 1</ambient>
+          <diffuse>.64 .025 .035 1</diffuse>
+          <specular>.12 .12 .12 1</specular>
+        </material>
+      </visual>
+      <visual name="left_thigh">
+        <pose>0.0000000 0.0230000 0.1320000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.0200000 0.0180000 0.0300000</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.035 .10 .23 1</ambient>
+          <diffuse>.035 .10 .23 1</diffuse>
+          <specular>.12 .12 .12 1</specular>
+        </material>
+      </visual>
+      <collision name="left_thigh_collision">
+        <pose>0.0000000 0.0230000 0.1320000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <box>
+            <size>0.0400000 0.0360000 0.0600000</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="left_knee">
+        <pose>-0.0020000 0.0250000 0.1030000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.0170000 0.0170000 0.0170000</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.035 .10 .23 1</ambient>
+          <diffuse>.035 .10 .23 1</diffuse>
+          <specular>.12 .12 .12 1</specular>
+        </material>
+      </visual>
+      <visual name="left_shin">
+        <pose>0.0000000 0.0260000 0.0740000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.0150000 0.0160000 0.0280000</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.035 .10 .23 1</ambient>
+          <diffuse>.035 .10 .23 1</diffuse>
+          <specular>.12 .12 .12 1</specular>
+        </material>
+      </visual>
+      <collision name="left_shin_collision">
+        <pose>0.0000000 0.0260000 0.0740000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <box>
+            <size>0.0300000 0.0320000 0.0560000</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="left_boot_cuff">
+        <pose>-0.0010000 0.0270000 0.0600000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.0180000 0.0190000 0.0120000</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.64 .025 .035 1</ambient>
+          <diffuse>.64 .025 .035 1</diffuse>
+          <specular>.12 .12 .12 1</specular>
+        </material>
+      </visual>
+      <visual name="left_boot">
+        <pose>-0.0030000 0.0270000 0.0330000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.0170000 0.0180000 0.0280000</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.64 .025 .035 1</ambient>
+          <diffuse>.64 .025 .035 1</diffuse>
+          <specular>.12 .12 .12 1</specular>
+        </material>
+      </visual>
+      <collision name="left_boot_collision">
+        <pose>-0.0030000 0.0270000 0.0330000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <box>
+            <size>0.0340000 0.0360000 0.0560000</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="left_foot">
+        <pose>-0.0130000 0.0270000 0.0100000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <box>
+            <size>0.0480000 0.0350000 0.0200000</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>.64 .025 .035 1</ambient>
+          <diffuse>.64 .025 .035 1</diffuse>
+          <specular>.12 .12 .12 1</specular>
+        </material>
+      </visual>
+      <collision name="left_foot_collision">
+        <pose>-0.0130000 0.0270000 0.0100000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <box>
+            <size>0.0480000 0.0350000 0.0200000</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="left_helmet_A">
+        <pose>-0.0200000 0.0020000 0.2930000 0.3500000 0.0000000 0.0000000</pose>
+        <geometry>
+          <box>
+            <size>0.0020000 0.0015000 0.0090000</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>.88 .89 .85 1</ambient>
+          <diffuse>.88 .89 .85 1</diffuse>
+          <specular>.12 .12 .12 1</specular>
+        </material>
+      </visual>
+      <visual name="helmet_A_bar">
+        <pose>-0.0210000 0.0000000 0.2910000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <box>
+            <size>0.0020000 0.0060000 0.0015000</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>.88 .89 .85 1</ambient>
+          <diffuse>.88 .89 .85 1</diffuse>
+          <specular>.12 .12 .12 1</specular>
+        </material>
+      </visual>
+      <visual name="belt">
+        <pose>0.0000000 0.0000000 0.1690000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <box>
+            <size>0.0500000 0.0740000 0.0120000</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>.075 .085 .10 1</ambient>
+          <diffuse>.075 .085 .10 1</diffuse>
+          <specular>.12 .12 .12 1</specular>
+        </material>
+      </visual>
+      <visual name="buckle">
+        <pose>-0.0270000 0.0000000 0.1690000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <box>
+            <size>0.0060000 0.0160000 0.0140000</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>.42 .46 .49 1</ambient>
+          <diffuse>.42 .46 .49 1</diffuse>
+          <specular>.12 .12 .12 1</specular>
+        </material>
+      </visual>
+      <visual name="abdomen_stripe_0">
+        <pose>-0.0230000 -0.0200000 0.1890000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <box>
+            <size>0.0040000 0.0090000 0.0290000</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>.64 .025 .035 1</ambient>
+          <diffuse>.64 .025 .035 1</diffuse>
+          <specular>.12 .12 .12 1</specular>
+        </material>
+      </visual>
+      <visual name="abdomen_stripe_1">
+        <pose>-0.0230000 -0.0100000 0.1890000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <box>
+            <size>0.0040000 0.0090000 0.0290000</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>.88 .89 .85 1</ambient>
+          <diffuse>.88 .89 .85 1</diffuse>
+          <specular>.12 .12 .12 1</specular>
+        </material>
+      </visual>
+      <visual name="abdomen_stripe_2">
+        <pose>-0.0230000 0.0000000 0.1890000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <box>
+            <size>0.0040000 0.0090000 0.0290000</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>.64 .025 .035 1</ambient>
+          <diffuse>.64 .025 .035 1</diffuse>
+          <specular>.12 .12 .12 1</specular>
+        </material>
+      </visual>
+      <visual name="abdomen_stripe_3">
+        <pose>-0.0230000 0.0100000 0.1890000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <box>
+            <size>0.0040000 0.0090000 0.0290000</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>.88 .89 .85 1</ambient>
+          <diffuse>.88 .89 .85 1</diffuse>
+          <specular>.12 .12 .12 1</specular>
+        </material>
+      </visual>
+      <visual name="abdomen_stripe_4">
+        <pose>-0.0230000 0.0200000 0.1890000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <box>
+            <size>0.0040000 0.0090000 0.0290000</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>.64 .025 .035 1</ambient>
+          <diffuse>.64 .025 .035 1</diffuse>
+          <specular>.12 .12 .12 1</specular>
+        </material>
+      </visual>
+      <visual name="badge_center">
+        <pose>-0.0300000 0.0000000 0.2250000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.0020000 0.0070000 0.0070000</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.88 .89 .85 1</ambient>
+          <diffuse>.88 .89 .85 1</diffuse>
+          <specular>.12 .12 .12 1</specular>
+        </material>
+      </visual>
+      <visual name="badge_point_0">
+        <pose>-0.0300000 0.0000000 0.2310000 -0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.0020000 0.0025000 0.0080000</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.88 .89 .85 1</ambient>
+          <diffuse>.88 .89 .85 1</diffuse>
+          <specular>.12 .12 .12 1</specular>
+        </material>
+      </visual>
+      <visual name="badge_point_1">
+        <pose>-0.0300000 0.0057063 0.2268541 -1.2566371 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.0020000 0.0025000 0.0080000</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.88 .89 .85 1</ambient>
+          <diffuse>.88 .89 .85 1</diffuse>
+          <specular>.12 .12 .12 1</specular>
+        </material>
+      </visual>
+      <visual name="badge_point_2">
+        <pose>-0.0300000 0.0035267 0.2201459 -2.5132741 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.0020000 0.0025000 0.0080000</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.88 .89 .85 1</ambient>
+          <diffuse>.88 .89 .85 1</diffuse>
+          <specular>.12 .12 .12 1</specular>
+        </material>
+      </visual>
+      <visual name="badge_point_3">
+        <pose>-0.0300000 -0.0035267 0.2201459 -3.7699112 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.0020000 0.0025000 0.0080000</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.88 .89 .85 1</ambient>
+          <diffuse>.88 .89 .85 1</diffuse>
+          <specular>.12 .12 .12 1</specular>
+        </material>
+      </visual>
+      <visual name="badge_point_4">
+        <pose>-0.0300000 -0.0057063 0.2268541 -5.0265482 0.0000000 0.0000000</pose>
+        <geometry>
+          <ellipsoid>
+            <radii>0.0020000 0.0025000 0.0080000</radii>
+          </ellipsoid>
+        </geometry>
+        <material>
+          <ambient>.88 .89 .85 1</ambient>
+          <diffuse>.88 .89 .85 1</diffuse>
+          <specular>.12 .12 .12 1</specular>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

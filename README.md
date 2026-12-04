@@ -181,6 +181,7 @@ dance and exploration behavior.
 All thresholds are ROS parameters, so they can be changed while running:
 
 ```bash
+ros2 param set /mission_manager confirm_count 1           # stop on first accepted sign report (default)
 ros2 param set /mission_manager detector_threshold 0.6     # pushed to the detector
 ros2 param set /mission_manager person_clear_time 4.0
 ros2 param set /mission_manager rudolph_confirm_window 2.5  # if the detector runs slowly
@@ -203,7 +204,7 @@ ros2 launch autonomy_repo demo_sim.launch.py course:=demo_arena \
 
 Open **http://localhost:8080** and use **Camera view** to switch between Raw camera, Road highlights, Paint mask and Object detector. The object-detector image and battery are normally unavailable in this simulation; they are displayed only when their real topics exist. No fake camera publisher is needed.
 
-For hardware, add `dashboard:=true` to `frontier_exploration.launch.py use_sim_time:=false`. The existing camera bringup supplies `/image` and `/detector_image/compressed`. Start `road_marking_detector.py` separately for the road views. Topic parameters on `dashboard.py` are `raw_image_topic`, `road_image_topic`, `mask_image_topic`, and `image_topic` (object detector). Set `best_effort_camera:=true` if the raw image publisher uses best-effort QoS.
+For hardware, add `dashboard:=true` to `frontier_exploration.launch.py use_sim_time:=false`. The existing camera bringup supplies `/image` and `/detector_image/compressed`. Add `road_vision:=true` to start the road-marking detector with the mission. Map-projected paint also needs the real camera calibration and optical-frame TF; camera highlights alone do not establish correct projection. Topic parameters on `dashboard.py` are `raw_image_topic`, `road_image_topic`, `mask_image_topic`, and `image_topic` (object detector). Set `best_effort_camera:=true` if the raw image publisher uses best-effort QoS.
 
 Add `dashboard_host:=0.0.0.0` to either launch to view it from another computer at `http://<Ubuntu-IP>:8080`; use `dashboard_port:=8081` if the port is occupied. Streams subscribe only when viewed and stop after the viewer leaves. The webpage works without an external font service. Voice remains optional and requires a click.
 
@@ -222,3 +223,11 @@ python3 -m pytest src/zane1234/autonomy_repo/test -q # from ~/autonomy_ws
 ```
 
 For exact detection thresholds, the simulator/hardware distance distinction, and real-model image and ROS replay checks without the robot, see [Hardware vision checks](HARDWARE_VISION_CHECK.md).
+
+For live Gazebo camera tests using the actual MobileNet driver, including distance, slant, partial views and mission reactions, see [MobileNet simulation tests](MOBILENET_SIM.md).
+
+For the course setup using the supplied onboard MobileNet, follow the [complete hardware extraction procedure](HARDWARE_EXTRACTION.md): stationary prop checks, hardware launch, and a 40-minute rehearsal. An optional alternative laptop-detector setup is documented in [Hardware handoff](HARDWARE_HANDOFF.md).
+
+The arena uses a [3D Rudolph plush model](RUDOLPH_MODEL.md) based on the supplied toy photos; a one-terminal preview is included.
+
+Navigation validation: [NAVIGATION_STRESS.md](NAVIGATION_STRESS.md). Simulation clock, camera rate, and bounded recovery: [SIM_TIMING_AND_RECOVERY.md](SIM_TIMING_AND_RECOVERY.md).

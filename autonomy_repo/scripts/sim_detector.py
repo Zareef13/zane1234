@@ -60,28 +60,9 @@ def wall_between(origin, target, walls):
 
 
 def prop_sdf(label):
-    if label == PERSON:
-        parts = [
-            ("torso", "0 0 .48", "<box><size>.13 .14 .25</size></box>", ".12 .38 .95"),
-            ("head", "0 0 .67", "<sphere><radius>.085</radius></sphere>", ".79 .55 .36"),
-            ("legs", "0 0 .115", "<box><size>.085 .115 .23</size></box>", ".12 .15 .22"),
-        ]
-    else:
-        # Keep the visual prop below the scan plane so it does not close the lane.
-        parts = [
-            ("body", "0 0 .11", "<ellipsoid><radii>.14 .085 .085</radii></ellipsoid>", ".48 .25 .10"),
-            ("head", ".11 0 .16", "<sphere><radius>.075</radius></sphere>", ".55 .32 .16"),
-            ("nose", ".176 0 .16", "<sphere><radius>.025</radius></sphere>", ".95 .06 .08"),
-        ]
-    visuals = "".join(
-        f"<visual name='{name}'><pose>{xyz} 0 0 0</pose><geometry>{shape}</geometry>"
-        f"<material><ambient>{rgb} 1</ambient><diffuse>{rgb} 1</diffuse></material></visual>"
-        for name, xyz, shape, rgb in parts
-    )
-    return (
-        f"<sdf version='1.8'><model name='{PROP_NAMES[label]}'><static>true</static>"
-        f"<link name='body'>{visuals}</link></model></sdf>"
-    )
+    folder = "pedestrian" if label == PERSON else "rudolph"
+    return (Path(get_package_share_directory("autonomy_repo")) /
+            "worlds" / folder / "model.sdf").read_text()
 
 
 def stop_sign_sdf(name, mesh, yaw=0.0):
@@ -111,6 +92,14 @@ class SimDetector(Node):
         self.declare_parameter("visible_classes", Parameter.Type.STRING_ARRAY)
         self.declare_parameter("confidence", 0.95)
         self.declare_parameter("gazebo_props", False)
+        self.declare_parameter("publish_detections", True)
+        self.declare_parameter("pedestrian_sdf", "")
+        self.declare_parameter("rudolph_sdf", "")
+        self.declare_parameter("pedestrian_yaw", 0.0)
+        for parameter in ("pedestrian_sdf", "rudolph_sdf"):
+            path = self.get_parameter(parameter).value
+            if path:
+                ElementTree.parse(path)  # Fail at startup for missing or malformed assets.
         self.declare_parameter("course", "project_city")
         self.declare_parameter("auto_stop_sign", False)
         self.declare_parameter("traffic_course", False)
@@ -157,8 +146,9 @@ class SimDetector(Node):
         if self.auto_stop_sign or self.traffic_course:
             self.create_subscription(TurtleBotState, "/state", self.on_state, 10)
 
-        self.bool_pub = self.create_publisher(Bool, "/detector_bool", 10)
-        self.class_pub = self.create_publisher(String, "/detector_class", 10)
+        self.publish_detections = self.get_parameter("publish_detections").value
+        self.bool_pub = self.create_publisher(Bool, "/detector_bool", 10) if self.publish_detections else None
+        self.class_pub = self.create_publisher(String, "/detector_class", 10) if self.publish_detections else None
         self.create_timer(0.2, self.publish_frame)
 
     def publish_frame(self):
@@ -177,6 +167,8 @@ class SimDetector(Node):
             self.update_props(visible)
             visible.difference_update(PROP_NAMES)
             visible.update(self.visible_props())
+        if not self.publish_detections:
+            return  # Scene management only; never bypass camera recognition.
         detected = visible.intersection(targets)
         if self.get_parameter("confidence").value <= self.get_parameter("threshold").value:
             detected.clear()
@@ -263,7 +255,10 @@ class SimDetector(Node):
                 position = self.rudolph
             elif label == PERSON and self.crossing is not None:
                 position = self.crossing
-            self.place_prop(label, name, position, prop_sdf(label))
+            path = self.get_parameter("pedestrian_sdf" if label == PERSON else "rudolph_sdf").value
+            sdf = Path(path).read_text() if path else prop_sdf(label)
+            yaw = self.get_parameter("pedestrian_yaw").value if label == PERSON else 0.
+            self.place_prop(label, name, position, sdf, yaw=yaw)
             return
         else:
             if not self.remove.service_is_ready():
@@ -273,14 +268,17 @@ class SimDetector(Node):
         self.pending.add(label)
         future.add_done_callback(lambda result: self.prop_changed(label, position, result))
 
-    def place_prop(self, label, name, position, sdf):
+    def place_prop(self, label, name, position, sdf, yaw=0.0):
         if not self.spawn.service_is_ready():
             return
         request = SpawnEntity.Request()
         request.entity_factory.name = name
-        request.entity_factory.sdf = sdf
+        model = ElementTree.fromstring(sdf)
+        model.find('model').set('name', name)
+        request.entity_factory.sdf = ElementTree.tostring(model, encoding='unicode')
         request.entity_factory.pose.position.x, request.entity_factory.pose.position.y = position
-        request.entity_factory.pose.orientation.w = 1.0
+        request.entity_factory.pose.orientation.z = math.sin(yaw/2)
+        request.entity_factory.pose.orientation.w = math.cos(yaw/2)
         self.pending.add(label)
         future = self.spawn.call_async(request)
         future.add_done_callback(lambda result: self.prop_changed(label, position, result))

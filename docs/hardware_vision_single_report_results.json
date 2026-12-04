@@ -1,0 +1,28 @@
+{
+  "image": "/home/zareef13/autonomy_ws/src/zane1234/autonomy_repo/test/frames/stop_sign.jpg",
+  "driver": "/home/zareef13/autonomy_ws/src/asl-tb3-driver/scripts/detector.py",
+  "domain": 194,
+  "threshold": 0.5,
+  "hold_seconds": 12.0,
+  "states": [
+    {
+      "t": 4.562,
+      "kind": "state",
+      "value": "stop_sign"
+    },
+    {
+      "t": 11.369,
+      "kind": "state",
+      "value": "exploring"
+    }
+  ],
+  "detections": 6,
+  "stop_detected": true,
+  "stop_state_observed": true,
+  "limits": "Still-image ROS replay on this CPU; no robot motion or real-prop/camera validation.",
+  "expected_state": "stop_sign",
+  "passed": true,
+  "confirm_count": 1,
+  "stop_hold_seconds": 5.5,
+  "note": "Observed state timestamps include monitor scheduling delay. Mission-manager logs showed a 5.501-second hold. Teardown emitted a ROS Destroyable warning after saving results."
+}

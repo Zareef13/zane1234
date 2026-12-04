@@ -26,7 +26,9 @@ def limit_rotation(points, omega, radius, reaction_time):
     close = points[np.sum(points ** 2, axis=1) <= radius ** 2]
     if not omega or not len(close):
         return omega
-    thresholds = np.minimum(footprint_distance(close), 0.0)
+    # Retain 1.5 cm around the chassis while turning. If already closer,
+    # allow motion that preserves/increases clearance so escape stays possible.
+    thresholds = np.minimum(footprint_distance(close), 0.015)
     angular_deceleration = 1.0
     stopping_angle = abs(omega) * reaction_time + omega ** 2 / (2 * angular_deceleration)
     count = max(1, math.ceil(stopping_angle / 0.02))
@@ -42,11 +44,43 @@ def limit_rotation(points, omega, radius, reaction_time):
     return omega
 
 
+def lateral_passage_motion(points, velocity, omega, radius, reaction_time, deceleration):
+    """Creep past a lateral circle constraint only if the swept body fits.
+
+    A circular buffer can reject a fence beside the wheels even though the
+    rectangular chassis has ample space. Preserve front-obstacle stopping and
+    require 4 cm body clearance (or no worsening of an already smaller gap).
+    """
+    scale = min(1.0, .05 / abs(velocity))
+    v, w = velocity * scale, omega * scale
+    distance = reaction_time * abs(v) + v*v / (2*deceleration) + .015
+    thresholds = np.minimum(footprint_distance(points), .04)
+    curvature = w/v
+    count = max(2, math.ceil(distance/.004)+1,
+                math.ceil(abs(curvature)*distance/.02)+1)
+    for d in np.linspace(0., distance, count):
+        travel = math.copysign(d, v)
+        yaw = curvature * travel
+        center = ((travel, 0.) if abs(curvature)<1e-6 else
+                  (math.sin(yaw)/curvature, (1-math.cos(yaw))/curvature))
+        c, s = math.cos(yaw), math.sin(yaw)
+        local = (points-center) @ np.array([[c, -s], [s, c]])
+        inside_circle = np.sum(local*local, axis=1) < radius*radius
+        # This exception is only for side fences, never an obstacle ahead.
+        if np.any(inside_circle & (np.abs(local[:, 1]) < .13)):
+            return None
+        if np.any(footprint_distance(local) < thresholds-.001):
+            return None
+    return v, w
+
+
 def limit_motion(points, velocity, omega, radius, reaction_time=0.28, deceleration=0.5):
     """Return a Twist-equivalent pair whose stopping arc clears the footprint."""
     if len(points) == 0:
         return velocity, omega
-    if not velocity:
+    # Near-zero translation is an in-place turn, not a high-curvature arc
+    # whose distance reserve can imply many fictitious revolutions.
+    if abs(velocity) < .015:
         return 0.0, limit_rotation(points, omega, radius, reaction_time)
     speed = abs(velocity)
     reserve = 0.015
@@ -69,6 +103,10 @@ def limit_motion(points, velocity, omega, radius, reaction_time=0.28, decelerati
             limit = math.sqrt((reaction_time * deceleration) ** 2 + 2 * deceleration * available)
             limit -= reaction_time * deceleration
             if limit < 0.015:
+                passage = lateral_passage_motion(
+                    points, velocity, omega, radius, reaction_time, deceleration)
+                if passage is not None:
+                    return passage
                 return 0.0, limit_rotation(points, omega, radius, reaction_time)
             scale = min(1.0, limit / speed)
             return velocity * scale, omega * scale

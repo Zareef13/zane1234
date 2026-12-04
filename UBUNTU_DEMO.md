@@ -2,6 +2,8 @@
 
 The simulation was rehearsed on Ubuntu 22.04 with ROS 2 Humble and Gazebo Fortress. Start with [Build and run](#build-and-run) if you already have the patched course workspace at `~/autonomy_ws`.
 
+For camera-based object recognition rather than geometric test labels, see [the real MobileNet simulation test](MOBILENET_SIM.md).
+
 ## Set up a new workspace
 
 Install ROS 2 Humble for Ubuntu 22.04. The ROS desktop install includes RViz. The Humble `ros_gz` packages bring in Gazebo Fortress. [ROS 2 installation](https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debians.html) · [Gazebo and ROS setup](https://gazebosim.org/docs/fortress/ros_installation/)
@@ -99,7 +101,7 @@ Traffic detections in this simulator are geometry-based test labels, not neural-
 
 From the repository root, run `python3 autonomy_repo/tools/generate_demo_arena_world.py` and then `python3 autonomy_repo/tools/generate_demo_arena_details.py` to regenerate the collision world and decorative mesh. Rebuild `autonomy_repo` to install those assets after editing them.
 
-With the live lidar guard enabled, this course uses a tighter grid buffer through its narrow bends. The navigator still favors extra space from walls and checks its stopping arc against each scan.
+The arena now uses a seven-cell grid buffer even with the live lidar guard enabled; the former five-cell setting could plan too close to fences. The navigator favors extra space from walls and checks its stopping arc against each scan, using a 0.17 m base-center buffer and a 0.015 m turning body margin. Idealized 0.40 m corridors remain usable in regression tests; these buffers do not guarantee physical clearance under sensing and tracking errors.
 
 ## Rehearse USB-camera road perception in Gazebo
 
