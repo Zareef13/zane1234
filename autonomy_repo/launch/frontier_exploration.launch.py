@@ -13,6 +13,8 @@ Switches:
     mission:=false          exploration only, no detection handling
     explore_after_rudolph:=true  wait for exploration to finish after the find
     celebration_duration:=4.0    enable a short in-place dance
+    dashboard:=true         serve the live web dashboard on http://localhost:8080
+                            (dashboard_host:=0.0.0.0 lets other computers open it)
 """
 
 from launch import LaunchDescription
@@ -46,6 +48,9 @@ def generate_launch_description():
             DeclareLaunchArgument("search_after_mapping", default_value="false"),
             DeclareLaunchArgument("look_around", default_value="true"),
             DeclareLaunchArgument("clearance_window", default_value="7"),
+            DeclareLaunchArgument("dashboard", default_value="false"),
+            DeclareLaunchArgument("dashboard_host", default_value="127.0.0.1"),
+            DeclareLaunchArgument("dashboard_port", default_value="8080"),
 
             IncludeLaunchDescription(
                 PathJoinSubstitution(
@@ -95,6 +100,18 @@ def generate_launch_description():
                 }],
                 output="screen",
                 condition=IfCondition(LaunchConfiguration("mission")),
+            ),
+
+            # Listen-only web dashboard; it publishes nothing.
+            Node(
+                executable="dashboard.py",
+                package="autonomy_repo",
+                parameters=[{
+                    "host": LaunchConfiguration("dashboard_host"),
+                    "port": ParameterValue(LaunchConfiguration("dashboard_port"), value_type=int),
+                }],
+                output="screen",
+                condition=IfCondition(LaunchConfiguration("dashboard")),
             ),
         ]
     )
