@@ -178,7 +178,7 @@ For another laptop on the same network, add `dashboard_host:=0.0.0.0` and open `
 
 ### Road-marking map layer
 
-The map now fills the page width and supports drag-to-pan, wheel or +/− zoom, **Fit arena**, **Follow robot**, full screen, and **Save map image**. Toggle Road paint, Routes, Driven trail, Unknown pockets and Camera window independently. Click a paint cell to see its class, coordinates, observation count and age. Keyboard controls on the focused map: arrow keys pan, +/− zoom, R fits the arena.
+Mission control and the event log appear above the camera and live map. Camera and map sit side by side on desktop and stack on phones. The map automatically fits the entire arena when the map or window changes, with no zoom or pan controls. **Save map image** exports the current view. Toggle Road paint, Routes, Driven trail, Unknown pockets and Camera window independently. Click a paint cell to see its class, coordinates, observation count and age.
 
 Yellow paint, white paint with a cyan outline, and magenta crossing candidates are built from camera observations—not from the known arena lane file. The dashboard uses CameraInfo intrinsics/distortion and the optical-frame transform at the **image timestamp** to intersect camera rays with a flat ground plane. It rejects grazing/distant rays, mismatched image calibration, missing timestamped transforms, unknown/occupied cells and projections through mapped walls. No current-pose fallback is used for old images.
 

@@ -10,7 +10,7 @@
    PICTURE the robot's own camera view, large, with the current detection tagged on it
    COLOUR white or near-black ground, ink, hairline rules; colour only for signals: stop red, crossing blue, Rudolph ochre, go green
    TYPE   Inter Tight for the state and figures, Inter for everything else, tabular numerals
-   LAYOUT laptop: camera left with status and figures right, log and path below; phone: one column */
+   LAYOUT laptop: mission bar and log above camera and map; phone: one column */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1013);--ink:light-dark(#111318,#eceef2);--muted:light-dark(#626875,#9aa1ad);--rule:light-dark(#e3e5e9,#262a31);--sunk:light-dark(#f5f6f8,#15181d);--stop:light-dark(#d1291e,#f0574b);--walk:light-dark(#1f5fd0,#5b9bff);--deer:light-dark(#a8670f,#e2a447);--go:light-dark(#137a55,#40c08a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -52,10 +52,10 @@ h1,h2,p,ol{margin:0}
 <p class="demo"><b>Demo replay</b>A scripted sample run. Camera frames are illustrations, not robot footage.</p>
 
 <style>
-.sheet{display:grid;gap:1px;background:var(--rule);border-bottom:1px solid var(--rule);grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-areas:"cam side" "map map" "sensors log"}
+.sheet{display:grid;gap:1px;background:var(--rule);border-bottom:1px solid var(--rule);grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"side side" "log log" "cam map" "sensors sensors"}
 .cell{background:var(--bg);padding:18px max(1.6vw,16px)}
 .cell h2{font:600 13px/1.3 Inter,system-ui,sans-serif;color:var(--muted);margin-bottom:10px}
-.cam{grid-area:cam;padding:0;position:relative;aspect-ratio:4/3;background:#0b0c0e;overflow:hidden}
+.cam{grid-area:cam;padding:0;position:relative;min-height:360px;background:#0b0c0e;overflow:hidden}
 .cam img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .empty{position:absolute;inset:0;display:grid;place-content:center;gap:4px;text-align:center;padding:24px;color:#9aa1ad;font-size:14px}
 .empty b{color:#eceef2;font-weight:600;font-size:16px}
@@ -66,20 +66,10 @@ h1,h2,p,ol{margin:0}
 .tag.sees i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#40c08a;margin-right:8px;vertical-align:1px}
 </style>
 <main class="sheet">
-  <section class="cell cam" aria-label="Robot camera">
-    <img id="camImg" alt="Live robot camera" hidden>
-    <div class="camera-tools"><label for="cameraSelect">Camera view</label>
-      <select id="cameraSelect" class="btn">
-        <option value="raw">Raw camera</option><option value="road">Road highlights</option>
-        <option value="mask">Paint mask</option><option value="detector">Object detector</option>
-      </select><span id="cameraSource"></span></div>
-    <div class="empty" id="camEmpty"><b id="camEmptyTitle">No camera frames yet</b><span>Start the camera on the robot, or enable road_vision in the simulator.</span></div>
-    <span class="tag fps num"><span id="cameraLabel">Raw camera</span> · <span id="fps">0.0 fps</span></span>
-    <span class="tag sees" id="sees"><i></i><span id="seesText">stop sign</span></span>
-  </section>
+
 
 <style>
-.side{grid-area:side;display:grid;grid-template-rows:auto 1fr;gap:1px;background:var(--rule);padding:0}
+.side{grid-area:side;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:1px;background:var(--rule);padding:0}
 .status{--sig:var(--go);background:color-mix(in srgb,var(--sig) 7%,var(--bg));padding:20px max(1.6vw,16px) 22px}
 .status h2{display:flex;align-items:center;gap:8px;font:600 13px/1.3 Inter,system-ui,sans-serif;color:var(--muted);margin-bottom:10px}
 .status h2 i{width:10px;height:10px;border-radius:2px;background:var(--sig)}
@@ -92,16 +82,17 @@ h1,h2,p,ol{margin:0}
 .s-stop_sign{--sig:var(--stop)}.s-pedestrian{--sig:var(--walk)}.s-celebrating,.s-done{--sig:var(--deer)}.s-waiting{--sig:var(--muted)}
 .figs{background:var(--bg);padding:8px max(1.6vw,16px) 12px}
 .figs table{width:100%;border-collapse:collapse}
-.figs th{text-align:left;font-weight:400;color:var(--muted);padding:11px 0;border-bottom:1px solid var(--rule);vertical-align:baseline}
-.figs td{text-align:right;padding:11px 0;border-bottom:1px solid var(--rule);vertical-align:baseline}
-.figs tr:last-child th,.figs tr:last-child td{border-bottom:0}
+.figs tbody{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.figs tr{display:block}.figs th,.figs td{display:block;text-align:left;padding:6px 0}
+.figs .num{white-space:normal;overflow-wrap:anywhere}
+.figs th{font-weight:400;color:var(--muted)}
 .figs strong{font:600 19px/1.2 "Inter Tight",Inter,system-ui,sans-serif}
 .figs small{display:block;color:var(--muted);font-size:13px}
 .found strong{color:var(--deer)}
 </style>
   <section class="side">
     <div class="status s-waiting" id="status" aria-live="polite">
-      <h2><i></i>Status</h2>
+      <h2><i></i>Mission control</h2>
       <p class="state" id="stateName">Waiting for robot</p>
       <p class="sub" id="stateSub">No mission state yet. Is the mission manager running?</p>
       <div class="meter" id="meter" hidden><b id="meterFill"></b><span id="meterTick"></span><em id="meterLabel">5 s minimum</em></div>
@@ -118,7 +109,7 @@ h1,h2,p,ol{margin:0}
 
 <style>
 .log{grid-area:log;display:flex;flex-direction:column}
-.log ol{max-height:340px;list-style:none;padding:0;overflow-y:auto;flex:1;border-top:1px solid var(--rule)}
+.log ol{max-height:112px;list-style:none;padding:0;overflow-y:auto;flex:1;border-top:1px solid var(--rule)}
 .log li{display:grid;grid-template-columns:3.4em 10px minmax(0,1fr);gap:12px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--rule)}
 .log time{color:var(--muted)}
 .log li i{width:8px;height:8px;border-radius:2px;background:var(--rule);align-self:start;margin-top:7px}
@@ -130,21 +121,28 @@ h1,h2,p,ol{margin:0}
 .fig canvas{position:absolute;inset:0;width:100%;height:100%}
 .keys{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--muted);margin-top:10px}
 .keys i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
-@media (max-width:880px){.sheet{grid-template-columns:minmax(0,1fr);grid-template-areas:"cam" "side" "map" "log" "sensors"}.log{max-height:none}.log ol{max-height:360px}}
+@media (max-width:880px){.sheet{grid-template-columns:minmax(0,1fr);grid-template-areas:"side" "log" "cam" "map" "sensors"}.side{grid-template-columns:1fr}.figs tbody{grid-template-columns:repeat(2,minmax(0,1fr))}.cam{aspect-ratio:4/3;min-height:0}.log ol{max-height:112px}}
 @media (max-width:460px){.tools{margin-left:0;width:100%;justify-content:space-between}}
 </style>
   <section class="cell log" aria-label="Event log">
     <h2>Event log</h2>
     <ol id="events"><li class="k-info"><time class="num">0:00</time><i></i><span>Waiting for the robot's first message.</span></li></ol>
   </section>
+  <section class="cell cam" aria-label="Robot camera">
+    <img id="camImg" alt="Live robot camera" hidden>
+    <div class="camera-tools"><label for="cameraSelect">Camera view</label>
+      <select id="cameraSelect" class="btn">
+        <option value="raw">Raw camera</option><option value="road">Road highlights</option>
+        <option value="mask">Paint mask</option><option value="detector">Object detector</option>
+      </select><span id="cameraSource"></span></div>
+    <div class="empty" id="camEmpty"><b id="camEmptyTitle">No camera frames yet</b><span>Start the camera on the robot, or enable road_vision in the simulator.</span></div>
+    <span class="tag fps num"><span id="cameraLabel">Raw camera</span> · <span id="fps">0.0 fps</span></span>
+    <span class="tag sees" id="sees"><i></i><span id="seesText">stop sign</span></span>
+  </section>
   <section class="cell map" aria-label="Live map and navigation">
     <h2>Live map and navigation <span id="mapStatus"></span></h2>
     <div class="map-tools" aria-label="Map controls">
-      <div class="map-buttons"><button class="btn" id="mapFit">Fit arena</button>
-        <button class="btn" id="mapZoomIn" aria-label="Zoom in">+</button>
-        <button class="btn" id="mapZoomOut" aria-label="Zoom out">−</button><output id="mapZoomLevel" aria-label="Map zoom">1.0×</output>
-        <button class="btn" id="mapFollow" aria-pressed="false">Follow robot</button>
-        <button class="btn" id="mapExpand">Expand</button><button class="btn" id="mapSave">Save map image</button></div>
+      <div class="map-buttons"><span class="map-auto">Arena automatically fitted</span><button class="btn" id="mapSave">Save map image</button></div>
       <div class="map-layers">
         <label><input type="checkbox" id="layerPaint" checked> Road paint</label>
         <label><input type="checkbox" id="layerRoutes" checked> Routes</label>
@@ -154,8 +152,8 @@ h1,h2,p,ol{margin:0}
       </div>
     </div>
     <p id="roadMapStatus" class="road-map-status" aria-live="polite">Waiting for mapped road observations</p>
-    <div class="fig"><canvas id="path" tabindex="0" aria-label="Interactive map. Drag to pan, scroll to zoom, click a marking to inspect. Use arrow keys to pan, plus or minus to zoom, R to fit."></canvas></div>
-    <p id="mapInspect" class="map-inspect">Drag to pan · scroll to zoom · select a marking to inspect its observations.</p>
+    <div class="fig"><canvas id="path" aria-label="Arena map, automatically fitted. Click a road marking to inspect its observations."></canvas></div>
+    <p id="mapInspect" class="map-inspect">Select a road marking to inspect its observations.</p>
     <div class="keys"><span><i style="background:#edbb23"></i>Yellow paint</span><span><i style="background:#f9fcff;border:1px solid #25859b"></i>White paint</span><span><i style="background:#b150a8"></i>Crossing candidate</span><span><i style="background:#315db9"></i>Planned</span><span><i style="background:#138766"></i>Smoothed</span><span><i style="background:#82939e"></i>Driven</span><span><i style="background:var(--stop)"></i>Stop event</span><span><i style="background:var(--walk)"></i>Pedestrian wait</span><span><i style="background:var(--deer)"></i>Rudolph event</span></div>
     <p class="map-note">Faint paint: recent candidate · solid paint: seen repeatedly. Flat-ground projection estimates; event pins show where the robot was.</p>
   </section>
@@ -190,11 +188,10 @@ h1,h2,p,ol{margin:0}
 .readings th{font-weight:400;color:var(--muted);text-align:left}.readings td{text-align:right;font-variant-numeric:tabular-nums}.readings th,.readings td{padding:8px 0;border-bottom:1px solid var(--rule)}
 .scan{margin:0;text-align:center;font-size:13px;color:var(--muted)}.scan canvas{max-width:100%;height:230px}.scan small{font-size:11px}
 .note,details{color:var(--muted);font-size:13px;margin-top:16px}summary{cursor:pointer}pre{max-height:360px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}
-#mapStatus{font-weight:400;font-size:11px;margin-left:6px}.fig{min-height:420px;height:60vh;max-height:740px;flex:none;background:var(--sunk);border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+#mapStatus{font-weight:400;font-size:11px;margin-left:6px}.fig{min-height:320px;height:clamp(320px,38vw,520px);flex:none;background:var(--sunk);border:1px solid var(--rule);border-radius:8px;overflow:hidden}
 .map-tools{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-bottom:10px}.map-buttons,.map-layers{display:flex;flex-wrap:wrap;align-items:center;gap:7px}.map-layers{font-size:13px;gap:14px}.map-layers label{cursor:pointer;white-space:nowrap}.map-buttons .btn{min-height:34px;padding:0 11px;font-size:13px}
 .road-map-status{font-size:13px;color:var(--muted);margin-bottom:10px}.map-inspect{min-height:22px;font-size:13px;margin-top:8px;color:var(--ink)}.map-note{font-size:12px;color:var(--muted);margin-top:7px}
-#path{touch-action:none;cursor:grab}#path:active{cursor:grabbing}#path:focus-visible{outline:2px solid var(--walk);outline-offset:-3px}
-.map:fullscreen{background:var(--bg);padding:20px;overflow:auto}.map:fullscreen .fig{height:calc(100vh - 240px);max-height:none}
+#path{cursor:crosshair}.map-auto{font-size:12px;color:var(--muted)}
 @media(max-width:600px){.fig{height:55vh;min-height:330px}.map-buttons{gap:5px}.map-layers{gap:9px}}
 @media(max-width:600px){.sensor-grid{grid-template-columns:1fr}.camera-tools label{display:none}}
 </style>
@@ -212,7 +209,7 @@ const NAMES = {
   done: ["Mission complete", "Rudolph found. Christmas is saved."]};
 
 let selectedCamera = "raw", lastData = null;
-const mapView = {zoom:1, center:null, follow:false, projection:null, selected:null};
+const mapView = {projection:null, selected:null};
 let ui = {telemetry: {}, map: null, mapImage: null, mapImageInfo: null, mapRequested: null, streams: 0, session: null, lastEvent: 0, trail: [], markers: [], pose: null, voice: false, rudolphAt: null};
 const mmss = s => { s = Math.max(0, Math.floor(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
 const secs = list => list.map(s => `${s.toFixed(1)} s`).join(", ");
@@ -220,7 +217,7 @@ const secs = list => list.map(s => `${s.toFixed(1)} s`).join(", ");
 function reset(session) {
   ui = {...ui, session, lastEvent: 0, trail: [], markers: [], pose: null, rudolphAt: null,
     telemetry: {}, map: null, mapImage: null, mapImageInfo: null, mapRequested: null};
-  mapView.zoom=1;mapView.center=null;mapView.selected=null;
+  mapView.projection=null;mapView.selected=null;
   $("events").replaceChildren();
   if (!REPLAY) $("camImg").removeAttribute("src");   // reconnect the stream after a restart
 }
@@ -350,9 +347,8 @@ function drawPath() {
   if(!pts.length){g.fillStyle=C.muted;g.fillText("Waiting for the SLAM map and robot pose.",20,30);return;}
   const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
   const fit=Math.min((W-2*pad)/Math.max(x1-x0,1.5),(H-2*pad-foot)/Math.max(y1-y0,1.5));
-  const scale=fit*mapView.zoom;
-  $("mapZoomLevel").textContent=`${mapView.zoom.toFixed(1)}×`;
-  const center=mapView.follow&&ui.pose&&compatible?ui.pose:(mapView.center||[(x0+x1)/2,(y0+y1)/2]);
+  const scale=fit;
+  const center=[(x0+x1)/2,(y0+y1)/2];
   const [cx,cy]=center, P=(x,y)=>[W/2+(x-cx)*scale,(H-foot)/2-(y-cy)*scale];
   mapView.projection={scale,fit,cx,cy,W,H,foot,P};
   g.save();g.beginPath();g.rect(0,0,W,H-foot);g.clip();
@@ -392,38 +388,21 @@ function drawPath() {
   g.restore();
   const bar=[2,1,.5,.2,.1,.05,.02].find(v=>v*scale<=120)||.01;
   g.strokeStyle=C.muted;g.lineWidth=1.5;g.beginPath();g.moveTo(14,H-12);g.lineTo(14+bar*scale,H-12);g.moveTo(14,H-17);g.lineTo(14,H-7);g.moveTo(14+bar*scale,H-17);g.lineTo(14+bar*scale,H-7);g.stroke();
-  g.fillStyle=C.muted;g.fillText(`${bar} m`,24+bar*scale,H-8);g.textAlign="right";g.fillText(`Map frame · ${mapView.zoom.toFixed(1)}×`,W-12,H-8);
+  g.fillStyle=C.muted;g.fillText(`${bar} m`,24+bar*scale,H-8);g.textAlign="right";g.fillText(`Map frame · Auto fit`,W-12,H-8);
 }
 
-function fitMap(){mapView.zoom=1;mapView.center=null;mapView.follow=false;mapView.selected=null;$("mapFollow").setAttribute("aria-pressed","false");drawPath();}
-function zoomMap(factor, x=null, y=null){
-  const p=mapView.projection;if(!p)return;
-  x=x??p.W/2;y=y??(p.H-p.foot)/2;
-  const wx=p.cx+(x-p.W/2)/p.scale,wy=p.cy-(y-(p.H-p.foot)/2)/p.scale;
-  mapView.zoom=Math.max(.5,Math.min(16,mapView.zoom*factor));
-  const scale=p.fit*mapView.zoom;
-  mapView.center=[wx-(x-p.W/2)/scale,wy+(y-(p.H-p.foot)/2)/scale];mapView.follow=false;$("mapFollow").setAttribute("aria-pressed","false");drawPath();
-}
-$("mapFit").onclick=fitMap;$("mapZoomIn").onclick=()=>zoomMap(1.3);$("mapZoomOut").onclick=()=>zoomMap(1/1.3);
-$("mapFollow").onclick=()=>{mapView.follow=!mapView.follow;$("mapFollow").setAttribute("aria-pressed",String(mapView.follow));drawPath();};
-$("mapExpand").onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $("path").closest("section").requestFullscreen();}catch(e){$("mapInspect").textContent="Full-screen mode is unavailable in this browser.";}};
 $("mapSave").onclick=()=>{const a=document.createElement("a");a.download="robot-semantic-map.png";a.href=$("path").toDataURL("image/png");a.click();};
 for(const id of["layerPaint","layerRoutes","layerTrail","layerFrontiers","layerCamera"])$(id).onchange=drawPath;
-const mapCanvas=$("path");let drag=null;
-mapCanvas.addEventListener("wheel",e=>{e.preventDefault();const b=mapCanvas.getBoundingClientRect();zoomMap(Math.exp(-e.deltaY*.0015),e.clientX-b.left,e.clientY-b.top);},{passive:false});
-mapCanvas.addEventListener("pointerdown",e=>{const p=mapView.projection;if(!p)return;drag={x:e.clientX,y:e.clientY,cx:p.cx,cy:p.cy,scale:p.scale,moved:false};mapCanvas.setPointerCapture(e.pointerId);});
-mapCanvas.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)>4)drag.moved=true;if(drag.moved){mapView.center=[drag.cx-dx/drag.scale,drag.cy+dy/drag.scale];mapView.follow=false;$("mapFollow").setAttribute("aria-pressed","false");drawPath();}});
-mapCanvas.addEventListener("pointerup",e=>{
-  if(drag&&!drag.moved&&mapView.projection){const p=mapView.projection,b=mapCanvas.getBoundingClientRect(),x=p.cx+(e.clientX-b.left-p.W/2)/p.scale,y=p.cy-(e.clientY-b.top-(p.H-p.foot)/2)/p.scale;
+const mapCanvas=$("path");
+mapCanvas.addEventListener("click",e=>{
+  if(mapView.projection){const p=mapView.projection,b=mapCanvas.getBoundingClientRect(),x=p.cx+(e.clientX-b.left-p.W/2)/p.scale,y=p.cy-(e.clientY-b.top-(p.H-p.foot)/2)/p.scale;
     let nearest=null,distance=Math.max(.04,10/p.scale);const semantic=ui.telemetry.road_map?.data;
     if($("layerPaint").checked)for(const c of(semantic?.cells||[])){const d=Math.hypot(c[0]-x,c[1]-y);if(d<distance){distance=d;nearest=c;}}
     mapView.selected=nearest?nearest.slice(0,2):[x,y];
     $("mapInspect").textContent=nearest?`${nearest[2]==="yellow"?"Yellow paint":nearest[2]==="white"?"White paint":"Crossing candidate"} · ${nearest[3]} observations · ${nearest[5]?"seen repeatedly":"tentative"} · last seen ${nearest[4].toFixed(1)} s ago · x ${nearest[0].toFixed(2)}, y ${nearest[1].toFixed(2)} m`:`Map position: x ${x.toFixed(2)}, y ${y.toFixed(2)} m`;
     drawPath();
-  }drag=null;
+  }
 });
-mapCanvas.addEventListener("pointercancel",()=>{drag=null});mapCanvas.addEventListener("dblclick",fitMap);
-mapCanvas.addEventListener("keydown",e=>{const p=mapView.projection;if(!p)return;if(e.key==="+"||e.key==="="){e.preventDefault();zoomMap(1.3);}else if(e.key==="-"){e.preventDefault();zoomMap(1/1.3);}else if(e.key.toLowerCase()==="r")fitMap();else if(e.key.startsWith("Arrow")){e.preventDefault();mapView.follow=false;$("mapFollow").setAttribute("aria-pressed","false");mapView.center=[p.cx+(e.key==="ArrowRight"?.15:e.key==="ArrowLeft"?-.15:0),p.cy+(e.key==="ArrowUp"?.15:e.key==="ArrowDown"?-.15:0)];drawPath();}});
 const pathObserver = new ResizeObserver(drawPath); pathObserver.observe($("path"));
 const themeObserver = new MutationObserver(drawPath); themeObserver.observe(document.documentElement, {attributes: true, attributeFilter: ["data-theme"]});
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", drawPath);
