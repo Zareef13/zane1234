@@ -4,5 +4,5 @@
     "stop_start_crosswalk": [3.86, 0.42]
   },
   "pedestrian_crossings": [[1.55, 2.90], [3.33, 2.91]],
-  "rudolph": [4.14, 0.43]
+  "rudolph": [4.0, 1.47]
 }

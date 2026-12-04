@@ -15,7 +15,9 @@ sudo apt install git ros-dev-tools ros-humble-desktop ros-humble-ros-gz \
 Put a checkout of this repository on `zareef-final-demo` at `~/autonomy_ws/src/zane1234`. Clone the two course repositories beside it and use the revisions below. The simulator patch fixes the original stop sign in place and keeps the decorative signposts out of the lidar map. The driver patch adds class reporting and aligns the motor and camera launch with the demo.
 
 ```bash
+mkdir -p ~/autonomy_ws/src
 cd ~/autonomy_ws/src
+git clone --branch zareef-final-demo https://github.com/Zareef13/zane1234.git
 git clone https://github.com/StanfordASL/asl-tb3-utils.git
 git clone https://github.com/StanfordASL/asl-tb3-driver.git
 git -C asl-tb3-utils switch --detach 92b36ed1fd1c4c78df6f186930e2f7169131b1d9
@@ -89,7 +91,7 @@ The [handout photo](final%20project%20137A.pdf) and JPEGs show the oval marking 
 
 Compare the recreated lane outlines in the [overhead Gazebo preview](docs/demo_arena_overview.jpg) and the [oblique Gazebo preview](docs/demo_arena_oblique.jpg). RViz shows the occupancy grid built live from lidar and SLAM.
 
-[The arena world](autonomy_repo/worlds/demo_arena.sdf) holds the physical barriers and paint. [The traffic layout](autonomy_repo/worlds/demo_arena.traffic.json) holds the west-crosswalk spawn, the photographed stop sign on the east crossing, and the timed pedestrians. For this rehearsal, Rudolph is staged beyond the east crossing so the robot reaches the stop sign before the find.
+[The arena world](autonomy_repo/worlds/demo_arena.sdf) holds the physical barriers and paint. [The traffic layout](autonomy_repo/worlds/demo_arena.traffic.json) holds the west-crosswalk spawn, the photographed stop sign on the east crossing, and the timed pedestrians. Rudolph sits in the open right-central bend between the northeast planting bed and the long curved island. The facing fences and plants have been pulled back to match the open bend visible in `IMG_2637`–`IMG_2639`; its narrowest fence-to-fence gap is approximately 0.73 m in this model. This is a photo-based estimate, not a measured arena width.
 
 From the repository root, run `python3 autonomy_repo/tools/generate_demo_arena_world.py` and then `python3 autonomy_repo/tools/generate_demo_arena_details.py` to regenerate the collision world and decorative mesh. Rebuild `autonomy_repo` to install those assets after editing them.
 
